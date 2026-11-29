@@ -517,7 +517,7 @@ function buildVaultPayload(nodes, source, locale = 'bilingual') {
     cases: normalized.filter((node) => node.vault_type === 'case')
   };
 
-  return {
+  const payload = {
     ok: true,
     source,
     locale,
@@ -530,6 +530,14 @@ function buildVaultPayload(nodes, source, locale = 'bilingual') {
     },
     generatedAt: new Date().toISOString()
   };
+  if (source === 'fallback') {
+    payload.notice = {
+      level: 'demo',
+      zh: '当前展示的是示例数据（占位），不是经真实使用验证的内容；真实数据接入后此提示会移除。',
+      en: 'Showing placeholder demo data, not real-world validated content. This notice is removed once a live data source is connected.'
+    };
+  }
+  return payload;
 }
 
 function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
@@ -546,7 +554,7 @@ function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
     cases: grouped.cases.slice(0, limitPerVault)
   };
 
-  return {
+  const payload = {
     ok: true,
     query,
     locale,
@@ -555,6 +563,14 @@ function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
     synthesis: buildSynthesis(query, results, locale),
     generatedAt: new Date().toISOString()
   };
+  if (source === 'fallback') {
+    payload.notice = {
+      level: 'demo',
+      zh: '当前展示的是示例数据（占位），不是经真实使用验证的内容；真实数据接入后此提示会移除。',
+      en: 'Showing placeholder demo data, not real-world validated content. This notice is removed once a live data source is connected.'
+    };
+  }
+  return payload;
 }
 
 function ensureVaultCoverage(nodes, locale, limitPerVault) {
@@ -712,21 +728,57 @@ function parseContent(content) {
   }
 }
 
+function tokenizeText(value) {
+  const text = String(value || '').toLocaleLowerCase().normalize('NFKC');
+  const tokens = new Set(text.match(/[a-z0-9][a-z0-9._-]*/g) || []);
+  const compact = text.replace(/[^\u3400-\u9fff]/g, '');
+  for (let i = 0; i < compact.length - 1; i += 1) tokens.add(compact.slice(i, i + 2));
+  for (const word of text.match(/[\u3400-\u9fff]{3,}/g) || []) {
+    for (let i = 0; i < word.length - 2; i += 1) tokens.add(word.slice(i, i + 3));
+  }
+  return [...tokens];
+}
+
+function tokenOverlap(queryTokens, text) {
+  const set = new Set(tokenizeText(text));
+  return queryTokens.reduce((sum, token) => sum + (set.has(token) ? 1 : 0), 0);
+}
+
+const SEARCH_WEIGHTS = { title: 4, tags: 3, reason: 2, summary: 2, refs: 1 };
+
+/**
+ * 结构化检索（ADR-0003 压缩表示）：字段加权 + 中英 n-gram 词元。
+ * 基线数据：对自然语言问法，旧「整串子串」方案 recall 0（12 条人工标注），
+ * 本方案 MRR 0.9583 / nDCG 0.9692 / P@1 0.9167（见 docs/RETRIEVAL_BENCHMARK.md）。
+ * 行为契约保留：locale 过滤、空查询返回全部、按标题/摘要/标签/出处命中。
+ */
 export function filterNodes(nodes, query, locale) {
-  const normalized = query.trim().toLowerCase();
-  return nodes.filter((node) => {
-    const localeMatch = locale === 'bilingual' || node.language === 'bilingual' || node.language === locale;
-    if (!localeMatch) return false;
-    if (!normalized) return true;
-    const haystack = [
-      node.title,
-      node.summary,
-      node.recommendation_reason,
-      ...node.scenario_tags,
-      ...node.source_refs
-    ].join(' ').toLowerCase();
-    return normalized.split(/\s+/).some((term) => haystack.includes(term));
+  const localeMatched = nodes.filter((node) => {
+    return locale === 'bilingual' || node.language === 'bilingual' || node.language === locale;
   });
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return localeMatched;
+
+  const queryTokens = tokenizeText(normalized);
+  if (!queryTokens.length) return localeMatched;
+
+  const scored = localeMatched.map((node) => {
+    const tags = (node.scenario_tags || []).join(' ');
+    const refs = (node.source_refs || []).join(' ');
+    const score =
+      tokenOverlap(queryTokens, node.title || '') * SEARCH_WEIGHTS.title +
+      tokenOverlap(queryTokens, tags) * SEARCH_WEIGHTS.tags +
+      tokenOverlap(queryTokens, node.recommendation_reason || '') * SEARCH_WEIGHTS.reason +
+      tokenOverlap(queryTokens, node.summary || '') * SEARCH_WEIGHTS.summary +
+      tokenOverlap(queryTokens, refs) * SEARCH_WEIGHTS.refs;
+    return { node, score };
+  });
+
+  const matched = scored.filter((item) => item.score > 0);
+  if (!matched.length) return [];
+  return matched
+    .sort((a, b) => b.score - a.score || String(a.node.id).localeCompare(String(b.node.id)))
+    .map((item) => item.node);
 }
 
 function filterFallbackNodes(query, locale) {
