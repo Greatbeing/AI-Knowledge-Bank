@@ -639,7 +639,10 @@ function createNodeCard(node) {
 
   const trust = document.createElement('span');
   trust.className = 'trust-badge';
-  trust.textContent = `${dict.trust} ${Math.max(0, Number(node.confidence || 0))}%`;
+  // 诚实性：无真实分数来源时显示验证状态，不显示编造的百分比
+  trust.textContent = node.confidence != null
+    ? `${dict.trust} ${Math.max(0, Number(node.confidence))}%`
+    : (node.validation_status === 'self-validated' ? (currentLanguage === 'en' ? 'Self-validated' : '作者自验') : dict.trust);
 
   top.append(label, trust);
 

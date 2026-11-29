@@ -3256,7 +3256,10 @@
 
       const score = document.createElement('div');
       score.className = 'live-vault-score';
-      score.textContent = `${dict.liveVaultsTrust} ${Math.max(0, Number(item.confidence || 0))}%`;
+      // 诚实性：无真实分数来源时显示验证状态，不显示编造的百分比
+      score.textContent = item.confidence != null
+        ? `${dict.liveVaultsTrust} ${Math.max(0, Number(item.confidence))}%`
+        : (item.validation_status === 'self-validated' ? '作者自验' : (currentLanguage === 'en' ? 'Self-validated' : '作者自验'));
 
       header.append(label, score);
 

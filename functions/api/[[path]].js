@@ -712,26 +712,30 @@ function normalizeNode(row, locale = 'bilingual') {
   const vaultType = normalizeVaultType(row.vault_type || getContentVault(content), row.category || content?.category, row.node_type);
   const summary = cleanText(localized?.summary || row.summary || row.description || content?.summary || content?.description || summarizeText(content) || fallbackSummary(vaultType));
   const weight = Number(row.weight);
-  const trustScore = clampNumber(
-    Number(row.trust_score ?? content?.trust_score ?? (Number.isFinite(weight) ? weight / 120 : 0.72)),
-    0,
-    1
-  );
-  const emergence = clampNumber(
-    Number(row.emergence_level ?? content?.emergence_level ?? (row.is_emerging ? 0.86 : Number.isFinite(weight) ? weight / 140 : 0.5)),
-    0,
-    1
-  );
+  // 诚实性规则：只有节点真正带有 trust_score/emergence 数据来源时才计算分数；
+  // 否则返回 null（UI 显示验证状态而非编造的百分比）。
+  const hasTrustSource = row.trust_score != null || content?.trust_score != null || Number.isFinite(weight);
+  const trustScore = hasTrustSource
+    ? clampNumber(Number(row.trust_score ?? content?.trust_score ?? weight / 120), 0, 1)
+    : null;
+  const hasEmergenceSource = row.emergence_level != null || content?.emergence_level != null || Number.isFinite(weight) || row.is_emerging != null;
+  const emergence = hasEmergenceSource
+    ? clampNumber(Number(row.emergence_level ?? content?.emergence_level ?? (row.is_emerging ? 0.86 : weight / 140)), 0, 1)
+    : null;
+
+  const recommendationReason = row.recommendation_reason ?? row.reason ?? content?.recommendation_reason ?? content?.reason
+    ?? (trustScore != null && emergence != null ? buildReason(vaultType, trustScore, emergence) : null);
 
   return {
     id: String(row.id),
     vault_type: vaultType,
     title: cleanText(localized?.title || row.title || content?.title || fallbackTitle(vaultType)),
     summary,
-    recommendation_reason: cleanText(localized?.recommendation_reason || row.recommendation_reason || content?.recommendation_reason || content?.reason || buildReason(vaultType, trustScore, emergence)),
+    recommendation_reason: cleanText(recommendationReason ?? ''),
     trust_score: trustScore,
     emergence_level: emergence,
-    confidence: Math.round((trustScore * 0.65 + emergence * 0.35) * 100),
+    confidence: trustScore != null && emergence != null ? Math.round((trustScore * 0.65 + emergence * 0.35) * 100) : null,
+    validation_status: row.validation_status ?? content?.validation_status ?? null,
     source_refs: normalizeRefs(row.source_refs ?? content?.source_refs ?? content?.sources ?? content?.references),
     scenario_tags: normalizeArray(row.scenario_tags ?? row.tags ?? content?.scenario_tags ?? content?.keywords ?? content?.tags),
     language: locale === 'zh' || locale === 'en' ? locale : row.language || content?.language || 'bilingual',

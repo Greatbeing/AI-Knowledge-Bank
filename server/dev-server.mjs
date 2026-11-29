@@ -32,11 +32,19 @@ function counts(db, id) {
 }
 function decorate(db, n) {
   const c = counts(db, n.id);
-  const conf = Math.max(40, Math.min(96, 55 + c.validated * 8 + c.used * 3 - c.disputed * 10));
+  // 诚实性规则：seed 信号是作者自验痕迹，不是外部验证分数 → 不编造 confidence 百分比，
+  // 只在有真实外部信号（非 seed actor）时计算分数。
+  const external = c.validated - db.signals.filter((s) => s.node_id === n.id && s.type === 'validated' && s.actor === 'seed').length;
+  const usedExternal = db.signals.filter((s) => s.node_id === n.id && s.type === 'used' && s.actor !== 'seed').length;
+  const hasExternalEvidence = external > 0 || usedExternal > 0;
+  const conf = hasExternalEvidence
+    ? Math.max(40, Math.min(96, 55 + external * 8 + usedExternal * 3 - c.disputed * 10))
+    : null;
   return {
     id: n.id, vault_type: n.vault_type, title: n.title, summary: n.summary,
     recommendation_reason: n.recommendation_reason || '',
-    trust_score: conf / 100, emergence_level: Math.min(0.95, c.validated / 6), confidence: conf,
+    trust_score: conf == null ? null : conf / 100, emergence_level: null, confidence: conf,
+    validation_status: hasExternalEvidence ? 'externally-validated' : (n.status === 'validated' ? 'self-validated' : n.status),
     source_refs: n.source_refs || [], scenario_tags: n.scenario_tags || [], language: n.language || 'zh',
     validation_count: c.validated, fork_count: c.forked, merge_count: 0,
     status: n.status || 'validated', created_at: n.created_at, updated_at: n.updated_at || n.created_at
