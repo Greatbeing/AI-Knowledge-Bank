@@ -11,7 +11,7 @@
  * - validation_status 一律标注 self-validated（作者自验），不做分数自评；
  * - 生成文件带指纹注释，CI 可用 --check 防漂移。
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
