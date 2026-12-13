@@ -18,6 +18,9 @@
     "bench:retrieval": "node scripts/retrieval-eval.mjs",
     "catalog:build": "node scripts/build-catalog.mjs",
     "catalog:check": "node scripts/build-catalog.mjs --check",
+    "catalog:import:phase1": "node scripts/phase1-import.mjs",
+    "catalog:check:phase1": "node scripts/phase1-import.mjs --check",
+    "github:discover": "node scripts/github-capability-discovery.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
@@ -33,6 +36,8 @@
     "typescript": "^5.3.3",
     "vite": "^6.4.3",
     "vitest": "^4.1.9",
-    "wrangler": "^4.104.0"
+    "wrangler": "^4.104.0",
+    "ajv": "^6.15.0",
+    "js-yaml": "^4.3.2"
   }
 }
