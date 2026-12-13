@@ -1,7 +1,7 @@
 # AI Knowledge Bank
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" alt="AI Knowledge Bank banner" width="100%" />
+  <img src="./public/assets/readme/hero.svg" alt="AI Knowledge Bank banner" width="100%" />
 </p>
 
 <p align="center">

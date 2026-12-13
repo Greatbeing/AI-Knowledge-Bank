@@ -110,7 +110,7 @@ npm run check:dist
 
 ### 安全性
 
-- [ ] 配置 CSP 头（`_headers` 提供了模板，注意它需要被复制进 `dist` 才会生效）
+- [ ] 配置 CSP 头（`public/_headers` 会在构建时复制到 `dist` 根目录，Cloudflare Pages 据此生效）
 - [ ] 启用 HTTPS（Cloudflare / GitHub Pages 默认开启）
 - [ ] 限制 API 调用频率（handler 内置 60 次/分/IP 限流）
 
