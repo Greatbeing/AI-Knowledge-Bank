@@ -1,7 +1,7 @@
 {
   "meta": {
     "seededAt": "2026-11-26T00:00:00.000Z",
-    "note": "本地轻量数据层：真实方法节点种子，非虚构 demo。可直接替换为 Supabase/D1。"
+    "note": "本地轻量数据层：真实方法节点种子，非虚构 demo。可直接替换为 Cloudflare D1。"
   },
   "nodes": [
     {

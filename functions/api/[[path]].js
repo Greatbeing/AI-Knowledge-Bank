@@ -1,5 +1,4 @@
 const API_VERSION = '2026-06-10.cross-vault-backend';
-const VALID_SIGNAL_TYPES = new Set(['validated', 'used', 'forked', 'commented', 'merged', 'disputed']);
 const VAULT_TYPES = ['knowledge', 'tool', 'case'];
 
 // Rate limiting: max requests per IP per window (ms)
@@ -202,29 +201,17 @@ export async function onRequest(context) {
       return jsonResponse(handleHealth(context.env), 200, {}, request, context.env);
     }
 
-    if (route === 'public-config' && request.method === 'GET') {
-      return jsonResponse(handlePublicConfig(context.env), 200, {}, request, context.env);
-    }
-
     if (route === 'vaults' && request.method === 'GET') {
-      return jsonResponse(await handleVaults(request, context.env), 200, {}, request, context.env);
+      return jsonResponse(handleVaults(request), 200, {}, request, context.env);
     }
 
     if (route === 'search' && request.method === 'GET') {
-      return jsonResponse(await handleSearch(request, context.env), 200, {}, request, context.env);
-    }
-
-    if (route === 'community-signals' && request.method === 'POST') {
-      return jsonResponse(await handleCommunitySignals(request, context.env), 201, {}, request, context.env);
+      return jsonResponse(handleSearch(request), 200, {}, request, context.env);
     }
 
     if (route.startsWith('vaults/') && request.method === 'GET') {
       const nodeId = route.replace('vaults/', '');
-      return jsonResponse(await handleVaultNodeDetail(nodeId, context.env), 200, {}, request, context.env);
-    }
-
-    if (route === 'leaderboard' && request.method === 'GET') {
-      return jsonResponse(await handleLeaderboard(request, context.env), 200, {}, request, context.env);
+      return jsonResponse(handleVaultNodeDetail(nodeId), 200, {}, request, context.env);
     }
 
     return jsonResponse({
@@ -249,352 +236,44 @@ function getRoute(context) {
 }
 
 function handleHealth(env) {
-  const supabase = getSupabaseConfig(env);
-
   return {
     ok: true,
     service: 'AI Knowledge Bank API',
     version: API_VERSION,
     runtime: env.API_RUNTIME || 'cloudflare-pages-functions',
-    supabase: {
-      configured: Boolean(supabase)
-    },
-    endpoints: ['/api/health', '/api/public-config', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/community-signals', '/api/leaderboard'],
+    mode: 'read-only',
+    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search'],
     generatedAt: new Date().toISOString()
   };
 }
 
-function handlePublicConfig(env) {
-  const url = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
-  const anonKey = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
-
-  return {
-    ok: true,
-    supabase: url && anonKey ? {
-      url: String(url).replace(/\/+$/, ''),
-      anonKey: String(anonKey)
-    } : null
-  };
-}
-
-async function handleVaults(request, env) {
+function handleVaults(request) {
   const url = new URL(request.url);
   const locale = normalizeLocale(url.searchParams.get('locale') || 'bilingual');
-  const supabase = getSupabaseConfig(env);
-
-  if (!supabase) {
-    return buildVaultPayload(FALLBACK_NODES, 'fallback', locale);
-  }
-
-  try {
-    const result = await fetchAvailableVaultNodes(env);
-    const nodes = result.rows.length > 0 ? result.rows : FALLBACK_NODES;
-    return {
-      ...buildVaultPayload(nodes, result.rows.length > 0 ? 'supabase' : 'fallback', locale),
-      schema: result.schema
-    };
-  } catch (error) {
-    return {
-      ...buildVaultPayload(FALLBACK_NODES, 'fallback', locale),
-      warning: sanitizeError(error)
-    };
-  }
+  return buildVaultPayload(FALLBACK_NODES, 'fallback', locale);
 }
 
-async function handleSearch(request, env) {
+function handleSearch(request) {
   const url = new URL(request.url);
   const query = (url.searchParams.get('q') || '').trim();
   const locale = normalizeLocale(url.searchParams.get('locale'));
   const limitPerVault = clampNumber(Number(url.searchParams.get('limit') || 3), 1, 6);
-  const supabase = getSupabaseConfig(env);
-
-  if (supabase) {
-    try {
-      const rows = await supabaseFetch(env, '/rest/v1/rpc/match_cross_vault_nodes', {
-        method: 'POST',
-        body: {
-          search_query: query,
-          locale_filter: locale,
-          result_limit: limitPerVault * VAULT_TYPES.length
-        }
-      });
-
-      if (Array.isArray(rows) && rows.length > 0) {
-        return buildSearchPayload(query, locale, rows.map(normalizeNode), 'supabase', limitPerVault);
-      }
-    } catch (error) {
-      const tableSearch = await searchSupabaseTables(env, query, locale, limitPerVault);
-      if (tableSearch) {
-        return {
-          ...tableSearch,
-          warning: `RPC unavailable, searched Supabase table instead: ${sanitizeError(error)}`
-        };
-      }
-
-      return {
-        ...buildSearchPayload(query, locale, filterFallbackNodes(query, locale), 'fallback', limitPerVault),
-        warning: sanitizeError(error)
-      };
-    }
-  }
 
   return buildSearchPayload(query, locale, filterFallbackNodes(query, locale), 'fallback', limitPerVault);
 }
 
-async function handleCommunitySignals(request, env) {
-  const body = await parseJson(request);
-  const signalType = body.signal_type;
-
-  if (!VALID_SIGNAL_TYPES.has(signalType)) {
-    throw httpError(400, 'Invalid signal_type.');
-  }
-
-  const confidence = clampNumber(Number(body.confidence ?? 0.72), 0, 1);
-  const impactDelta = clampNumber(Number(body.impact_delta ?? defaultImpact(signalType)), -20, 50);
-  const nodeId = typeof body.node_id === 'string' && body.node_id.trim() ? body.node_id.trim() : null;
-
-  if (nodeId && !isUuid(nodeId)) {
-    throw httpError(400, 'node_id must be a valid UUID.', 'invalid_id');
-  }
-
-  const event = {
-    node_id: nodeId,
-    signal_type: signalType,
-    impact_delta: impactDelta,
-    confidence,
-    evidence_url: sanitizeOptionalString(body.evidence_url),
-    metadata: typeof body.metadata === 'object' && body.metadata !== null ? body.metadata : {},
-    weight_snapshot: typeof body.weight_snapshot === 'object' && body.weight_snapshot !== null ? body.weight_snapshot : {}
-  };
-
-  if (!nodeId) {
-    return buildSignalResponse(event, 'fallback', false);
-  }
-
-  const token = getBearerToken(request);
-  if (!token) {
-    throw httpError(401, 'Sign in before submitting a community signal.', 'authentication_required');
-  }
-
-  const user = await verifySupabaseUser(env, token);
-  const userEvent = { ...event, user_id: user.id };
-  const rows = await supabaseUserFetch(
-    env,
-    '/rest/v1/community_evolution_signals?select=id,node_id,user_id,signal_type,impact_delta,confidence,evidence_url,metadata,created_at',
-    token,
-    {
-      method: 'POST',
-      prefer: 'return=representation',
-      body: userEvent
-    }
-  );
-  const inserted = Array.isArray(rows) ? rows[0] : rows;
-  return buildSignalResponse(inserted || userEvent, 'supabase', true);
-}
-
-async function handleVaultNodeDetail(nodeId, env) {
+function handleVaultNodeDetail(nodeId) {
   if (!nodeId || nodeId.length < 3) {
     return { ok: false, error: 'invalid_id', message: 'Node ID must be at least 3 characters.', generatedAt: new Date().toISOString() };
   }
 
-  const supabase = getSupabaseConfig(env);
-  if (!supabase) {
-    const fallback = FALLBACK_NODES.find((n) => n.id === nodeId);
-    return {
-      ok: !!fallback,
-      source: 'fallback',
-      node: fallback ? normalizeNode(fallback) : null,
-      generatedAt: new Date().toISOString()
-    };
-  }
-
-  try {
-    const rows = await supabaseFetch(env, '/rest/v1/knowledge_nodes?select=*&id=eq.' + encodeURIComponent(nodeId));
-    const row = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
-    if (row) {
-      return { ok: true, source: 'supabase', node: normalizeNode(row), generatedAt: new Date().toISOString() };
-    }
-    // Try legacy nodes table
-    const legacyRows = await supabaseFetch(env, '/rest/v1/nodes?select=*&id=eq.' + encodeURIComponent(nodeId));
-    const legacy = Array.isArray(legacyRows) && legacyRows.length > 0 ? legacyRows[0] : null;
-    return { ok: !!legacy, source: 'supabase', node: legacy ? normalizeNode(legacy) : null, generatedAt: new Date().toISOString() };
-  } catch (error) {
-    return { ok: false, error: 'fetch_failed', message: sanitizeError(error), generatedAt: new Date().toISOString() };
-  }
-}
-
-async function handleLeaderboard(request, env) {
-  const url = new URL(request.url);
-  const limit = clampNumber(Number(url.searchParams.get('limit') || 10), 1, 50);
-  const supabase = getSupabaseConfig(env);
-
-  if (!supabase) {
-    return { ok: true, source: 'fallback', leaderboard: [], generatedAt: new Date().toISOString() };
-  }
-
-  try {
-    const rows = await supabaseFetch(env, '/rest/v1/user_leaderboard?select=*&order=reputation_score.desc&limit=' + limit);
-    return { ok: true, source: 'supabase', leaderboard: Array.isArray(rows) ? rows : [], generatedAt: new Date().toISOString() };
-  } catch {
-    // Try querying user_profiles directly
-    try {
-      const rows = await supabaseFetch(env, '/rest/v1/user_profiles?select=*&order=reputation_score.desc&limit=' + limit);
-      return { ok: true, source: 'supabase', leaderboard: Array.isArray(rows) ? rows : [], generatedAt: new Date().toISOString() };
-    } catch (directError) {
-      return { ok: false, error: 'fetch_failed', message: sanitizeError(directError), generatedAt: new Date().toISOString() };
-    }
-  }
-}
-
-function getSupabaseConfig(env) {
-  // Public read paths must use the anon key so database RLS remains effective.
-  // The service-role key is intentionally never used by this public API helper.
-  const url = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
-  const key = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
+  const fallback = FALLBACK_NODES.find((n) => n.id === nodeId);
   return {
-    url: String(url).replace(/\/+$/, ''),
-    key
+    ok: !!fallback,
+    source: 'fallback',
+    node: fallback ? normalizeNode(fallback) : null,
+    generatedAt: new Date().toISOString()
   };
-}
-
-async function supabaseFetch(env, path, options = {}) {
-  const supabase = getSupabaseConfig(env);
-  if (!supabase) throw httpError(503, 'Supabase is not configured.');
-
-  const headers = {
-    apikey: supabase.key,
-    Authorization: `Bearer ${supabase.key}`,
-    'Content-Type': 'application/json'
-  };
-
-  if (options.prefer) headers.Prefer = options.prefer;
-
-  const response = await fetch(`${supabase.url}${path}`, {
-    method: options.method || 'GET',
-    headers,
-    body: options.body ? JSON.stringify(options.body) : undefined
-  });
-
-  if (!response.ok) {
-    const detail = await response.text();
-    throw httpError(response.status, detail || 'Supabase request failed.');
-  }
-
-  if (response.status === 204) return null;
-  return response.json();
-}
-
-function getUserScopedSupabaseConfig(env) {
-  const url = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
-  const anonKey = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) {
-    throw httpError(503, 'Authenticated community writes are not configured.', 'service_unavailable');
-  }
-  return {
-    url: String(url).replace(/\/+$/, ''),
-    anonKey
-  };
-}
-
-function getBearerToken(request) {
-  const authorization = request.headers.get('Authorization') || '';
-  const match = authorization.match(/^Bearer\s+(.+)$/i);
-  return match?.[1]?.trim() || null;
-}
-
-async function verifySupabaseUser(env, token) {
-  const supabase = getUserScopedSupabaseConfig(env);
-  const response = await fetch(`${supabase.url}/auth/v1/user`, {
-    method: 'GET',
-    headers: {
-      apikey: supabase.anonKey,
-      Authorization: `Bearer ${token}`
-    }
-  });
-
-  if (response.status === 401 || response.status === 403) {
-    throw httpError(401, 'Your session is invalid or expired.', 'authentication_required');
-  }
-  if (!response.ok) {
-    throw httpError(503, 'Authentication service is unavailable.', 'service_unavailable');
-  }
-
-  const user = await response.json();
-  if (!user || !isUuid(user.id)) {
-    throw httpError(401, 'Your session is invalid or expired.', 'authentication_required');
-  }
-  return user;
-}
-
-async function supabaseUserFetch(env, path, token, options = {}) {
-  const supabase = getUserScopedSupabaseConfig(env);
-  const headers = {
-    apikey: supabase.anonKey,
-    Authorization: `Bearer ${token}`,
-    'Content-Type': 'application/json'
-  };
-  if (options.prefer) headers.Prefer = options.prefer;
-
-  let response;
-  try {
-    response = await fetch(`${supabase.url}${path}`, {
-      method: options.method || 'GET',
-      headers,
-      body: options.body ? JSON.stringify(options.body) : undefined
-    });
-  } catch {
-    throw httpError(502, 'Community signal storage is unavailable.', 'upstream_error');
-  }
-
-  if (!response.ok) {
-    throw httpError(502, 'Community signal storage is unavailable.', 'upstream_error');
-  }
-  if (response.status === 204) return null;
-  try {
-    return await response.json();
-  } catch {
-    throw httpError(502, 'Community signal storage is unavailable.', 'upstream_error');
-  }
-}
-
-async function fetchAvailableVaultNodes(env) {
-  try {
-    const rows = await supabaseFetch(env, '/rest/v1/knowledge_nodes?select=id,title,summary,content,tags,category,vault_type,trust_score,source_refs,scenario_tags,language,validation_count,fork_count,merge_count,emergence_level,created_at&order=created_at.desc&limit=36');
-    return {
-      rows: Array.isArray(rows) ? rows : [],
-      schema: 'knowledge_nodes'
-    };
-  } catch (knowledgeError) {
-    try {
-      const rows = await supabaseFetch(env, '/rest/v1/nodes?select=id,title,content,node_type,weight,is_mainline,is_emerging,version_label,created_at,updated_at&order=created_at.desc&limit=36');
-      return {
-        rows: Array.isArray(rows) ? rows : [],
-        schema: 'nodes',
-        warning: sanitizeError(knowledgeError)
-      };
-    } catch (legacyError) {
-      throw httpError(legacyError.status || knowledgeError.status || 500, sanitizeError(legacyError));
-    }
-  }
-}
-
-async function searchSupabaseTables(env, query, locale, limitPerVault) {
-  try {
-    const result = await fetchAvailableVaultNodes(env);
-    const normalized = result.rows.map((row) => normalizeNode(row, locale));
-    const filtered = filterNodes(normalized, query, locale);
-    const nodes = filtered.length > 0 ? filtered : normalized;
-
-    if (!nodes.length) return null;
-
-    return {
-      ...buildSearchPayload(query, locale, nodes, 'supabase', limitPerVault),
-      schema: result.schema
-    };
-  } catch {
-    return null;
-  }
 }
 
 function buildVaultPayload(nodes, source, locale = 'bilingual') {
@@ -630,7 +309,10 @@ function buildVaultPayload(nodes, source, locale = 'bilingual') {
 
 function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
   const normalized = nodes.map((node) => normalizeNode(node, locale));
-  const covered = source === 'fallback' ? ensureVaultCoverage(normalized, locale, limitPerVault) : normalized;
+  // 只有空查询（浏览态）才补足各库覆盖。带查询时补位会把「无命中」变成
+  // 「返回不相关结果 + 一段编造的合成结论」，因此必须保留空结果让前端显示无匹配。
+  const shouldPad = source === 'fallback' && !String(query || '').trim();
+  const covered = shouldPad ? ensureVaultCoverage(normalized, locale, limitPerVault) : normalized;
   const grouped = {
     knowledge: covered.filter((node) => node.vault_type === 'knowledge'),
     tools: covered.filter((node) => node.vault_type === 'tool'),
@@ -683,27 +365,6 @@ function ensureVaultCoverage(nodes, locale, limitPerVault) {
   });
 
   return covered;
-}
-
-function buildSignalResponse(signal, source, persisted) {
-  const weightedImpact = Number((Number(signal.impact_delta || 0) * Number(signal.confidence || 0)).toFixed(2));
-
-  return {
-    ok: true,
-    source,
-    persisted,
-    signal: {
-      id: signal.id || `demo-signal-${Date.now()}`,
-      node_id: signal.node_id,
-      signal_type: signal.signal_type,
-      impact_delta: Number(signal.impact_delta || 0),
-      confidence: Number(signal.confidence || 0),
-      weighted_impact: weightedImpact,
-      evidence_url: signal.evidence_url || null,
-      metadata: signal.metadata || {},
-      created_at: signal.created_at || new Date().toISOString()
-    }
-  };
 }
 
 function normalizeNode(row, locale = 'bilingual') {
@@ -927,26 +588,6 @@ function fallbackTitle(vaultType) {
   return titles[vaultType];
 }
 
-async function parseJson(request) {
-  try {
-    return await request.json();
-  } catch {
-    throw httpError(400, 'Request body must be valid JSON.');
-  }
-}
-
-export function defaultImpact(signalType) {
-  const impact = {
-    validated: 12,
-    used: 6,
-    forked: 8,
-    commented: 3,
-    merged: 24,
-    disputed: -10
-  };
-  return impact[signalType] || 1;
-}
-
 export function normalizeLocale(locale) {
   if (locale === 'zh' || locale === 'en') return locale;
   return 'bilingual';
@@ -957,26 +598,9 @@ export function clampNumber(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-function sanitizeOptionalString(value) {
-  if (typeof value !== 'string') return null;
-  const trimmed = value.trim();
-  return trimmed ? trimmed.slice(0, 500) : null;
-}
-
-function isUuid(value) {
-  return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
-}
-
 export function sanitizeError(error) {
   const message = error && error.message ? String(error.message) : 'Unknown backend warning.';
   return message.slice(0, 220);
-}
-
-function httpError(status, message, code) {
-  const error = new Error(message);
-  error.status = status;
-  if (code) error.code = code;
-  return error;
 }
 
 function jsonResponse(payload, status = 200, extraHeaders = {}, request = null, env = {}) {
