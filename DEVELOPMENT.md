@@ -33,10 +33,9 @@ Use `npm run preview` after `npm run build` when visual inspection is needed.
 - `.git`
 - `.vite`
 - `dist`
-- `docs/superpowers`
 - `node_modules`
 
-The check script itself is skipped because it contains the mojibake signatures it searches for. The `docs/superpowers` folder is skipped because historical implementation plans intentionally mention old mojibake regex examples.
+The check script itself is skipped because it contains the mojibake signatures it searches for.
 
 ## Architecture Snapshot
 
@@ -50,12 +49,10 @@ AI Knowledge Bank
 |-- dashboard.html             # Authentication, profile, and contribution dashboard
 |-- assets/                    # Shared CSS, JS, and visual assets
 |-- functions/api/             # Cloudflare Pages Functions backend
-|-- lib/                       # TypeScript utilities and workflow code
-|-- components/                # React-ready components
+|-- lib/                       # Auth client, Supabase config, and shared browser helpers
 |-- supabase/migrations/       # Database schema and workflow migrations
 |-- types/                     # Shared TypeScript definitions
-|-- scripts/                   # Local verification utilities
-`-- docs/superpowers/          # Agentic design and implementation records
+`-- scripts/                   # Local verification utilities
 ```
 
 ## Recent Completed Work

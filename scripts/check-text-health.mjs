@@ -8,7 +8,6 @@ const ignoredDirectories = new Set([
   '.vite',
   '.worktrees',
   'dist',
-  'docs/superpowers',
   'node_modules'
 ]);
 const ignoredFiles = new Set([
@@ -59,7 +58,7 @@ const mojibakeFragments = [
 
 function shouldIgnoreDirectory(path) {
   const normalized = relative(root, path).replaceAll('\\', '/');
-  return ignoredDirectories.has(normalized) || normalized.startsWith('docs/superpowers/');
+  return ignoredDirectories.has(normalized);
 }
 
 function collectFiles(directory, files = []) {

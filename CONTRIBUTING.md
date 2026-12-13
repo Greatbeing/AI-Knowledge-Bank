@@ -13,7 +13,7 @@ Thank you for your interest in contributing! We welcome contributions from devel
 1. **Fork** the repository
 2. **Clone** your fork locally
 3. **Create a feature branch**: git checkout -b feat/your-feature-name
-4. Follow the [Local Development](README_LOCAL_DEV.md) guide
+4. Follow the local development section in [README.md](README.md)
 5. Make your changes and test locally
 
 ## Development Guidelines
