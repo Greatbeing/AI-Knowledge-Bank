@@ -246,7 +246,7 @@ A GitHub file being public does not make its contents safe to execute. A `SKILL.
 - Added `scripts/phase1-import.mjs`, a read-only importer that parses AKB seed JSON, cognitive registries and writing-engine SKILL frontmatter; it emits a local catalog artifact and validation report.
 - Added unit tests for vault normalization, SKILL frontmatter parsing, canonical IDs and manifest provenance validation.
 - Added the `npm run catalog:import:phase1` command.
-- The importer has not yet completed a full end-to-end run against the remote snapshots. Its generated record counts, schema validation and real-source edge cases remain unverified until the CI checks and a controlled run complete.
+- The importer has completed a full end-to-end run against the pinned remote snapshots in CI: 231 normalized records (17 writing engines, 1 authoring workflow, 182 domain primitives, 4 general primitives, 27 AKB seed records) with zero duplicate IDs, zero schema/validation errors and zero skipped primitive records. These counts describe the pinned snapshots only; re-running against newer source commits requires updating the pinned SHAs in `config/capability-sources.phase1.json` and re-verifying reconciliation. (Importer, schema, benchmark and CI gates were merged separately in #25; this document's remaining sections describe the platform direction from 2026-11-28.)
 
 ## 11. Immediate engineering decisions
 

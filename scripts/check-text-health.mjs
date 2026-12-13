@@ -8,7 +8,6 @@ const ignoredDirectories = new Set([
   '.vite',
   '.worktrees',
   'dist',
-  'docs/superpowers',
   'node_modules'
 ]);
 const ignoredFiles = new Set([
@@ -59,7 +58,7 @@ const mojibakeFragments = [
 
 function shouldIgnoreDirectory(path) {
   const normalized = relative(root, path).replaceAll('\\', '/');
-  return ignoredDirectories.has(normalized) || normalized.startsWith('docs/superpowers/');
+  return ignoredDirectories.has(normalized);
 }
 
 function collectFiles(directory, files = []) {
@@ -79,6 +78,12 @@ function collectFiles(directory, files = []) {
   return files;
 }
 
+// C0 controls other than tab/CR/LF, plus DEL. A past encoding accident
+// replaced ordinary characters with these bytes in docs/STATUS.md, which
+// made git treat the file as binary and silently ate letters at line ends.
+// eslint-disable-next-line no-control-regex -- detecting control characters is the point
+const controlCharPattern = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+
 function findMatches(file) {
   const content = readFileSync(file, 'utf8');
   const lines = content.split(/\r?\n/);
@@ -86,11 +91,13 @@ function findMatches(file) {
 
   lines.forEach((line, index) => {
     const fragment = mojibakeFragments.find((item) => line.includes(item));
-    if (fragment) {
+    const control = line.match(controlCharPattern);
+    const found = control ? `control U+${control[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}` : fragment;
+    if (found) {
       matches.push({
         file: relative(root, file).replaceAll('\\', '/'),
         line: index + 1,
-        fragment,
+        fragment: found,
         text: line.trim().slice(0, 180)
       });
     }

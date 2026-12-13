@@ -4,34 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Added
-- Runtime public Supabase configuration endpoint for Cloudflare browser authentication without exposing service-role credentials
-- Pull request CI for text health, lint, tests, production build, and required-page verification
-- Production-path API handler tests and authenticated community signal contract coverage
-- Dashboard production build entry and explicit missing-auth-configuration state
-- `npm run check:dist` verification for all six public pages
-- Text health check script (`npm run check:text`) to catch mojibake regressions
-- Rate limiting to API (60 req/min/IP, Cloudflare-aware)
-- GET /api/vaults/:id - single node detail endpoint
-- GET /api/leaderboard - user ranking endpoint
-- X-RateLimit-* headers on all responses
-- Input validation for community-signals body
-- .env.example template
-- Enhanced .gitignore (OS files, .vite/, supabase local)
+### Removed
+- The Supabase backend: `supabase/migrations/` (6 files, 2,375 lines), `lib/auth.ts`, `lib/supabase-config.*`, `types/supabase.ts`, and the `@supabase/supabase-js` dependency. The hosted project no longer resolves, so every API call had been silently falling back to demo data.
+- `dashboard.html` and the GitHub OAuth sign-in, profile, badge, notification, and leaderboard surface.
+- `POST /api/community-signals`, `GET /api/public-config`, `GET /api/leaderboard`, and the community validation panel. The site is now read-only and says so.
+- Zero-reference dead code and its dependencies: `lib/workflow.ts`, `demo_v2.html`, `components/`, `types/index.ts`, the Tailwind/PostCSS pipeline, and 12 direct npm dependencies.
+
+### Fixed
+- Search no longer pads unrelated nodes into an unmatched query, and no longer returns a fabricated synthesis for it.
+- A missing confidence score no longer renders as a percentage (`Math.max(62, null)` rendered 62%); the detail panel no longer shows "可信度 0%".
+- The vault pages no longer display route and signal metrics derived from the node count.
+- The trust filter is hidden when no node carries a real confidence score, instead of always returning zero results.
 
 ### Changed
-- Dashboard and community validation now load public Supabase configuration before importing browser auth
-- Community signals for real nodes now require a verified Supabase user session and execute under RLS
-- Demo community signals remain non-persisted and no longer attempt database writes
-- API helper tests import the production implementation instead of copied functions
-- lib/auth.ts: fixed NEXT_PUBLIC_* env vars to VITE_*
-- API jsonResponse now accepts optional extraHeaders
+- The four vault pages are now generated from one template (`scripts/build-vault-pages.mjs`) instead of four hand-copied files. They are gitignored build artifacts; `npm run pages:generate` regenerates them, and build/dev/test do it automatically. Generated output is byte-identical to the previous hand-written pages.
+- The homepage's two demo catalogs (`methodCatalog` and `scenarioCatalog`) are merged into one: the dispatch scenario now reads its short copy/synthesis fields from `methodCatalog`. Rendered strings are unchanged.
+- Six CSS rules that were byte-identical in the homepage inline style and `vault-page.css` (`*`, `html`, `::selection`, `#network-canvas`, `.shell`, `.brand-mark`) are extracted to `public/assets/base.css`, loaded first on both. Cascade order is preserved (each selector occurred exactly once at top level in both files).
+- The 36 declarations shared by the remaining duplicated selectors (`:root`, `body`, `body::before`, `.nav`, `.nav-inner`, `.search-input`, `.pill`, `.metric`) are likewise moved to `base.css`; each page keeps only its differing declarations. Computed styles for sampled elements are unchanged.
 
-### To Do
-- pgvector semantic search integration
-- Frontend React migration from vanilla JS pages
-- WebSocket for real-time community signals
-- Production data seeding and Cloudflare-native rate limiting
+### Added
+- Regression tests for search honesty and read-only API contracts.
+- `server/**/*.test.mjs` is now collected by Vitest, so the Node adapter tests actually run.
+- Generator tests covering per-page metadata, the conditional insights section, and navigation links.
 
 ## [1.0.0] - 2026-06-10
 

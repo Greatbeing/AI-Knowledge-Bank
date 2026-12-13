@@ -37,6 +37,8 @@ jobs:
         run: npm test
 
       - name: Verify read-only capability catalog import
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node scripts/phase1-import.mjs --out /tmp/phase1-capability-catalog.json
           node --input-type=module <<'NODE'

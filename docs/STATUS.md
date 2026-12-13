@@ -1,5 +1,7 @@
 # 状态交接（2026-11-26 凌晨）
 
+> 修复记录（2026-12-13）：原文混入 12 个控制字符并被吞掉若干字符（如 `assets/`、`001–006`、`node:`、`npx`、代码围栏），git 因此将其视为二进制。已按上下文逐一还原并归一化为 UTF-8/LF；文中带有日期的历史结论不追溯修改，其中个别断言（如 Dockerfile 镜像版本、`notice.level=demo`）记录的是当时状态。
+
 > 给明早的自己：这个项目**没有转型**，仍是 AI Knowledge Bank（三库 + 跨库检索 + 社区验证）。个人品牌页只作为独立页 `portfolio.html` 保留。今晚的核心进展是：**把「本地轻量数据层」做出来并跑通了，三库有了真实数据、能读能写**。
 
 ## 一句话现状
@@ -52,7 +54,67 @@ npm run dev:local      # = node server/dev-server.mjs → http://127.0.0.1:4319
 - 若暂时没有云端资源，就把「本地可运行 + 文档」作为这一阶段成果，先继续补前端贡献 UI。
 
 ## 本轮补充（早上 · 继续执行）
-- 修好三库子页在零依赖本地服务的运行：新增 lib/supabase-config.mjs（纯 JS 孪生，浏览器可直跑），ssets/vault-page.js、dashboard.html 的浏览器侧 import 指向 .mjs；.ts 保留给 tsc/测试。
+- 修好三库子页在零依赖本地服务的运行：新增 lib/supabase-config.mjs（纯 JS 孪生，浏览器可直跑），assets/vault-page.js、dashboard.html 的浏览器侧 import 指向 .mjs；.ts 保留给 tsc/测试。
 - local 数据源卡片标签由 Supabase 改为 Local，避免误标。
 - 验证：knowledge / tools / cases 各渲染 3 条真实数据；/api/search 跨库命中（「模型」→ 知识3/工具1/案例2；「告警」→ 案例1）。
 - 已合并 2eed23b（PR #13）。
+
+## 2026-11-28 分支整合（本轮）
+
+- 合并 **#15（含 #14 全部提交）**：生产安全加固（触发器锁定用户角色/声望/计数、公开读改用 anon key 以保留 RLS、公开视图脱敏、校验/合并/分叉信号治理）+ **Oracle 部署路径**（Node 适配器复用现有 Fetch handler、Docker/Nginx/Compose、.env.oracle.example）+ 迁移编号修正 005→006（仓库已有 005_indexes_rls_fixes.sql，避免冲突）。
+- 合并 **#16**：前端体验刷新（新增共享样式层 assets/experience-refresh.css，文案转向「可验证的 AI 能力网络」）。
+- 修复 #16 引入的**内联脚本语法错误**（zh/en 两处 metricsNote 缺逗号，导致首页真实数据脚本整体不执行；CI 不解析内联脚本故未捕获）：PR #18。
+- 关闭 #10（过时品牌首页）、#14（被 #15 取代）。
+- **保持 Draft：#17** 能力平台架构（ADR-0002 Reuse-Before-Build、ADR-0003 Capability Compression、蓝图、Phase1 导入器、检索基准）——战略级方向，不整仓并入。
+
+## 决策与下一步
+
+- **方向**：不把整仓切换到 #17 的「AI 能力平台」；先把 1.0 知识库做成线上真正可读写，再谈平台化。
+- **下一步 A（需要你的环境）**：在 Supabase 依次执行 001–006 迁移并跑 RLS/角色测试；用 .env.oracle 填 SUPABASE_URL/SUPABASE_ANON_KEY，docker compose -f docker-compose.oracle.yml up 起 API+Web（也可继续用 Cloudflare）。
+- **下一步 B（不需要凭据，我可继续）**：把 #17 的只读导入器 / 检索基准拆成小 PR 试点，用数据验证「复用/压缩」是否真提升检索质量。
+- 待办小项：Dockerfile 前端构建用 node:22-alpine，与 .nvmrc(24) 不一致，建议统一到 24。
+
+## 本地回归（合并后）
+
+
+npm run dev:local：health 9/9/12、三库 3/3/3、knowledge/tools/cases 子页真实数据、/contribute.html 闭环可用；
+node server/oracle-api.mjs 适配器 health 200 / runtime=oracle-node / 非 API 404。
+
+## 2026-11-28 检索基准试点（本轮，已合并）
+
+- **#19**：零依赖检索评测器 scripts/retrieval-eval.mjs + 12 条人工标注基准（9 条真实节点），对比 literal / keyword / structured；Dockerfile 基础镜像统一为 node:24-alpine。
+- **#20**：只读能力目录导入器 scripts/build-catalog.mjs（db.json → data/catalog.local.json，含 provenance，确定性产物，catalog:check 可校验）；评测器可直接消费该目录，形成「导入器 → 目录 → 基准」闭环。
+- **数据结论（k=3）**：literal（当前 /api/search 行为）Recall/MRR/nDCG/P@1 全为 0；keyword（无权重词元）MRR 0.9028；structured（字段加权 n-gram）MRR 0.9583 / nDCG 0.9692 / P@1 0.9167。
+- **含义**：主要收益来自把条目/查询压缩成 n-gram 词元表示；字段加权是次要增益。**当前线上检索对自然语言问法基本失效**，这是可落地的高价值修复点。
+- 局限：9 条 / 12 查询，单人标注；需扩样并独立复核。
+
+**建议下一步**：把 structured 检索接进 /api/search（先只读、保留 fallback），用同一基准做回归；再扩到 50+ 查询与更大目录。
+
+## 2026-11-29 战略落地第一批（已合并 21e01d0，PR #21）
+
+- **结构化检索接入线上 API**：functions/api 的 filterNodes 从整串子串匹配升级为字段加权 n-gram 词元检索（ADR-0003）。真实数据基准：旧方案 Recall 0 → 新方案 MRR 0.9583 / P@1 0.9167 / Recall@3 1.0。140/140 测试通过。
+- **诚实性标注**：fallback 载荷新增 notice.level=demo（vaults/search），UI 来源标签「Demo」→「示例」。
+- **条目模具**：docs/ENTRY_TEMPLATE.md（四段式 + validated 验收清单 + 自评/外部验证分离红线）。
+
+### 部署现状（重要）
+- **Vercel（CI 自动）**：部署的是**纯静态构建**，/api/* 返回 HTML（无 Functions 运行时）。
+- **Cloudflare pages.dev**：唯一真正运行 API 的地方，但它是**手动 wrangler 部署**的旧版本——新检索与 notice 上线需要用仓库所有者的 Cloudflare 凭据执行 npm run deploy（或 wrangler deploy）。
+- **GitHub Pages**：静态站已更新至最新（标题「能力网络」等）。
+
+### 下一步（待一号位）
+1. 提供 Cloudflare 部署方式（或授权 GitHub Action 内 wrangler），让新检索 + demo 标注真正上线；
+2. 按 docs/ENTRY_TEMPLATE.md 提交首批 10 条真实实测记录（只有一号位能提供真实数据）。
+
+## 2026-11-29 深夜：诚实性收尾与部署经验
+
+- **停止编造可信度**（PR #23 78e0f94）：API 无分数来源时返回 confidence:null + validation_status:self-validated；dev-server 的 seed 信号不再算外部验证；UI 显示「作者自验」而非百分比。本地 Playwright 实测 6 张卡片全为「作者自验」；140/140 测试通过。
+- **线上验证**（aiknowledgebank.pages.dev，已确认）：confidence=null、status=self-validated、3/3/3 真实节点、自然语言搜索命中正确。
+
+### 部署坑（重要，写给未来的自己）
+
+npx wrangler pages deploy dist --project-name aiknowledgebank **默认按当前 git 分支识别为 Preview**；从 dev 分支部署不会更新生产域名。必须：
+```bash
+git checkout main
+npx wrangler pages deploy dist --project-name aiknowledgebank --branch main --commit-dirty=true
+```
+生产域名 aiknowledgebank.pages.dev 只跟随 Production 部署。此前两次部署（b1d69804/e626380c）实际是 Preview，生产还停在旧版 6f74414，已用 --branch main 修正（d8ac7962）。

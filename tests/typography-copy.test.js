@@ -7,8 +7,7 @@ const pageNames = [
   'knowledge.html',
   'tools.html',
   'cases.html',
-  'community.html',
-  'dashboard.html'
+  'community.html'
 ];
 
 function readSource(relativePath) {
@@ -17,15 +16,13 @@ function readSource(relativePath) {
 
 const pageSources = Object.fromEntries(pageNames.map((pageName) => [pageName, readSource(pageName)]));
 const homepageSource = pageSources['index.html'];
-const dashboardSource = pageSources['dashboard.html'];
 const vaultPageSource = readSource('assets/vault-page.js');
-const sharedI18nSource = readSource('lib/shared/i18n.js');
 const typographySource = readSource('assets/typography.css');
 const typographyControlSources = {
   'index.html': homepageSource,
-  'dashboard.html': dashboardSource,
   'assets/vault-page.css': readSource('assets/vault-page.css'),
-  'assets/typography.css': typographySource
+  'assets/typography.css': typographySource,
+  'assets/experience-refresh.css': readSource('assets/experience-refresh.css')
 };
 
 function escapeRegExp(value) {
@@ -63,7 +60,8 @@ describe('shared typography', () => {
     const stylesheetTags = [...source.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>/gi)]
       .map(([tag]) => tag);
 
-    expect(stylesheetTags.at(-1)).toMatch(/\bhref=["']\.\/assets\/typography\.css["']/i);
+    expect(stylesheetTags.at(-1)).toMatch(/\bhref=["']\.\/assets\/experience-refresh\.css["']/i);
+    expect(stylesheetTags.some((tag) => /\bhref=["']\.\/assets\/typography\.css["']/i.test(tag))).toBe(true);
     expect(source).toMatch(/fonts\.googleapis\.com\/css2\?[^"']*Noto(?:\+|%20)Serif(?:\+|%20)SC/i);
     expect(source).toMatch(/fonts\.googleapis\.com\/css2\?[^"']*Noto(?:\+|%20)Sans(?:\+|%20)SC/i);
   });
@@ -94,12 +92,10 @@ describe('shared typography', () => {
     expect(typographySource).toMatch(/\.page-hero \.hero-title\s*{[^}]*font-size:\s*52px;[^}]*line-height:\s*1\.18/s);
     expect(typographySource).toMatch(/\.section-title,[\s\S]*?font-size:\s*40px;[\s\S]*?line-height:\s*1\.24/s);
     expect(typographySource).toMatch(/\.hero-copy,[\s\S]*font-size:\s*19px;[\s\S]*line-height:\s*1\.75/);
-    expect(typographySource).toMatch(/\.dashboard-state-title\s*{[^}]*font-size:\s*24px;[^}]*line-height:\s*1\.35/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*1100px\) and \(min-width:\s*861px\)[\s\S]*\.home-hero-intro \.hero-title\s*{[^}]*font-size:\s*48px/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*1100px\) and \(min-width:\s*861px\)[\s\S]*\.home-hero-panel \.hero-quick\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*860px\)[\s\S]*\.home-hero-intro \.hero-title\s*{[^}]*font-size:\s*48px/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*860px\)[\s\S]*\.page-hero \.hero-title\s*{[^}]*font-size:\s*44px/s);
-    expect(typographySource).toMatch(/@media \(max-width:\s*860px\)[\s\S]*\.dashboard-state-title\s*{[^}]*font-size:\s*22px/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*560px\)[\s\S]*\.home-hero-intro \.hero-title\s*{[^}]*font-size:\s*38px/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*560px\)[\s\S]*\.page-hero \.hero-title\s*{[^}]*font-size:\s*36px/s);
     expect(typographySource).toMatch(/@media \(max-width:\s*560px\)[\s\S]*\.metric-grid\s*{[^}]*grid-template-columns:\s*repeat\(3,/s);
@@ -112,13 +108,13 @@ describe('approved bilingual content', () => {
     const englishHomepage = localeBlock(homepageSource, 'const translations = {', 'en');
     const approvedCopy = [
       ['eyebrow', '经真实使用不断验证的 AI 方法', 'AI methods improved through real use'],
-      ['heroTitle', '让有效的 AI 实践，成为可验证、可复用的公共知识。', 'Turn effective AI practice into reusable public knowledge.'],
-      ['heroCopy', '从知识框架、执行路径和真实案例中找到答案；用过之后，把结果带回来，让下一版本更可靠。', 'Find the reasoning, workflow, and evidence behind a method. After using it, bring back the result so the next version is more reliable.'],
-      ['heroQuickTitle', '先找方法，再选工具', 'Start with the method, not the tool.'],
-      ['heroQuickCopy', '描述目标，查看为什么有效、如何执行、在哪些场景验证过。', 'Describe your goal to see why it works, how to run it, and where it has been tested.'],
-      ['primaryCta', '开始查找方法', 'Find a method'],
-      ['secondaryCta', '提交使用结果', 'Submit a result'],
-      ['finalCtaTitle', '找到一个方法，带回一次真实结果。', 'Use one method. Bring back one real result.']
+      ['heroTitle', '把有效的 AI 实践，沉淀为可验证、可复用的公共能力。', 'Turn effective AI practice into verified, reusable capabilities.'],
+      ['heroCopy', '从原理、执行路径和真实案例中找到方法，并查看每条方法的验证状态。', 'Discover the reasoning, workflows, and real-world evidence behind a method, and check its validation status.'],
+      ['heroQuickTitle', '先定义问题，再组合方法', 'Start with the problem, not the tool.'],
+      ['heroQuickCopy', '输入目标，系统将关联解释框架、执行路径与真实案例。', 'Describe your goal to connect the right principles, execution paths, and real-world cases.'],
+      ['primaryCta', '查找可用方法', 'Explore methods'],
+      ['secondaryCta', '查看等待验证的方法', 'See methods awaiting evidence'],
+      ['finalCtaTitle', '找到一个方法，先看它的验证状态。', 'Find a method and check its validation status first.']
     ];
 
     for (const [key, chinese, english] of approvedCopy) {
@@ -128,23 +124,23 @@ describe('approved bilingual content', () => {
     }
   });
 
-  it('renders equal entry points for finding and contributing evidence', () => {
-    expectLinkedI18nCopy(homepageSource, 'primaryCta', '开始查找方法');
-    expectLinkedI18nCopy(homepageSource, 'secondaryCta', '提交使用结果');
+  it('renders entry points for finding methods and methods awaiting evidence', () => {
+    expectLinkedI18nCopy(homepageSource, 'primaryCta', '查找可用方法');
+    expectLinkedI18nCopy(homepageSource, 'secondaryCta', '查看等待验证的方法');
 
     const englishHomepage = localeBlock(homepageSource, 'const translations = {', 'en');
-    expectKeyValue(englishHomepage, 'primaryCta', 'Find a method');
-    expectKeyValue(englishHomepage, 'secondaryCta', 'Submit a result');
+    expectKeyValue(englishHomepage, 'primaryCta', 'Explore methods');
+    expectKeyValue(englishHomepage, 'secondaryCta', 'See methods awaiting evidence');
   });
 
   it('maps each vault promise to the correct page and locale', () => {
     const chineseVaultCopy = localeBlock(vaultPageSource, 'const dictionaries = {', 'zh');
     const englishVaultCopy = localeBlock(vaultPageSource, 'const dictionaries = {', 'en');
     const pagePromises = [
-      ['pageTitleKnowledge', '先理解为什么，再决定用什么。', 'Understand why before choosing what to use.'],
-      ['pageTitleTools', '把有效方法，变成可以重复执行的路径。', 'Turn effective methods into repeatable execution paths.'],
-      ['pageTitleCases', '用真实结果，判断一种方法能否迁移。', 'Use real outcomes to decide whether a method can transfer.'],
-      ['pageTitleCommunity', '知识因真实使用而可信。', 'Knowledge earns trust through real use.']
+      ['pageTitleKnowledge', '先理解原理，再选择方法。', 'Understand the principle before choosing a method.'],
+      ['pageTitleTools', '把有效方法，变成可复用的执行流程。', 'Turn effective methods into reusable workflows.'],
+      ['pageTitleCases', '用真实结果，判断方法是否值得迁移。', 'Use real outcomes to judge whether a method transfers.'],
+      ['pageTitleCommunity', '等待更多证据的方法。', 'Methods awaiting more evidence.']
     ];
 
     for (const [key, chinese, english] of pagePromises) {
@@ -196,37 +192,19 @@ describe('truthful and concise homepage content', () => {
   });
 });
 
-describe('Dashboard bilingual authentication', () => {
-  it('exposes one language toggle and state-scoped translation hooks', () => {
-    expect(dashboardSource.match(/\bid=["']language-toggle["']/gi) ?? []).toHaveLength(1);
-
-    const requiredStart = dashboardSource.indexOf('id="auth-required"');
-    const unavailableStart = dashboardSource.indexOf('id="auth-unavailable"');
-    const contentStart = dashboardSource.indexOf('id="dashboard-content"');
-    const requiredState = dashboardSource.slice(requiredStart, unavailableStart);
-    const unavailableState = dashboardSource.slice(unavailableStart, contentStart);
-
-    expect(requiredStart).toBeGreaterThanOrEqual(0);
-    expect(unavailableStart).toBeGreaterThan(requiredStart);
-    expect(contentStart).toBeGreaterThan(unavailableStart);
-    expect(requiredState).toContain('data-i18n="dashboard.authRequired.title"');
-    expect(requiredState).toContain('data-i18n="dashboard.authRequired.copy"');
-    expect(unavailableState).toContain('data-i18n="dashboard.authUnavailable.title"');
-    expect(unavailableState).toContain('data-i18n="dashboard.authUnavailable.copy"');
+describe('truthful vault page metrics', () => {
+  it('does not invent route or signal counts from the node count', () => {
+    expect(vaultPageSource).not.toMatch(/pageCount\s*\*\s*(?:2|6|8)/);
+    expect(vaultPageSource).not.toContain('metric-routes');
+    expect(vaultPageSource).not.toContain('metric-signals');
   });
 
-  it('defines the approved auth-state copy in the correct locale', () => {
-    const chineseDashboardCopy = localeBlock(sharedI18nSource, 'export const translations = {', 'zh');
-    const englishDashboardCopy = localeBlock(sharedI18nSource, 'export const translations = {', 'en');
-    const approvedAuthCopy = [
-      ['dashboard.authRequired.title', '登录后继续验证与贡献', 'Sign in to keep validating and contributing.'],
-      ['dashboard.authRequired.copy', '使用 GitHub 登录，提交使用结果并查看信誉、徽章和通知。', 'Sign in with GitHub to submit results and review your reputation, badges, and notifications.'],
-      ['dashboard.authUnavailable.title', '此部署未启用用户登录', 'Sign-in is unavailable on this deployment']
-    ];
+  it('does not render a fabricated confidence floor on the homepage', () => {
+    expect(homepageSource).not.toMatch(/Math\.max\(\s*62/);
+  });
 
-    for (const [key, chinese, english] of approvedAuthCopy) {
-      expectKeyValue(chineseDashboardCopy, key, chinese);
-      expectKeyValue(englishDashboardCopy, key, english);
-    }
+  it('hides the trust filter until a node carries a real confidence score', () => {
+    expect(vaultPageSource).toMatch(/trustFilter\.hidden\s*=\s*!hasRealConfidence/);
+    expect(vaultPageSource).toMatch(/function syncTrustFilter/);
   });
 });

@@ -1,0 +1,105 @@
+/* Shared base rules used by the homepage and the vault pages.
+   Extracted verbatim from identical rules that existed in both
+   index.html's inline <style> and assets/vault-page.css.
+   Loaded first, so page stylesheets can still override these. */
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  color: white;
+  background: var(--jade);
+}
+
+#network-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.86;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: block;
+  object-fit: contain;
+  box-shadow: 0 12px 28px rgba(15, 159, 142, 0.24);
+}
+
+:root {
+  --ink: #111827;
+  --muted: #667085;
+  --line: rgba(17, 24, 39, 0.1);
+  --paper: #f7f8f4;
+  --jade: #0f9f8e;
+  --blue: #2563eb;
+  --gold: #d3912c;
+  --coral: #d96a43;
+  --violet: #6d5bd0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+        linear-gradient(rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.nav {
+  position: fixed;
+  z-index: 30;
+  min-height: 78px;
+  color: rgba(255, 255, 255, 0.82);
+  background:
+        linear-gradient(90deg, rgba(32, 35, 46, 0.96), rgba(48, 50, 61, 0.94)),
+        rgba(32, 35, 46, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 42px rgba(17, 24, 39, 0.12);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+.nav-inner {
+  min-height: 78px;
+}
+
+.search-input {
+  border-radius: 8px;
+}
+
+.pill {
+  border-radius: 999px;
+  border: 1px solid rgba(17, 24, 39, 0.09);
+}
+
+.metric {
+  border-radius: 8px;
+}

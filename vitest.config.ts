@@ -5,7 +5,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    include: ['tests/**/*.test.ts', 'tests/**/*.test.js'],
+    globalSetup: ['./tests/vault-pages.setup.mjs'],
+    include: ['tests/**/*.test.ts', 'tests/**/*.test.js', 'server/**/*.test.mjs'],
   },
   resolve: {
     alias: {
