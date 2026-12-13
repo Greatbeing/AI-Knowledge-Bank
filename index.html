@@ -45,6 +45,7 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="./assets/base.css" />
   <style>
     :root {
       --ink: #111827;
@@ -59,18 +60,7 @@
       --gold: #d3912c;
       --coral: #d96a43;
       --violet: #6d5bd0;
-    }
-
-    * {
-      box-sizing: border-box;
-      letter-spacing: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
+    }    body {
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
@@ -94,29 +84,7 @@
         linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
       background-size: 56px 56px;
       mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92), transparent 78%);
-    }
-
-    ::selection {
-      color: white;
-      background: var(--jade);
-    }
-
-    #network-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      pointer-events: none;
-      opacity: 0.86;
-    }
-
-    .shell {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    .liquid {
+    }    .liquid {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.36));
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow:
@@ -149,16 +117,6 @@
       min-height: 78px;
       margin: 0 auto;
     }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      display: block;
-      object-fit: contain;
-      box-shadow: 0 12px 28px rgba(15, 159, 142, 0.24);
-    }
-
     .hero-mark {
       width: 86px;
       height: 86px;
@@ -2836,9 +2794,11 @@
         marketing: {
           query: '跨境营销团队要用 AI 重做本地化 SOP',
           synthesis: '先把本地化拆成语言、文化、渠道和合规四类判断，再用 Agent 链完成翻译评审和素材复用，最后拿真实广告结果校验。',
+          scenarioSynthesis: '先用本地化决策框架确定市场变量，再选择翻译评审 Agent 和素材复用工作流，最后参考拉美市场 SOP 的验证记录。',
           knowledge: {
             title: '本地化判断框架',
             copy: '把“翻译得对不对”升级为“用户是否理解、是否信任、是否愿意行动”。',
+            scenarioCopy: '拆分语言、文化、渠道和合规四类变量。',
             reason: '适合先统一团队判断标准，避免每个市场各做各的。',
             improved: '先建立语言、文化、渠道、合规四象限，每个素材上线前都要标注风险、受众和预期动作。',
             confidence: 91
@@ -2846,6 +2806,7 @@
           tool: {
             title: '翻译评审 Agent 链',
             copy: '用生成、校验、风格统一、风险标注四步完成本地化初稿。',
+            scenarioCopy: '生成、校验、风格统一、风险标注四步联动。',
             reason: '工具层负责把判断框架变成可以每天执行的工作流。',
             improved: '把 Agent 链拆成 Brief 解析、初稿生成、本地语气校准、禁用词检查、A/B 版本输出五个节点。',
             confidence: 86
@@ -2853,6 +2814,7 @@
           case: {
             title: '拉美素材复用案例',
             copy: '复用 37 条广告素材，按地区重新校准表达并追踪点击率变化。',
+            scenarioCopy: '复用 37 条广告素材，验证点击率提升。',
             reason: '案例层提供“这种方法在哪些市场有效”的证据。',
             improved: '优先选择已有转化数据的素材，记录改写前后 CTR、CPA 和评论语义变化，形成下一轮 SOP。',
             confidence: 83
@@ -2861,9 +2823,11 @@
         education: {
           query: '培训机构要为老师建立 AI 助教工作流',
           synthesis: '先界定老师和 AI 的边界，再把备课、课堂问答、作业反馈分成三个可控流程，最后用小班课程数据验证效果。',
+          scenarioSynthesis: '先确定教学目标和教师角色边界，再调度课前备课、课堂问答、课后反馈三个工具链，并参考小班课提效案例。',
           knowledge: {
             title: 'AI 助教边界模型',
             copy: '把解释、练习、反馈、评估拆开，明确哪些交给 AI，哪些必须由老师判断。',
+            scenarioCopy: '区分解释、练习、反馈和评估四类教学任务。',
             reason: '教育场景最怕泛化，先定义边界能降低误用风险。',
             improved: '为每类教学任务写出“AI 可做、老师复核、禁止自动化”三列规则，并随课程持续更新。',
             confidence: 88
@@ -2871,6 +2835,7 @@
           tool: {
             title: '备课到反馈工作流',
             copy: '串联课程大纲、例题生成、学生画像、反馈摘要四个节点。',
+            scenarioCopy: '课程大纲、例题生成、学生画像和反馈摘要串联。',
             reason: '让老师每天真正省时间，而不是多维护一个系统。',
             improved: '把课前材料生成、课堂高频问题聚类、课后个性化反馈做成三个模板，老师只改关键判断。',
             confidence: 84
@@ -2878,6 +2843,7 @@
           case: {
             title: '小班课助教复盘',
             copy: '老师批改时间减少，学生问题被更快聚类，复习材料更贴近薄弱点。',
+            scenarioCopy: '教师批改时间减少，学生问题被更快聚类。',
             reason: '用真实课堂结果证明工作流是否值得扩散。',
             improved: '记录每节课的提问数量、反馈耗时、二次答疑率，连续四周后再决定是否合并为标准流程。',
             confidence: 79
@@ -2886,9 +2852,11 @@
         support: {
           query: '客服团队要把高频问题变成自动化案例库',
           synthesis: '先做意图分类和升级边界，再用 FAQ 聚类生成回复流程，最后用真实工单验证自动化覆盖率。',
+          scenarioSynthesis: '先识别问题意图和升级边界，再用 FAQ 聚类工具生成回复流程，最后用真实工单验证自动化覆盖率。',
           knowledge: {
             title: '客服意图分类框架',
             copy: '把问题分为查询、操作、异常、投诉和升级，避免 AI 把敏感问题自动答错。',
+            scenarioCopy: '把问题分为查询、操作、异常、投诉和升级。',
             reason: '分类越清晰，自动化越容易被团队信任。',
             improved: '为每类意图绑定风险等级、必要字段和升级条件，让 AI 只处理可控范围。',
             confidence: 89
@@ -2896,6 +2864,7 @@
           tool: {
             title: 'FAQ 聚类与回复 Agent',
             copy: '自动归并同义问题，生成可审核的回复草案和知识库条目。',
+            scenarioCopy: '自动归并同义问题，生成可审核的回复草案。',
             reason: '把聊天记录转成可维护的工具流，减少重复劳动。',
             improved: '每天自动聚类新工单，输出待审核 FAQ、标准回复、升级建议和需要人工补充的缺口。',
             confidence: 82
@@ -2903,6 +2872,7 @@
           case: {
             title: '工单自动化覆盖案例',
             copy: '高频问题自动命中率提升，人工升级路径更清楚。',
+            scenarioCopy: '高频问题自动命中率提升，人工升级更清晰。',
             reason: '用覆盖率和满意度判断是否进入主干知识库。',
             improved: '用命中率、人工改写率、客户追问率三个指标评估，每周合并表现稳定的回答版本。',
             confidence: 80
@@ -2913,9 +2883,11 @@
         marketing: {
           query: 'A cross-border marketing team rebuilds localization SOPs with AI',
           synthesis: 'Split localization into language, culture, channel, and compliance decisions, run a translation-review agent chain, then validate with campaign outcomes.',
+          scenarioSynthesis: 'Start with a localization decision frame, route into translation-review agents and content reuse workflows, then cite validated LatAm campaign evidence.',
           knowledge: {
             title: 'Localization Decision Frame',
             copy: 'Move from “is the translation correct” to “will users understand, trust, and act on it”.',
+            scenarioCopy: 'Separate language, culture, channel, and compliance variables.',
             reason: 'Useful when teams need one shared standard across markets.',
             improved: 'Create a four-quadrant review for language, culture, channel, and compliance, with risk, audience, and intended action labeled before launch.',
             confidence: 91
@@ -2923,6 +2895,7 @@
           tool: {
             title: 'Translation Review Agent Chain',
             copy: 'Draft, check, align tone, and label risk in a repeatable route.',
+            scenarioCopy: 'Drafting, checking, tone alignment, and risk labeling in one route.',
             reason: 'The tool layer turns the decision frame into daily execution.',
             improved: 'Break the route into brief parsing, first draft, local tone check, restricted-term review, and A/B variant output.',
             confidence: 86
@@ -2930,6 +2903,7 @@
           case: {
             title: 'LatAm Content Reuse Case',
             copy: 'Reuse 37 ad assets with localized expression and tracked click-through changes.',
+            scenarioCopy: '37 ad assets reused with validated click-through lift.',
             reason: 'The case layer shows where this method has evidence.',
             improved: 'Start with assets that already have conversion data, then record CTR, CPA, and comment semantics before and after localization.',
             confidence: 83
@@ -2938,9 +2912,11 @@
         education: {
           query: 'A training company builds AI teaching-assistant workflows',
           synthesis: 'Define teacher and AI boundaries first, split prep, classroom Q&A, and assignment feedback into controlled flows, then validate with small-class data.',
+          scenarioSynthesis: 'Define teaching goals and role boundaries, route into prep, Q&A, and feedback toolchains, then compare with small-class efficiency cases.',
           knowledge: {
             title: 'AI Teaching Boundary Model',
             copy: 'Separate explanation, practice, feedback, and assessment, then decide what AI can do and what teachers must judge.',
+            scenarioCopy: 'Separate explanation, practice, feedback, and assessment tasks.',
             reason: 'Education needs boundaries before automation.',
             improved: 'For each teaching task, write three rules: AI may handle, teacher must review, and never automate.',
             confidence: 88
@@ -2948,6 +2924,7 @@
           tool: {
             title: 'Prep-to-Feedback Workflow',
             copy: 'Connect syllabus, example generation, learner profiles, and feedback summaries.',
+            scenarioCopy: 'Connect syllabus, examples, learner profiles, and feedback summaries.',
             reason: 'The workflow must save teacher time instead of adding system upkeep.',
             improved: 'Create three templates for lesson prep, question clustering, and personalized feedback, with teachers editing only key judgments.',
             confidence: 84
@@ -2955,6 +2932,7 @@
           case: {
             title: 'Small-Class Assistant Review',
             copy: 'Teacher grading time dropped, student questions clustered faster, and review material matched weak points.',
+            scenarioCopy: 'Teacher grading time reduced and student questions clustered faster.',
             reason: 'Classroom outcomes decide whether the workflow should spread.',
             improved: 'Track questions, feedback time, and follow-up rate for four weeks before merging the process into a standard SOP.',
             confidence: 79
@@ -2963,9 +2941,11 @@
         support: {
           query: 'A support team turns FAQs into an automation case library',
           synthesis: 'Classify intent and escalation boundaries, use FAQ clustering to generate reply flows, then validate automation coverage with real tickets.',
+          scenarioSynthesis: 'Classify intent and escalation boundaries, use FAQ clustering to create reply flows, then validate coverage with real tickets.',
           knowledge: {
             title: 'Support Intent Taxonomy',
             copy: 'Group issues into query, operation, exception, complaint, and escalation so AI does not answer sensitive cases blindly.',
+            scenarioCopy: 'Group issues into query, operation, exception, complaint, and escalation.',
             reason: 'Clear taxonomy makes automation easier to trust.',
             improved: 'Attach risk level, required fields, and escalation rules to each intent so AI stays inside controllable work.',
             confidence: 89
@@ -2973,6 +2953,7 @@
           tool: {
             title: 'FAQ Clustering Reply Agent',
             copy: 'Merge equivalent questions and create reviewable reply drafts and knowledge entries.',
+            scenarioCopy: 'Merge equivalent issues and create reviewable reply drafts.',
             reason: 'Turns scattered chat history into maintainable workflow.',
             improved: 'Cluster new tickets daily and output pending FAQs, standard replies, escalation suggestions, and missing knowledge gaps.',
             confidence: 82
@@ -2980,6 +2961,7 @@
           case: {
             title: 'Ticket Automation Case',
             copy: 'Higher hit rate on frequent issues and clearer human escalation.',
+            scenarioCopy: 'Higher hit rate on frequent issues and clearer human escalation.',
             reason: 'Coverage and satisfaction show whether it belongs in the main vault.',
             improved: 'Evaluate hit rate, human rewrite rate, and customer follow-up rate, then merge stable answers every week.',
             confidence: 80
@@ -2988,126 +2970,6 @@
       }
     };
 
-    const scenarioCatalog = {
-      zh: {
-        marketing: {
-          query: '跨境营销团队要用 AI 重做本地化 SOP',
-          synthesis: '先用本地化决策框架确定市场变量，再选择翻译评审 Agent 和素材复用工作流，最后参考拉美市场 SOP 的验证记录。',
-          knowledge: {
-            title: '本地化判断框架',
-            copy: '拆分语言、文化、渠道和合规四类变量。',
-            confidence: 91
-          },
-          tool: {
-            title: '翻译评审 Agent 链',
-            copy: '生成、校验、风格统一、风险标注四步联动。',
-            confidence: 86
-          },
-          case: {
-            title: '拉美素材复用案例',
-            copy: '复用 37 条广告素材，验证点击率提升。',
-            confidence: 83
-          }
-        },
-        education: {
-          query: '培训机构要为老师建立 AI 助教工作流',
-          synthesis: '先确定教学目标和教师角色边界，再调度课前备课、课堂问答、课后反馈三个工具链，并参考小班课提效案例。',
-          knowledge: {
-            title: 'AI 助教边界模型',
-            copy: '区分解释、练习、反馈和评估四类教学任务。',
-            confidence: 88
-          },
-          tool: {
-            title: '备课到反馈工作流',
-            copy: '课程大纲、例题生成、学生画像和反馈摘要串联。',
-            confidence: 84
-          },
-          case: {
-            title: '小班课助教复盘',
-            copy: '教师批改时间减少，学生问题被更快聚类。',
-            confidence: 79
-          }
-        },
-        support: {
-          query: '客服团队要把高频问题变成自动化案例库',
-          synthesis: '先识别问题意图和升级边界，再用 FAQ 聚类工具生成回复流程，最后用真实工单验证自动化覆盖率。',
-          knowledge: {
-            title: '客服意图分类框架',
-            copy: '把问题分为查询、操作、异常、投诉和升级。',
-            confidence: 89
-          },
-          tool: {
-            title: 'FAQ 聚类与回复 Agent',
-            copy: '自动归并同义问题，生成可审核的回复草案。',
-            confidence: 82
-          },
-          case: {
-            title: '工单自动化覆盖案例',
-            copy: '高频问题自动命中率提升，人工升级更清晰。',
-            confidence: 80
-          }
-        }
-      },
-      en: {
-        marketing: {
-          query: 'A cross-border marketing team rebuilds localization SOPs with AI',
-          synthesis: 'Start with a localization decision frame, route into translation-review agents and content reuse workflows, then cite validated LatAm campaign evidence.',
-          knowledge: {
-            title: 'Localization Decision Frame',
-            copy: 'Separate language, culture, channel, and compliance variables.',
-            confidence: 91
-          },
-          tool: {
-            title: 'Translation Review Agent Chain',
-            copy: 'Drafting, checking, tone alignment, and risk labeling in one route.',
-            confidence: 86
-          },
-          case: {
-            title: 'LatAm Content Reuse Case',
-            copy: '37 ad assets reused with validated click-through lift.',
-            confidence: 83
-          }
-        },
-        education: {
-          query: 'A training company builds AI teaching-assistant workflows',
-          synthesis: 'Define teaching goals and role boundaries, route into prep, Q&A, and feedback toolchains, then compare with small-class efficiency cases.',
-          knowledge: {
-            title: 'AI Teaching Boundary Model',
-            copy: 'Separate explanation, practice, feedback, and assessment tasks.',
-            confidence: 88
-          },
-          tool: {
-            title: 'Prep-to-Feedback Workflow',
-            copy: 'Connect syllabus, examples, learner profiles, and feedback summaries.',
-            confidence: 84
-          },
-          case: {
-            title: 'Small-Class Assistant Review',
-            copy: 'Teacher grading time reduced and student questions clustered faster.',
-            confidence: 79
-          }
-        },
-        support: {
-          query: 'A support team turns FAQs into an automation case library',
-          synthesis: 'Classify intent and escalation boundaries, use FAQ clustering to create reply flows, then validate coverage with real tickets.',
-          knowledge: {
-            title: 'Support Intent Taxonomy',
-            copy: 'Group issues into query, operation, exception, complaint, and escalation.',
-            confidence: 89
-          },
-          tool: {
-            title: 'FAQ Clustering Reply Agent',
-            copy: 'Merge equivalent issues and create reviewable reply drafts.',
-            confidence: 82
-          },
-          case: {
-            title: 'Ticket Automation Case',
-            copy: 'Higher hit rate on frequent issues and clearer human escalation.',
-            confidence: 80
-          }
-        }
-      }
-    };
 
     const languageToggle = document.getElementById('language-toggle');
     let currentLanguage = ['zh', 'en'].includes(localStorage.getItem('language'))
@@ -3526,20 +3388,20 @@
 
     function renderScenario(key, animate) {
       activeScenario = key;
-      const data = scenarioCatalog[currentLanguage][key];
-      if (!data) return;
+      const scenario = methodCatalog[currentLanguage][key];
+      if (!scenario) return;
 
       document.querySelectorAll('.scenario-btn').forEach((button) => {
         button.classList.toggle('is-active', button.dataset.scenario === key);
       });
 
-      document.getElementById('dispatch-query').textContent = data.query;
-      document.getElementById('dispatch-synthesis').textContent = data.synthesis;
+      document.getElementById('dispatch-query').textContent = scenario.query;
+      document.getElementById('dispatch-synthesis').textContent = scenario.scenarioSynthesis;
 
       ['knowledge', 'tool', 'case'].forEach((type) => {
-        document.getElementById(`result-${type}-title`).textContent = data[type].title;
-        document.getElementById(`result-${type}-copy`).textContent = data[type].copy;
-        document.getElementById(`result-${type}-confidence`).style.width = `${data[type].confidence}%`;
+        document.getElementById(`result-${type}-title`).textContent = scenario[type].title;
+        document.getElementById(`result-${type}-copy`).textContent = scenario[type].scenarioCopy;
+        document.getElementById(`result-${type}-confidence`).style.width = `${scenario[type].confidence}%`;
       });
 
       if (animate) {
@@ -3554,7 +3416,7 @@
         });
       }
 
-      syncDispatchResults(data.query);
+      syncDispatchResults(scenario.query);
     }
 
     let dispatchRequestId = 0;
