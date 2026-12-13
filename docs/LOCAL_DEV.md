@@ -6,8 +6,13 @@
 ## 运行
 
 ```bash
+npm run pages:generate   # 生成四库页（knowledge/tools/cases/community.html，gitignored）
 npm run dev:local        # = node server/dev-server.mjs   → http://127.0.0.1:4319
 ```
+
+四库页由 `scripts/build-vault-pages.mjs` 从单一模板生成，不要直接编辑生成文件，
+改模板或 `PAGES` 配置后重新运行上面的生成命令。`npm run dev` / `npm run build`
+和测试前置都会自动生成。
 
 打开首页即可看到三库计数是真实数字、条目是真实方法。
 

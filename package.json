@@ -5,9 +5,10 @@
   "type": "module",
   "description": "A Complex Adaptive System for human skill evolution in the AI era",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run pages:generate && vite",
     "dev:local": "node server/dev-server.mjs",
-    "build": "tsc && vite build",
+    "pages:generate": "node scripts/build-vault-pages.mjs",
+    "build": "npm run pages:generate && tsc && vite build",
     "preview": "npm run build && wrangler dev",
     "lint": "eslint . --max-warnings 0",
     "check:text": "node scripts/check-text-health.mjs",

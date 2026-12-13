@@ -16,9 +16,13 @@ All notable changes to this project will be documented in this file.
 - The vault pages no longer display route and signal metrics derived from the node count.
 - The trust filter is hidden when no node carries a real confidence score, instead of always returning zero results.
 
+### Changed
+- The four vault pages are now generated from one template (`scripts/build-vault-pages.mjs`) instead of four hand-copied files. They are gitignored build artifacts; `npm run pages:generate` regenerates them, and build/dev/test do it automatically. Generated output is byte-identical to the previous hand-written pages.
+
 ### Added
 - Regression tests for search honesty and read-only API contracts.
 - `server/**/*.test.mjs` is now collected by Vitest, so the Node adapter tests actually run.
+- Generator tests covering per-page metadata, the conditional insights section, and navigation links.
 
 ## [1.0.0] - 2026-06-10
 

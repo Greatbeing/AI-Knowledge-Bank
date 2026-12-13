@@ -47,10 +47,6 @@ The check script itself is skipped because it contains the mojibake signatures i
 ```text
 AI Knowledge Bank
 |-- index.html                 # Main public experience
-|-- knowledge.html             # Knowledge Vault page
-|-- tools.html                 # Tools Vault page
-|-- cases.html                 # Cases Vault page
-|-- community.html             # Community page
 |-- assets/                    # Shared CSS, JS, and visual assets
 |-- data/                      # Catalog source nodes and retrieval benchmark
 |-- functions/api/             # Read-only Cloudflare Pages Functions API
@@ -58,6 +54,13 @@ AI Knowledge Bank
 |-- types/                     # Shared TypeScript definitions
 `-- scripts/                   # Catalog build, retrieval eval, verification
 ```
+
+The four vault pages (`knowledge.html`, `tools.html`, `cases.html`,
+`community.html`) are **generated** from a single template in
+`scripts/build-vault-pages.mjs` and are gitignored. Run
+`npm run pages:generate` before serving the repo root directly
+(e.g. `npm run dev:local`); `npm run dev`, `npm run build`, and the test
+setup all regenerate them automatically.
 
 ## Recent Completed Work
 
