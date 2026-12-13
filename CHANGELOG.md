@@ -18,6 +18,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - The four vault pages are now generated from one template (`scripts/build-vault-pages.mjs`) instead of four hand-copied files. They are gitignored build artifacts; `npm run pages:generate` regenerates them, and build/dev/test do it automatically. Generated output is byte-identical to the previous hand-written pages.
+- The homepage's two demo catalogs (`methodCatalog` and `scenarioCatalog`) are merged into one: the dispatch scenario now reads its short copy/synthesis fields from `methodCatalog`. Rendered strings are unchanged.
+- Six CSS rules that were byte-identical in the homepage inline style and `vault-page.css` (`*`, `html`, `::selection`, `#network-canvas`, `.shell`, `.brand-mark`) are extracted to `public/assets/base.css`, loaded first on both. Cascade order is preserved (each selector occurred exactly once at top level in both files).
 
 ### Added
 - Regression tests for search honesty and read-only API contracts.

@@ -10,18 +10,7 @@
   --gold: #d3912c;
   --coral: #d96a43;
   --violet: #6d5bd0;
-}
-
-* {
-  box-sizing: border-box;
-  letter-spacing: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
+}body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
@@ -45,29 +34,7 @@ body::before {
     linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.94), transparent 78%);
-}
-
-#network-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  pointer-events: none;
-  opacity: 0.86;
-}
-
-::selection {
-  color: white;
-  background: var(--jade);
-}
-
-.shell {
-  width: min(1180px, calc(100% - 40px));
-  margin: 0 auto;
-}
-
-.mt-6 {
+}.mt-6 {
   margin-top: 24px;
 }
 
@@ -103,16 +70,6 @@ body::before {
   text-decoration: none;
   font-weight: 700;
 }
-
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  display: block;
-  object-fit: contain;
-  box-shadow: 0 12px 28px rgba(15, 159, 142, 0.24);
-}
-
 .nav-links,
 .nav-actions {
   display: flex;
