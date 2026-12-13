@@ -352,3 +352,32 @@ describe('API request handler', () => {
     expect(payload).toMatchObject({ ok: false, error: 'upstream_error' });
   });
 });
+
+describe('search honesty', () => {
+  async function search(query, ip) {
+    const request = new Request(`https://example.test/api/search?q=${encodeURIComponent(query)}`, {
+      method: 'GET',
+      headers: { 'CF-Connecting-IP': ip }
+    });
+    const response = await onRequest({ request, env: {}, params: { path: 'search' } });
+    return { response, payload: await response.json() };
+  }
+
+  it('returns no results instead of padding unrelated nodes when nothing matches', async () => {
+    const { response, payload } = await search('zzzzqqqq', '192.0.2.240');
+
+    expect(response.status).toBe(200);
+    expect(payload.source).toBe('fallback');
+    expect(payload.results).toEqual({ knowledge: [], tools: [], cases: [] });
+    // 合成结论不得把无命中包装成一条推荐路线
+    expect(payload.synthesis).not.toContain('zzzzqqqq');
+  });
+
+  it('still fills every vault for an empty browse query', async () => {
+    const { payload } = await search('', '192.0.2.241');
+
+    expect(payload.results.knowledge.length).toBeGreaterThan(0);
+    expect(payload.results.tools.length).toBeGreaterThan(0);
+    expect(payload.results.cases.length).toBeGreaterThan(0);
+  });
+});

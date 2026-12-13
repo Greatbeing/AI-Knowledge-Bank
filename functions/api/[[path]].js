@@ -630,7 +630,10 @@ function buildVaultPayload(nodes, source, locale = 'bilingual') {
 
 function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
   const normalized = nodes.map((node) => normalizeNode(node, locale));
-  const covered = source === 'fallback' ? ensureVaultCoverage(normalized, locale, limitPerVault) : normalized;
+  // 只有空查询（浏览态）才补足各库覆盖。带查询时补位会把「无命中」变成
+  // 「返回不相关结果 + 一段编造的合成结论」，因此必须保留空结果让前端显示无匹配。
+  const shouldPad = source === 'fallback' && !String(query || '').trim();
+  const covered = shouldPad ? ensureVaultCoverage(normalized, locale, limitPerVault) : normalized;
   const grouped = {
     knowledge: covered.filter((node) => node.vault_type === 'knowledge'),
     tools: covered.filter((node) => node.vault_type === 'tool'),

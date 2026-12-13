@@ -404,13 +404,9 @@ function renderCommunitySignals() {
 
 function updateMetrics(stats = {}) {
   const nodeCount = document.getElementById('metric-nodes');
-  const routeCount = document.getElementById('metric-routes');
-  const signalCount = document.getElementById('metric-signals');
   const pageCount = latestNodes.length || Number(stats.total || 0);
 
   if (nodeCount) nodeCount.textContent = pageType === 'community' ? Number(stats.total || 0).toLocaleString() : pageCount.toLocaleString();
-  if (routeCount) routeCount.textContent = Math.max(pageCount * 2, 6).toLocaleString();
-  if (signalCount) signalCount.textContent = Math.max(pageCount * 8, 18).toLocaleString();
 }
 
 async function loadPageData() {
@@ -440,13 +436,24 @@ async function loadPageData() {
     }
 
     updateMetrics(data.stats || {});
+    syncTrustFilter(latestNodes);
     renderNodes(latestNodes);
   } catch {
     loadState = 'unavailable';
     latestNodes = [];
     updateMetrics();
+    syncTrustFilter([]);
     renderNodes([]);
   }
+}
+
+function syncTrustFilter(nodes) {
+  if (!trustFilter) return;
+  // 诚实性：没有任何条目带真实可信度时，隐藏「可信度筛选器」。
+  // 否则它是一个永远返回 0 条结果的死控件（Number(null || 0) >= 70 恒为 false）。
+  const hasRealConfidence = (nodes || []).some((node) => typeof node.confidence === 'number' && Number.isFinite(node.confidence));
+  trustFilter.hidden = !hasRealConfidence;
+  if (!hasRealConfidence) trustFilter.value = '0';
 }
 
 function renderNodes(nodes) {
@@ -625,6 +632,13 @@ async function runCrossVaultDispatch(query) {
   }
 }
 
+function trustLabel(node, dict) {
+  // 诚实性：无真实分数来源时显示验证状态，不显示编造的百分比。
+  if (node.confidence != null) return `${dict.trust} ${Math.max(0, Number(node.confidence))}%`;
+  if (node.validation_status === 'self-validated') return currentLanguage === 'en' ? 'Self-validated' : '作者自验';
+  return dict.trust;
+}
+
 function createNodeCard(node) {
   const dict = dictionaries[currentLanguage];
   const article = document.createElement('article');
@@ -639,10 +653,7 @@ function createNodeCard(node) {
 
   const trust = document.createElement('span');
   trust.className = 'trust-badge';
-  // 诚实性：无真实分数来源时显示验证状态，不显示编造的百分比
-  trust.textContent = node.confidence != null
-    ? `${dict.trust} ${Math.max(0, Number(node.confidence))}%`
-    : (node.validation_status === 'self-validated' ? (currentLanguage === 'en' ? 'Self-validated' : '作者自验') : dict.trust);
+  trust.textContent = trustLabel(node, dict);
 
   top.append(label, trust);
 
@@ -731,7 +742,7 @@ function openDetail(node) {
   const sourceRefs = normalizeList(node.source_refs);
   const scenarioTags = normalizeList(node.scenario_tags);
   const sourceName = latestSource === 'supabase' ? dict.sourceSupabase : (latestSource === 'local' ? 'Local' : dict.sourceFallback);
-  const confidence = `${dict.trust} ${Math.max(0, Number(node.confidence || 0))}%`;
+  const confidence = trustLabel(node, dict);
 
   const header = document.createElement('header');
   header.className = 'detail-header';

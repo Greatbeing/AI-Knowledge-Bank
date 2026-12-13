@@ -198,6 +198,23 @@ describe('truthful and concise homepage content', () => {
   });
 });
 
+describe('truthful vault page metrics', () => {
+  it('does not invent route or signal counts from the node count', () => {
+    expect(vaultPageSource).not.toMatch(/pageCount\s*\*\s*(?:2|6|8)/);
+    expect(vaultPageSource).not.toContain('metric-routes');
+    expect(vaultPageSource).not.toContain('metric-signals');
+  });
+
+  it('does not render a fabricated confidence floor on the homepage', () => {
+    expect(homepageSource).not.toMatch(/Math\.max\(\s*62/);
+  });
+
+  it('hides the trust filter until a node carries a real confidence score', () => {
+    expect(vaultPageSource).toMatch(/trustFilter\.hidden\s*=\s*!hasRealConfidence/);
+    expect(vaultPageSource).toMatch(/function syncTrustFilter/);
+  });
+});
+
 describe('Dashboard bilingual authentication', () => {
   it('exposes one language toggle and state-scoped translation hooks', () => {
     expect(dashboardSource.match(/\bid=["']language-toggle["']/gi) ?? []).toHaveLength(1);

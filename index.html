@@ -3571,6 +3571,31 @@
 
     let dispatchRequestId = 0;
 
+    function applyDispatchResult(type, item) {
+      const card = document.querySelector(`.result-card[data-result="${type}"]`);
+      const title = document.getElementById(`result-${type}-title`);
+      const copy = document.getElementById(`result-${type}-copy`);
+      const bar = document.getElementById(`result-${type}-confidence`);
+
+      if (!item) {
+        // 无命中时隐藏该层卡片，不保留上一轮的旧内容。
+        if (card) card.hidden = true;
+        return;
+      }
+
+      if (card) card.hidden = false;
+      if (title) title.textContent = item.title;
+      if (copy) copy.textContent = item.summary;
+
+      // 诚实性：API 未提供真实可信度时不画进度条。
+      // 旧实现用 62 作为进度下限，会把 null 渲染成 62%。
+      const hasConfidence = typeof item.confidence === 'number' && Number.isFinite(item.confidence);
+      if (bar) {
+        if (bar.parentElement) bar.parentElement.hidden = !hasConfidence;
+        if (hasConfidence) bar.style.width = `${Math.max(0, Math.min(100, item.confidence))}%`;
+      }
+    }
+
     async function syncDispatchResults(query) {
       const requestId = dispatchRequestId + 1;
       dispatchRequestId = requestId;
@@ -3579,27 +3604,9 @@
         const data = await fetchApi(`/search?q=${encodeURIComponent(query)}&locale=${currentLanguage}&limit=1`);
         if (requestId !== dispatchRequestId || !data?.ok) return;
 
-        const knowledge = data.results?.knowledge?.[0];
-        const tool = data.results?.tools?.[0];
-        const caseItem = data.results?.cases?.[0];
-
-        if (knowledge) {
-          document.getElementById('result-knowledge-title').textContent = knowledge.title;
-          document.getElementById('result-knowledge-copy').textContent = knowledge.summary;
-          document.getElementById('result-knowledge-confidence').style.width = `${Math.max(62, knowledge.confidence)}%`;
-        }
-
-        if (tool) {
-          document.getElementById('result-tool-title').textContent = tool.title;
-          document.getElementById('result-tool-copy').textContent = tool.summary;
-          document.getElementById('result-tool-confidence').style.width = `${Math.max(62, tool.confidence)}%`;
-        }
-
-        if (caseItem) {
-          document.getElementById('result-case-title').textContent = caseItem.title;
-          document.getElementById('result-case-copy').textContent = caseItem.summary;
-          document.getElementById('result-case-confidence').style.width = `${Math.max(62, caseItem.confidence)}%`;
-        }
+        applyDispatchResult('knowledge', data.results?.knowledge?.[0]);
+        applyDispatchResult('tool', data.results?.tools?.[0]);
+        applyDispatchResult('case', data.results?.cases?.[0]);
 
         document.getElementById('dispatch-synthesis').textContent = data.synthesis;
         setApiStatus(data.source === 'supabase' || data.source === 'local' ? 'connected' : 'fallback', data.source === 'supabase' || data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
