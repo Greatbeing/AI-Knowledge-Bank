@@ -6,8 +6,7 @@ const requiredPages = [
   'knowledge.html',
   'tools.html',
   'cases.html',
-  'community.html',
-  'dashboard.html'
+  'community.html'
 ];
 const distDirectory = resolve(process.cwd(), 'dist');
 const missingPages = requiredPages.filter((page) => !existsSync(resolve(distDirectory, page)));

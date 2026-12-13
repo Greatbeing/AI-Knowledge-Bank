@@ -19,9 +19,6 @@
     "catalog:check": "node scripts/build-catalog.mjs --check",
     "deploy": "npm run build && wrangler deploy"
   },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.39.0"
-  },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.42.2",
     "@eslint/js": "^9.39.4",

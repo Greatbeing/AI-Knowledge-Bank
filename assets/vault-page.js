@@ -1,5 +1,4 @@
-import { buildCommunitySignalRequest, fetchApi } from '../lib/shared/api.js';
-import { loadSupabaseConfig, mergeSupabaseRuntimeEnv } from '../lib/supabase-config.mjs';
+import { fetchApi } from '../lib/shared/api.js';
 
 const pageType = document.body.dataset.page || 'knowledge';
 const vaultKeyByPage = {
@@ -48,17 +47,9 @@ const dictionaries = {
     detailSources: '来源引用',
     detailScenarios: '适用场景',
     detailMetadata: '条目信息',
-    validationResultTitle: '验证结果',
-    validationModePersisted: '已写入后端',
-    validationModeQueued: '演示队列',
-    validationModeLocal: '本地演示',
-    validationSignal: '信号类型',
-    validationImpact: '影响权重',
-    validationConfidence: '置信度',
     nodeCount: '条目',
     signalCount: '信号',
     routeCount: '路径',
-    sourceSupabase: 'Supabase',
     sourceFallback: '示例',
     pageKickerKnowledge: '知识库 / Knowledge',
     pageTitleKnowledge: '先理解原理，再选择方法。',
@@ -82,22 +73,11 @@ const dictionaries = {
     insightTitleCases: '案例如何成为证据',
     insightCopyCases: '保留上下文、过程、结果、限制和人工复核，才有迁移价值。',
     pageKickerCommunity: '社区 / Community',
-    pageTitleCommunity: '让真实实践，推动知识持续进化。',
-    pageCopyCommunity: '使用反馈、复用记录、分叉、合并与争议共同构成演化信号。社区让证据充分的方法逐步形成共享标准。',
+    pageTitleCommunity: '等待更多证据的方法。',
+    pageCopyCommunity: '这里汇总三库中尚未经过外部复跑的条目。每条都标注了验证状态，便于判断证据强度。',
     sectionTitleCommunity: '等待进一步验证的方法',
     sectionCopyCommunity: '这里优先展示适合继续使用、质疑和补充证据的方法。',
-    insightTitleCommunity: '实践如何形成共同标准',
-    insightCopyCommunity: '先提交证据，再由不同场景复用和分叉；只有信号足够强，分支才会合并。',
-    runValidation: '验证当前条目',
-    validationReady: '选择一个条目并提交你的真实使用结果。',
-    validationRunning: '正在验证会话并提交信号...',
-    validationPersisted: '验证已记录，并计入条目的社区信号。',
-    validationQueued: '演示验证已在本地完成，不会写入数据库。',
-    validationFailed: '暂时无法提交验证，请稍后再试。',
-    validationAuthRequired: '登录后才能验证真实条目；演示条目仍可在本地体验。',
-    panelTitleCommunity: '提交使用结果',
-    panelCopyCommunity: '真实条目会以当前登录用户的身份写入；演示条目只在本地模拟，不会写入数据库。',
-    footer: 'AI Knowledge Bank：使用被验证的方法，也为下一版本贡献证据。'
+    footer: 'AI Knowledge Bank：只读目录，条目均标注验证状态。'
   },
   en: {
     navKnowledge: 'Knowledge',
@@ -138,17 +118,9 @@ const dictionaries = {
     detailSources: 'Source references',
     detailScenarios: 'Scenarios',
     detailMetadata: 'Entry metadata',
-    validationResultTitle: 'Validation Result',
-    validationModePersisted: 'Persisted to backend',
-    validationModeQueued: 'Demo queue',
-    validationModeLocal: 'Local demo',
-    validationSignal: 'Signal type',
-    validationImpact: 'Impact weight',
-    validationConfidence: 'Confidence',
     nodeCount: 'Entries',
     signalCount: 'Signals',
     routeCount: 'Routes',
-    sourceSupabase: 'Supabase',
     sourceFallback: '示例',
     pageKickerKnowledge: 'Knowledge / 知识库',
     pageTitleKnowledge: 'Understand the principle before choosing a method.',
@@ -172,22 +144,11 @@ const dictionaries = {
     insightTitleCases: 'How a case becomes evidence',
     insightCopyCases: 'Keep the context, process, outcome, limits, and human review so others can judge transferability.',
     pageKickerCommunity: 'Community / 社区',
-    pageTitleCommunity: 'Real practice is how shared knowledge evolves.',
-    pageCopyCommunity: 'Usage feedback, reuse, forks, merges, and disputes become evolution signals. The community helps evidence-backed methods mature into shared standards.',
+    pageTitleCommunity: 'Methods awaiting more evidence.',
+    pageCopyCommunity: 'This view gathers entries across the three vaults that no external party has re-run yet. Each one states its validation status so the strength of the evidence is visible.',
     sectionTitleCommunity: 'Methods awaiting further evidence',
     sectionCopyCommunity: 'This view surfaces methods ready to be used, challenged, or supported with more evidence.',
-    insightTitleCommunity: 'How practice becomes a shared standard',
-    insightCopyCommunity: 'Submit evidence, reuse and fork it across contexts, and merge only when the signal is strong enough.',
-    runValidation: 'Validate this entry',
-    validationReady: 'Choose an entry and submit a result from real use.',
-    validationRunning: 'Verifying your session and submitting the signal...',
-    validationPersisted: 'Validation recorded and added to the entry’s community signals.',
-    validationQueued: 'Demo validation completed locally; nothing was written to the database.',
-    validationFailed: 'Validation could not be submitted. Try again later.',
-    validationAuthRequired: 'Sign in to validate real entries; demo entries remain available locally.',
-    panelTitleCommunity: 'Submit a result',
-    panelCopyCommunity: 'Real entries are written with the signed-in user’s session. Demo entries are simulated locally and never written to the database.',
-    footer: 'AI Knowledge Bank: use what is verified, and contribute evidence for what comes next.'
+    footer: 'AI Knowledge Bank: a read-only catalog; every entry states its validation status.'
   }
 };
 
@@ -226,25 +187,6 @@ const insights = {
       ['Limits', 'Publish failure, risk, and transfer boundaries instead of only success.']
     ]
   }
-};
-
-const communitySignals = {
-  zh: [
-    ['验证', '提交真实结果、证据和置信度，为条目增加可追踪信号。'],
-    ['使用', '记录一次具体采用，帮助系统识别真正可复用的方法。'],
-    ['分叉', '为新行业、角色或约束建立清楚的场景版本。'],
-    ['合并', '只有分支的验证足够强，才提升为新的共享版本。'],
-    ['争议', '标记证据不足、过期或高风险内容，阻止错误经验进入共同标准。'],
-    ['衰减', '让过时条目自然降权，避免旧方法长期占据推荐位置。']
-  ],
-  en: [
-    ['Validation', 'Submit real outcomes, evidence, and confidence as a traceable signal.'],
-    ['Usage', 'Record adoption in a concrete context so reusable methods can surface.'],
-    ['Fork', 'Create a clear scenario version for a new industry, role, or constraint.'],
-    ['Merge', 'Promote a branch only when its validation is strong enough.'],
-    ['Dispute', 'Flag weak evidence, outdated practice, or high-risk content.'],
-    ['Decay', 'Lower the weight of outdated entries so old methods do not dominate.']
-  ]
 };
 
 const dispatchLayers = ['knowledge', 'tools', 'cases'];
@@ -317,9 +259,6 @@ const trustFilter = document.getElementById('trust-filter');
 const resultStatus = document.getElementById('result-status');
 const detailPanel = document.getElementById('detail-panel');
 const detailContent = document.getElementById('detail-content');
-const validationResult = document.getElementById('validation-result');
-const statusLine = document.getElementById('status-line');
-const runValidationButton = document.getElementById('run-validation');
 const dispatchForm = document.getElementById('dispatch-form');
 const dispatchQuery = document.getElementById('dispatch-query');
 const dispatchRunButton = document.getElementById('dispatch-run');
@@ -354,10 +293,8 @@ function applyLanguage(lang) {
     if (!dispatchQuery.value.trim()) dispatchQuery.value = latestDispatchQuery || getDefaultDispatchQuery();
   }
   if (languageToggle) languageToggle.textContent = dict.toggle;
-  if (statusLine) statusLine.textContent = dict.validationReady;
 
   renderInsights();
-  renderCommunitySignals();
   renderNodes(latestNodes);
   renderCurrentDispatch();
 }
@@ -370,26 +307,6 @@ function renderInsights() {
   grid.replaceChildren(...entries.map(([titleText, copyText]) => {
     const card = document.createElement('article');
     card.className = 'insight-card';
-
-    const title = document.createElement('h3');
-    title.textContent = titleText;
-
-    const copy = document.createElement('p');
-    copy.textContent = copyText;
-
-    card.append(title, copy);
-    return card;
-  }));
-}
-
-function renderCommunitySignals() {
-  const grid = document.getElementById('signal-grid');
-  if (!grid || pageType !== 'community') return;
-
-  const entries = communitySignals[currentLanguage];
-  grid.replaceChildren(...entries.map(([titleText, copyText]) => {
-    const card = document.createElement('article');
-    card.className = 'signal-card';
 
     const title = document.createElement('h3');
     title.textContent = titleText;
@@ -496,7 +413,7 @@ function updateResultStatus(shown, total) {
   if (!resultStatus) return;
 
   const dict = dictionaries[currentLanguage];
-  const sourceName = latestSource === 'supabase' ? dict.sourceSupabase : (latestSource === 'local' ? 'Local' : dict.sourceFallback);
+  const sourceName = latestSource === 'local' ? 'Local' : dict.sourceFallback;
 
   if (loadState === 'loading') {
     resultStatus.textContent = dict.resultLoading;
@@ -581,7 +498,7 @@ function renderDispatchResult(layer, item, source) {
   if (!card) return;
 
   const dict = dictionaries[currentLanguage];
-  const sourceName = source === 'supabase' ? dict.sourceSupabase : (source === 'local' ? 'Local' : dict.sourceFallback);
+  const sourceName = source === 'local' ? 'Local' : dict.sourceFallback;
   const confidence = Math.max(0, Number(item?.confidence || 0));
 
   const label = document.createElement('span');
@@ -669,7 +586,7 @@ function createNodeCard(node) {
 
   const tagRow = document.createElement('div');
   tagRow.className = 'tag-row';
-  tagRow.append(createTag(`${dict.liveSource}: ${latestSource === 'supabase' ? dict.sourceSupabase : (latestSource === 'local' ? 'Local' : dict.sourceFallback)}`));
+  tagRow.append(createTag(`${dict.liveSource}: ${latestSource === 'local' ? 'Local' : dict.sourceFallback}`));
   (node.scenario_tags || []).slice(0, 3).forEach((tag) => tagRow.append(createTag(tag)));
 
   const actions = document.createElement('div');
@@ -741,7 +658,7 @@ function openDetail(node) {
   const dict = dictionaries[currentLanguage];
   const sourceRefs = normalizeList(node.source_refs);
   const scenarioTags = normalizeList(node.scenario_tags);
-  const sourceName = latestSource === 'supabase' ? dict.sourceSupabase : (latestSource === 'local' ? 'Local' : dict.sourceFallback);
+  const sourceName = latestSource === 'local' ? 'Local' : dict.sourceFallback;
   const confidence = trustLabel(node, dict);
 
   const header = document.createElement('header');
@@ -808,121 +725,6 @@ function vaultLabel(vaultType) {
   if (vaultType === 'tool') return dict.navTools;
   if (vaultType === 'case') return dict.navCases;
   return dict.navKnowledge;
-}
-
-async function submitCommunityValidation() {
-  if (!runValidationButton || !statusLine) return;
-
-  runValidationButton.disabled = true;
-  statusLine.classList.remove('is-hot');
-  statusLine.textContent = dictionaries[currentLanguage].validationRunning;
-  if (validationResult) validationResult.replaceChildren();
-
-  try {
-    let accessToken = null;
-    const supabaseConfig = await loadSupabaseConfig(window.__ENV || {}, import.meta.env);
-    if (supabaseConfig) {
-      window.__ENV = mergeSupabaseRuntimeEnv(window.__ENV || {}, supabaseConfig);
-    }
-
-    if (['supabase', 'local'].includes(latestSource) && latestNodes[0]) {
-      if (!supabaseConfig) {
-        statusLine.textContent = dictionaries[currentLanguage].validationAuthRequired;
-        return;
-      }
-
-      const { getCurrentUser } = await import('../lib/auth.ts');
-      const session = await getCurrentUser();
-      accessToken = session?.accessToken || null;
-    }
-
-    const signalRequest = buildCommunitySignalRequest({
-      source: latestSource,
-      node: latestNodes[0],
-      accessToken,
-      signal: {
-        signal_type: 'validated',
-        impact_delta: 12,
-        confidence: 0.86,
-        metadata: {
-          page: pageType,
-          language: currentLanguage,
-          source: 'community-page'
-        }
-      }
-    });
-
-    if (signalRequest.requiresAuthentication) {
-      statusLine.textContent = dictionaries[currentLanguage].validationAuthRequired;
-      return;
-    }
-
-    const result = await fetchApi('/community-signals', signalRequest.options);
-
-    statusLine.textContent = result.persisted
-      ? dictionaries[currentLanguage].validationPersisted
-      : dictionaries[currentLanguage].validationQueued;
-    renderValidationResult(result);
-  } catch (error) {
-    if (error?.status === 401) {
-      statusLine.textContent = dictionaries[currentLanguage].validationAuthRequired;
-      return;
-    }
-    statusLine.textContent = dictionaries[currentLanguage].validationFailed;
-    renderValidationResult({
-      ok: true,
-      persisted: false,
-      source: 'fallback',
-      signal: {
-        signal_type: 'validated',
-        impact_delta: 12,
-        confidence: 0.86,
-        weighted_impact: 10.32
-      }
-    });
-  } finally {
-    statusLine.classList.add('is-hot');
-    window.setTimeout(() => {
-      runValidationButton.disabled = false;
-    }, 900);
-  }
-}
-
-function renderValidationResult(result) {
-  if (!validationResult) return;
-
-  const dict = dictionaries[currentLanguage];
-  const signal = result?.signal || {};
-  const mode = result?.persisted
-    ? dict.validationModePersisted
-    : result?.source === 'fallback'
-      ? dict.validationModeLocal
-      : dict.validationModeQueued;
-
-  const title = document.createElement('h4');
-  title.textContent = dict.validationResultTitle;
-
-  const rows = document.createElement('dl');
-  rows.append(
-    createValidationRow(dict.liveSource, mode),
-    createValidationRow(dict.validationSignal, signal.signal_type || 'validated'),
-    createValidationRow(dict.validationImpact, String(signal.weighted_impact ?? signal.impact_delta ?? 0)),
-    createValidationRow(dict.validationConfidence, `${Math.round(Number(signal.confidence || 0) * 100)}%`)
-  );
-
-  validationResult.replaceChildren(title, rows);
-}
-
-function createValidationRow(labelText, valueText) {
-  const term = document.createElement('dt');
-  term.textContent = labelText;
-
-  const value = document.createElement('dd');
-  value.textContent = valueText;
-
-  const fragment = document.createDocumentFragment();
-  fragment.append(term, value);
-  return fragment;
 }
 
 function initParticles() {
@@ -1036,7 +838,6 @@ languageToggle?.addEventListener('click', () => {
 searchInput?.addEventListener('input', () => renderNodes(latestNodes));
 sourceFilter?.addEventListener('change', () => renderNodes(latestNodes));
 trustFilter?.addEventListener('change', () => renderNodes(latestNodes));
-runValidationButton?.addEventListener('click', submitCommunityValidation);
 document.querySelectorAll('[data-detail-close]').forEach((element) => {
   element.addEventListener('click', closeDetail);
 });

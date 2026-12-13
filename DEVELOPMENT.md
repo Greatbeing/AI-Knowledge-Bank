@@ -4,13 +4,18 @@ This file tracks the current engineering state of the repository. For product vi
 
 ## Current Phase
 
-AI Knowledge Bank is in the V1.0 Beta track. The current surface includes:
+AI Knowledge Bank is a **read-only** site in the V1.0 track. The current surface includes:
 
-- Static Vite pages for the homepage, dedicated vault pages, and dashboard entry points.
-- Cloudflare Pages Functions under `functions/api/[[path]].js`.
-- Supabase migrations for CAS scoring, users, workflow, and Cross-Vault RAG.
-- Three dedicated vault pages with filtering, detail panels, community validation, and Cross-Vault Dispatch.
+- Static Vite pages for the homepage and four dedicated vault pages.
+- A read-only Cloudflare Pages Functions API under `functions/api/[[path]].js`.
+- A pinned catalog snapshot generated from `data/db.json` by `scripts/sync-fallback-nodes.mjs`.
+- Three dedicated vault pages with filtering, detail panels, and Cross-Vault Dispatch.
 - A text health gate to prevent mojibake regressions in public docs and runtime source.
+
+There is **no database, no authentication, and no write path**. The previously
+shipped Supabase backend (migrations, OAuth dashboard, community signal writes)
+was removed because the hosted project no longer resolves and every call had
+been silently falling back to demo data.
 
 ## Verification Commands
 
@@ -28,7 +33,7 @@ Use `npm run preview` after `npm run build` when visual inspection is needed.
 
 ## Text Health
 
-`npm run check:text` runs `scripts/check-text-health.mjs`. It scans public documentation and runtime source files for common mojibake signatures while skipping generated and historical folders:
+`npm run check:text` runs `scripts/check-text-health.mjs`. It scans public documentation and runtime source files for common mojibake signatures while skipping generated folders:
 
 - `.git`
 - `.vite`
@@ -45,43 +50,41 @@ AI Knowledge Bank
 |-- knowledge.html             # Knowledge Vault page
 |-- tools.html                 # Tools Vault page
 |-- cases.html                 # Cases Vault page
-|-- community.html             # Community validation page
-|-- dashboard.html             # Authentication, profile, and contribution dashboard
+|-- community.html             # Community page
 |-- assets/                    # Shared CSS, JS, and visual assets
-|-- functions/api/             # Cloudflare Pages Functions backend
-|-- lib/                       # Auth client, Supabase config, and shared browser helpers
-|-- supabase/migrations/       # Database schema and workflow migrations
+|-- data/                      # Catalog source nodes and retrieval benchmark
+|-- functions/api/             # Read-only Cloudflare Pages Functions API
+|-- lib/                       # Shared browser API client
 |-- types/                     # Shared TypeScript definitions
-`-- scripts/                   # Local verification utilities
+`-- scripts/                   # Catalog build, retrieval eval, verification
 ```
 
 ## Recent Completed Work
 
 - Phase 1: repaired quality foundation, Chinese copy, contributor text, and core verification.
-- Phase 2: improved dedicated vault pages with readable fallbacks, filtering, node details, and community signals.
+- Phase 2: improved dedicated vault pages with readable fallbacks, filtering, and node details.
 - Phase 3: added Cross-Vault Dispatch panels to all dedicated vault pages.
 - Phase 4: added text health verification and documented the guardrail.
-- Phase 5: restored the Dashboard build, secured authenticated community writes, and added production-path API and PR checks.
-- Phase 5.1: connected Cloudflare runtime public configuration to Dashboard and community authentication without exposing service-role credentials.
+- Phase 5: removed the dead Supabase backend, the OAuth dashboard, and the community signal write path; the product is now an honest read-only catalog.
+- Phase 5.1: fixed search honesty — unmatched queries no longer return padded unrelated nodes or a fabricated synthesis, and null confidence no longer renders as a percentage.
+- Phase 5.2: deleted zero-reference dead code, dead pages, and their dependencies.
 
 ## Backlog
 
 High priority:
 
-- Add a contribution flow for submitting knowledge, tool, and case candidates.
+- Decide the storage backend for a real write path (Cloudflare D1 is the leading candidate).
 - Add UI smoke checks for the dedicated vault pages.
-- Publish the existing seed corpus so production vault reads no longer use fallback data.
 
 Medium priority:
 
-- Add a lightweight analytics dashboard for evolution signals.
-- Improve Supabase Realtime integration for community signals.
-- Add authenticated authoring flows beyond community validation.
+- Expand the catalog beyond the current 9 nodes (a read-only importer already produces 231 records from pinned sources).
+- Add a lightweight analytics dashboard for retrieval usage.
 
 Future:
 
-- Add semantic pgvector search to improve Cross-Vault RAG retrieval quality.
-- Add AI-assisted node extraction and SOP generation.
+- Add semantic search to improve Cross-Vault retrieval quality.
+- Re-introduce contribution, validation, and fork flows once a storage backend exists.
 - Add governance workflows for disputes, merges, and community standards.
 
 ## Commit Expectations

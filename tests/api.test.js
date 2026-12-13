@@ -7,7 +7,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   clampNumber,
-  defaultImpact,
   filterNodes,
   normalizeLocale,
   normalizeVaultType,
@@ -257,43 +256,6 @@ describe('filterNodes', () => {
   it('handles multi-word queries with OR semantics', () => {
     const result = filterNodes(SAMPLE_NODES, '本地化 agent', 'bilingual');
     expect(result).toHaveLength(2);
-  });
-});
-
-/* -------------------------------------------------------------------------- */
-/*  defaultImpact                                                             */
-/* -------------------------------------------------------------------------- */
-
-describe('defaultImpact', () => {
-  it('returns 12 for "validated"', () => {
-    expect(defaultImpact('validated')).toBe(12);
-  });
-
-  it('returns 6 for "used"', () => {
-    expect(defaultImpact('used')).toBe(6);
-  });
-
-  it('returns 8 for "forked"', () => {
-    expect(defaultImpact('forked')).toBe(8);
-  });
-
-  it('returns 3 for "commented"', () => {
-    expect(defaultImpact('commented')).toBe(3);
-  });
-
-  it('returns 24 for "merged"', () => {
-    expect(defaultImpact('merged')).toBe(24);
-  });
-
-  it('returns -10 for "disputed"', () => {
-    expect(defaultImpact('disputed')).toBe(-10);
-  });
-
-  it('returns 1 as fallback for unknown signal types', () => {
-    expect(defaultImpact('unknown')).toBe(1);
-    expect(defaultImpact('')).toBe(1);
-    expect(defaultImpact(undefined)).toBe(1);
-    expect(defaultImpact(null)).toBe(1);
   });
 });
 

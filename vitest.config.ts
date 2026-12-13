@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    include: ['tests/**/*.test.ts', 'tests/**/*.test.js'],
+    include: ['tests/**/*.test.ts', 'tests/**/*.test.js', 'server/**/*.test.mjs'],
   },
   resolve: {
     alias: {

@@ -343,7 +343,7 @@
       transition: background 160ms ease, transform 160ms ease;
     }
 
-    .search-result[data-source="supabase"] {
+    .search-result[data-source="local"] {
       background:
         linear-gradient(135deg, rgba(15, 159, 142, 0.08), transparent 46%),
         rgba(255, 255, 255, 0.62);
@@ -1894,7 +1894,6 @@
             <a href="#live-vaults" data-i18n="moreVaults">查看真实条目</a>
             <a href="#dispatch" data-i18n="moreDispatch">开始跨库查找</a>
             <a href="#demo" data-i18n="moreValidation">验证演示</a>
-            <a href="dashboard.html" data-i18n="moreDashboard">控制台</a>
             <a href="https://github.com/Greatbeing/AI-Knowledge-Bank" target="_blank" rel="noreferrer" data-i18n="moreGithub">GitHub 仓库</a>
           </div>
         </details>
@@ -1946,7 +1945,7 @@
           <h1 class="hero-title reveal" data-i18n="heroTitle">把有效的 AI 实践，沉淀为可验证、可复用的公共能力。</h1>
 
           <p class="home-hero-copy reveal" data-i18n="heroCopy">
-            从原理、执行路径和真实案例中找到方法。使用后提交结果，让有效经验持续迭代。
+            从原理、执行路径和真实案例中找到方法，并查看每条方法的验证状态。
           </p>
         </div>
 
@@ -1964,7 +1963,7 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary px-5" href="#method-finder" data-i18n="primaryCta">查找可用方法</a>
-            <a class="btn btn-secondary px-5" href="./community.html" data-i18n="secondaryCta">贡献实践证据</a>
+            <a class="btn btn-secondary px-5" href="./community.html" data-i18n="secondaryCta">查看等待验证的方法</a>
           </div>
         </aside>
 
@@ -2164,19 +2163,19 @@
       <div class="shell">
         <div class="grid items-end gap-6 lg:grid-cols-[0.82fr_1.18fr]">
           <div class="reveal">
-            <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="cocreateKicker">CO-CREATION LOOP</div>
-            <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="cocreateTitle">公共知识不是被发布出来的，而是在使用中被验证出来的。</h2>
+            <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="cocreateKicker">EVIDENCE LOOP</div>
+            <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="cocreateTitle">当前是只读目录：每条方法都标注了它被验证到什么程度。</h2>
           </div>
           <p class="reveal text-lg leading-8 text-slate-600" data-i18n="cocreateCopy">
-            一条经验先被结构化，再由不同场景复用、质疑和改进。只有证据持续累积，它才会形成共同标准。
+            这里只展示已沉淀的方法与它们的验证状态。贡献、验证、分叉与合并属于后续阶段，需要先接入可写入的存储。
           </p>
         </div>
 
         <div class="flow-grid mt-12">
           <article class="flow-step card-hover reveal">
             <div class="flow-index">01</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowContributeTitle">贡献实践</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowContributeCopy">提交真实问题、过程、工具和结果。</p>
+            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowContributeTitle">沉淀实践</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowContributeCopy">把真实问题、过程、工具和结果结构化记录下来。</p>
           </article>
           <article class="flow-step card-hover reveal">
             <div class="flow-index">02</div>
@@ -2185,8 +2184,8 @@
           </article>
           <article class="flow-step card-hover reveal">
             <div class="flow-index">03</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowValidateTitle">社区验证</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowValidateCopy">用真实复用结果形成可信证据。</p>
+            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowValidateTitle">标注验证状态</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowValidateCopy">如实说明是作者自验，还是经过外部复跑。</p>
           </article>
           <article class="flow-step card-hover reveal">
             <div class="flow-index">04</div>
@@ -2201,7 +2200,7 @@
         </div>
 
         <div class="mt-10 text-center reveal">
-          <a class="btn btn-primary px-6" href="./community.html" data-i18n="cocreateCta">进入社区共创</a>
+          <a class="btn btn-primary px-6" href="./community.html" data-i18n="cocreateCta">查看等待验证的方法</a>
         </div>
       </div>
     </section>
@@ -2298,40 +2297,40 @@
     <section id="evolution" class="section section-band">
       <div class="shell">
         <div class="mx-auto max-w-3xl text-center reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="evolutionKicker">COMMUNITY EVOLUTION</div>
-          <h2 class="text-4xl text-slate-950 sm:text-5xl" data-i18n="evolutionTitle">好方法不靠热度上位，而靠证据形成共同标准。</h2>
-          <p class="mt-5 text-lg leading-8 text-slate-600" data-i18n="evolutionCopy">真实使用、验证、分叉、合并、争议和衰减共同决定一个方法是否值得继续被推荐。</p>
+          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="evolutionKicker">PLANNED MECHANISM</div>
+          <h2 class="text-4xl text-slate-950 sm:text-5xl" data-i18n="evolutionTitle">以下机制属于后续阶段，当前站点尚未实现。</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600" data-i18n="evolutionCopy">验证、分叉、合并、争议和衰减需要一个可写入的存储与身份体系。当前版本是只读目录，因此这些信号不会产生任何数据。</p>
         </div>
 
         <div class="evolution-loop mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
           <article class="signal-card card card-hover reveal">
             <div class="font-mono text-xs font-bold text-emerald-700">VALIDATE</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalValidateTitle">真实验证</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalValidateCopy">把结果、场景和置信度变成可追踪证据。</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalValidateCopy">把结果、场景和置信度变成可追踪证据。（未实现）</p>
             <div class="signal-track mt-5"><div class="signal-fill" style="width: 88%"></div></div>
           </article>
           <article class="signal-card card card-hover reveal">
             <div class="font-mono text-xs font-bold text-blue-700">FORK</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalForkTitle">场景分叉</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalForkCopy">让不同职业和行业产生自己的适配版本。</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalForkCopy">让不同职业和行业产生自己的适配版本。（未实现）</p>
             <div class="signal-track mt-5"><div class="signal-fill" style="width: 74%"></div></div>
           </article>
           <article class="signal-card card card-hover reveal">
             <div class="font-mono text-xs font-bold text-violet-700">REPUTATION</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalReputationTitle">信誉加权</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalReputationCopy">高质量贡献者的验证会获得更高权重。</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalReputationCopy">高质量贡献者的验证会获得更高权重。（未实现）</p>
             <div class="signal-track mt-5"><div class="signal-fill" style="width: 81%"></div></div>
           </article>
           <article class="signal-card card card-hover reveal">
             <div class="font-mono text-xs font-bold text-orange-700">DECAY</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalDecayTitle">衰减校准</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalDecayCopy">过时实践会自然降权，避免旧经验占据推荐位。</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalDecayCopy">过时实践会自然降权，避免旧经验占据推荐位。（未实现）</p>
             <div class="signal-track mt-5"><div class="signal-fill" style="width: 63%"></div></div>
           </article>
           <article class="signal-card card card-hover is-gold reveal">
             <div class="font-mono text-xs font-bold text-amber-700">MERGE</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalMergeTitle">涌现合并</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalMergeCopy">当分支超过阈值，它会成为新的公共标准。</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalMergeCopy">当分支超过阈值，它会成为新的公共标准。（未实现）</p>
             <div class="signal-track mt-5"><div class="signal-fill" style="width: 96%"></div></div>
           </article>
         </div>
@@ -2341,19 +2340,19 @@
     <section id="demo" class="section section-band">
       <div class="shell grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <div class="reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="demoKicker">LIVE SIMULATION</div>
-          <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="demoTitle">运行一次演示验证，观察分支如何达到合并阈值。</h2>
+          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="demoKicker">UI PROTOTYPE</div>
+          <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="demoTitle">这是界面示意，不会产生任何数据。</h2>
           <p class="mt-6 text-lg leading-8 text-slate-600" data-i18n="demoCopy">
-            这里使用不写数据库的演示信号。权重超过阈值后，分支会被标记为新的共享版本。
+            当前站点是只读的：这个演示只在浏览器里播放一段动画，不提交信号、不写数据库，也不代表任何真实结果。
           </p>
           <div class="mt-8 grid gap-3 sm:grid-cols-2">
             <div class="card p-5">
               <div class="font-mono text-sm font-bold text-emerald-700">+25.5</div>
-              <div class="mt-2 text-sm font-semibold text-slate-600" data-i18n="demoSignal">单次验证信号</div>
+              <div class="mt-2 text-sm font-semibold text-slate-600" data-i18n="demoSignal">示例信号增量</div>
             </div>
             <div class="card p-5">
               <div class="font-mono text-sm font-bold text-blue-700">100</div>
-              <div class="mt-2 text-sm font-semibold text-slate-600" data-i18n="demoThreshold">自动合并阈值</div>
+              <div class="mt-2 text-sm font-semibold text-slate-600" data-i18n="demoThreshold">示例阈值</div>
             </div>
           </div>
         </div>
@@ -2364,7 +2363,7 @@
               <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="consoleLabel">Active Node</div>
               <h3 class="mt-2 text-2xl font-extrabold" data-i18n="consoleTitle">跨境营销 SOP</h3>
             </div>
-            <div class="pill border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-white" data-i18n="consoleStatus">Live</div>
+            <div class="pill border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-white" data-i18n="consoleStatus">Mock-up</div>
           </div>
 
           <div class="mt-7 grid gap-4 sm:grid-cols-[0.9fr_1.1fr]">
@@ -2374,7 +2373,7 @@
               <div class="progress-track mt-5">
                 <div id="weight-fill" class="progress-fill"></div>
               </div>
-              <div class="mt-3 text-xs font-semibold text-white/52" data-i18n="weightHint">阈值 100 后触发合并</div>
+              <div class="mt-3 text-xs font-semibold text-white/52" data-i18n="weightHint">示例阈值 100</div>
             </div>
 
             <div class="grid gap-3">
@@ -2390,8 +2389,8 @@
               <div id="branch-row" class="console-row p-4 transition">
                 <div class="flex items-start justify-between gap-4">
                   <div>
-                    <div id="branch-title" class="font-bold" data-i18n="branchTitle">V1.1 拉美分支</div>
-                    <div id="branch-copy" class="mt-1 text-sm text-white/55" data-i18n="branchCopy">等待更多验证</div>
+                    <div id="branch-title" class="font-bold" data-i18n="branchTitle">V1.1 拉美分支（示意）</div>
+                    <div id="branch-copy" class="mt-1 text-sm text-white/55" data-i18n="branchCopy">示意数据，未提交</div>
                   </div>
                   <div id="branch-state" class="font-mono text-xs font-bold text-amber-200">pending</div>
                 </div>
@@ -2400,9 +2399,9 @@
           </div>
 
           <button id="validate-btn" type="button" class="btn mt-5 w-full bg-white px-6 text-slate-950 hover:bg-emerald-50">
-            <span data-i18n="validateButton">运行验证</span>
+            <span data-i18n="validateButton">播放示意动画</span>
           </button>
-          <div id="demo-status" class="mt-4 min-h-6 text-center text-sm font-semibold text-white/62" data-i18n="statusIdle">准备接收社区验证信号</div>
+          <div id="demo-status" class="mt-4 min-h-6 text-center text-sm font-semibold text-white/62" data-i18n="statusIdle">示意动画待播放</div>
         </div>
       </div>
     </section>
@@ -2411,13 +2410,13 @@
       <div class="shell">
         <div class="cta-panel reveal">
           <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="finalCtaKicker">JOIN THE BANK</div>
-          <h2 class="mx-auto max-w-4xl text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="finalCtaTitle">找到一个方法，带回一次真实结果。</h2>
+          <h2 class="mx-auto max-w-4xl text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="finalCtaTitle">找到一个方法，先看它的验证状态。</h2>
           <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600" data-i18n="finalCtaCopy">
-            你可以直接从被验证的方法开始，也可以把真实使用结果带回来，让下一位使用者少走一步弯路。
+            当前站点是只读目录。每条方法都标注了验证状态，方便你判断证据强度后再决定是否采用。
           </p>
           <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a class="btn btn-primary w-full px-6 sm:w-auto" href="#method-finder" data-i18n="finalCtaPrimary">查找可用方法</a>
-            <a class="btn btn-secondary w-full px-6 sm:w-auto" href="./community.html" data-i18n="finalCtaSecondary">贡献实践证据</a>
+            <a class="btn btn-secondary w-full px-6 sm:w-auto" href="./community.html" data-i18n="finalCtaSecondary">查看等待验证的方法</a>
           </div>
         </div>
       </div>
@@ -2431,7 +2430,7 @@
           <img class="brand-mark" src="./assets/brand/akb-love-logo.svg" alt="AI Knowledge Bank logo" />
           <span class="font-extrabold">AI Knowledge Bank</span>
         </div>
-        <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500" data-i18n="footerCopy">AI 时代的公共知识银行。</p>
+        <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500" data-i18n="footerCopy">AI 时代的公共知识银行 · 当前为只读目录。</p>
       </div>
       <div class="flex gap-4 text-sm font-bold text-slate-600">
         <a class="nav-link" href="./portfolio.html">个人作品</a>
@@ -2446,7 +2445,7 @@
     const translations = {
       zh: {
         pageTitle: 'AI Knowledge Bank｜可验证、可复用的 AI 能力网络',
-        pageDescription: '发现经过实践验证的 AI 方法、执行工作流与真实案例，并通过使用反馈持续改进。',
+        pageDescription: '发现经过实践验证的 AI 方法、执行工作流与真实案例，并查看每条方法的验证状态。',
         navKnowledge: '知识库',
         navTools: '工具库',
         navCases: '案例库',
@@ -2462,7 +2461,6 @@
         apiOffline: '后端暂不可用',
         searchPlaceholder: '搜索知识库、工具库、案例库或社区内容',
         searchEmpty: '没有找到匹配结果',
-        searchSourceSupabase: 'Supabase',
         searchSourceFallback: '示例',
         searchKnowledgeTitle: '知识库',
         searchKnowledgeCopy: '认知模型、原理解释和判断框架',
@@ -2471,17 +2469,15 @@
         searchCaseTitle: '案例库',
         searchCaseCopy: 'Before/After、SOP 复盘和验证证据',
         searchCommunityTitle: '社区',
-        searchCommunityCopy: '验证、分叉、合并和演化信号',
+        searchCommunityCopy: '等待更多证据的方法',
         moreMethod: '找可用方法',
         moreVaults: '查看真实条目',
         moreDispatch: '开始跨库查找',
         moreValidation: '验证演示',
-        moreDashboard: '控制台',
         moreGithub: 'GitHub 仓库',
-        dashboard: '控制台',
         eyebrow: '经真实使用不断验证的 AI 方法',
         heroTitle: '把有效的 AI 实践，沉淀为可验证、可复用的公共能力。',
-        heroCopy: '从原理、执行路径和真实案例中找到方法。使用后提交结果，让有效经验持续迭代。',
+        heroCopy: '从原理、执行路径和真实案例中找到方法，并查看每条方法的验证状态。',
         heroQuickKicker: '从一个真实问题开始',
         heroQuickTitle: '先定义问题，再组合方法',
         heroQuickCopy: '输入目标，系统将关联解释框架、执行路径与真实案例。',
@@ -2490,7 +2486,7 @@
         heroQuickRun: '预览三层方法',
         heroQuickHint: '先看原理，再执行验证；结果可追溯，经验可复用。',
         primaryCta: '查找可用方法',
-        secondaryCta: '贡献实践证据',
+        secondaryCta: '查看等待验证的方法',
         metricNodes: '知识条目',
         metricForks: '工具方法',
         metricValidations: '案例条目',
@@ -2555,20 +2551,20 @@
         vaultCaseTagB: 'Before/After',
         vaultCaseTagC: '证据链',
         vaultExploreCases: '进入案例库',
-        cocreateKicker: 'CO-CREATION LOOP',
-        cocreateTitle: '公共知识不是被发布出来的，而是在使用中被验证出来的。',
-        cocreateCopy: '一条经验先被结构化，再由不同场景复用、质疑和改进。只有证据持续累积，它才会形成共同标准。',
-        flowContributeTitle: '贡献实践',
-        flowContributeCopy: '提交真实问题、过程、工具和结果。',
+        cocreateKicker: 'EVIDENCE LOOP',
+        cocreateTitle: '当前是只读目录：每条方法都标注了它被验证到什么程度。',
+        cocreateCopy: '这里只展示已沉淀的方法与它们的验证状态。贡献、验证、分叉与合并属于后续阶段，需要先接入可写入的存储。',
+        flowContributeTitle: '沉淀实践',
+        flowContributeCopy: '把真实问题、过程、工具和结果结构化记录下来。',
         flowStructureTitle: '结构化入库',
         flowStructureCopy: '归入知识、工具或案例，并补齐标签和来源。',
-        flowValidateTitle: '社区验证',
-        flowValidateCopy: '用真实复用结果形成可信证据。',
+        flowValidateTitle: '标注验证状态',
+        flowValidateCopy: '如实说明是作者自验，还是经过外部复跑。',
         flowForkTitle: '分叉改进',
         flowForkCopy: '面向不同角色、行业和语境生成适配版本。',
         flowMergeTitle: '合并标准',
         flowMergeCopy: '被反复验证的分支回流为新的公共标准。',
-        cocreateCta: '进入社区共创',
+        cocreateCta: '查看等待验证的方法',
         liveVaultsKicker: 'LIVE VAULTS',
         liveVaultsTitle: '先看真实条目，再决定是否采用。',
         liveVaultsCopy: '这里直接读取已发布的知识、工具和案例条目，并保留来源、可信度与适用场景。',
@@ -2597,54 +2593,52 @@
         dispatchIdle: '等待调度信号',
         dispatchRunning: '正在跨三库检索与重排...',
         dispatchComplete: '调度完成：已组合知识、工具和案例证据',
-        evolutionKicker: 'COMMUNITY EVOLUTION',
-        evolutionTitle: '好方法不靠热度上位，而靠证据形成共同标准。',
-        evolutionCopy: '真实使用、验证、分叉、合并、争议和衰减共同决定一个方法是否值得继续被推荐。',
+        evolutionKicker: 'PLANNED MECHANISM',
+        evolutionTitle: '以下机制属于后续阶段，当前站点尚未实现。',
+        evolutionCopy: '验证、分叉、合并、争议和衰减需要一个可写入的存储与身份体系。当前版本是只读目录，因此这些信号不会产生任何数据。',
         signalValidateTitle: '真实验证',
-        signalValidateCopy: '把结果、场景和置信度变成可追踪证据。',
+        signalValidateCopy: '把结果、场景和置信度变成可追踪证据。（未实现）',
         signalForkTitle: '场景分叉',
-        signalForkCopy: '让不同职业和行业产生自己的适配版本。',
+        signalForkCopy: '让不同职业和行业产生自己的适配版本。（未实现）',
         signalReputationTitle: '信誉加权',
-        signalReputationCopy: '高质量贡献者的验证会获得更高权重。',
+        signalReputationCopy: '高质量贡献者的验证会获得更高权重。（未实现）',
         signalDecayTitle: '衰减校准',
-        signalDecayCopy: '过时实践会自然降权，避免旧经验占据推荐位。',
+        signalDecayCopy: '过时实践会自然降权，避免旧经验占据推荐位。（未实现）',
         signalMergeTitle: '涌现合并',
-        signalMergeCopy: '当分支超过阈值，它会成为新的公共标准。',
-        demoKicker: 'LIVE SIMULATION',
-        demoTitle: '运行一次演示验证，观察分支如何达到合并阈值。',
-        demoCopy: '这里使用不写数据库的演示信号。权重超过阈值后，分支会被标记为新的共享版本。',
-        demoSignal: '单次验证信号',
-        demoThreshold: '自动合并阈值',
+        signalMergeCopy: '当分支超过阈值，它会成为新的公共标准。（未实现）',
+        demoKicker: 'UI PROTOTYPE',
+        demoTitle: '这是界面示意，不会产生任何数据。',
+        demoCopy: '当前站点是只读的：这个演示只在浏览器里播放一段动画，不提交信号、不写数据库，也不代表任何真实结果。',
+        demoSignal: '示例信号增量',
+        demoThreshold: '示例阈值',
         consoleLabel: 'Active Node',
         consoleTitle: '跨境营销 SOP',
-        consoleStatus: 'Live',
+        consoleStatus: 'Mock-up',
         currentWeight: '当前权重',
-        weightHint: '阈值 100 后触发合并',
+        weightHint: '示例阈值 100',
         trunkTitle: 'V1.0 主干',
         trunkCopy: '基础翻译 Prompt',
-        branchTitle: 'V1.1 拉美分支',
-        branchCopy: '等待更多验证',
-        validateButton: '运行验证',
-        statusIdle: '准备接收社区验证信号',
-        statusRunning: '正在计算验证权重...',
-        statusMerged: '已触发涌现：分支合并为新的公共标准',
-        statusMergedPersisted: '已触发涌现：社区信号已写入后端',
-        statusMergedSimulated: '已触发涌现：社区信号已进入演示队列',
-        validateComplete: '涌现已完成',
-        branchMerged: 'V2.0 新主干',
-        branchMergedCopy: '社区验证通过',
-        branchStateMerged: 'merged',
+        branchTitle: 'V1.1 拉美分支（示意）',
+        branchCopy: '示意数据，未提交',
+        validateButton: '播放示意动画',
+        statusIdle: '示意动画待播放',
+        statusRunning: '正在播放示意动画...',
+        statusMerged: '动画结束：未提交任何数据',
+        validateComplete: '动画已完成',
+        branchMerged: 'V2.0 新主干（示意）',
+        branchMergedCopy: '仅界面示意',
+        branchStateMerged: 'demo',
         finalCtaKicker: 'JOIN THE BANK',
-        finalCtaTitle: '找到一个方法，带回一次真实结果。',
-        finalCtaCopy: '你可以直接从被验证的方法开始，也可以把真实使用结果带回来，让下一位使用者少走一步弯路。',
+        finalCtaTitle: '找到一个方法，先看它的验证状态。',
+        finalCtaCopy: '当前站点是只读目录。每条方法都标注了验证状态，方便你判断证据强度后再决定是否采用。',
         finalCtaPrimary: '查找可用方法',
-        finalCtaSecondary: '贡献实践证据',
-        footerCopy: 'AI 时代的公共知识银行。',
+        finalCtaSecondary: '查看等待验证的方法',
+        footerCopy: 'AI 时代的公共知识银行 · 当前为只读目录。',
         toggle: 'EN'
       },
       en: {
         pageTitle: 'AI Knowledge Bank | Verified AI capabilities, workflows & evidence',
-        pageDescription: 'Discover verified AI methods, reusable workflows, and real-world evidence. Share outcomes to help improve what comes next.',
+        pageDescription: 'Discover verified AI methods, reusable workflows, and real-world evidence, and check the validation status of each method.',
         navKnowledge: 'Knowledge',
         navTools: 'Tools',
         navCases: 'Cases',
@@ -2660,7 +2654,6 @@
         apiOffline: 'Backend unavailable',
         searchPlaceholder: 'Search knowledge, tools, cases, or community signals',
         searchEmpty: 'No matching result yet',
-        searchSourceSupabase: 'Supabase',
         searchSourceFallback: '示例',
         searchKnowledgeTitle: 'Knowledge Vault',
         searchKnowledgeCopy: 'Cognitive models, principles, and decision frames',
@@ -2669,17 +2662,15 @@
         searchCaseTitle: 'Cases Vault',
         searchCaseCopy: 'Before/After records, SOP reviews, and validation evidence',
         searchCommunityTitle: 'Community',
-        searchCommunityCopy: 'Validation, forks, merges, and evolution signals',
+        searchCommunityCopy: 'Methods awaiting more evidence',
         moreMethod: 'Find a tested method',
         moreVaults: 'View live entries',
         moreDispatch: 'Start a cross-vault search',
         moreValidation: 'Validation Demo',
-        moreDashboard: 'Dashboard',
         moreGithub: 'GitHub Repository',
-        dashboard: 'Dashboard',
         eyebrow: 'AI methods improved through real use',
         heroTitle: 'Turn effective AI practice into verified, reusable capabilities.',
-        heroCopy: 'Discover the reasoning, workflows, and real-world evidence behind a method. Share outcomes to help improve what comes next.',
+        heroCopy: 'Discover the reasoning, workflows, and real-world evidence behind a method, and check its validation status.',
         heroQuickKicker: 'Start with a real problem',
         heroQuickTitle: 'Start with the problem, not the tool.',
         heroQuickCopy: 'Describe your goal to connect the right principles, execution paths, and real-world cases.',
@@ -2688,7 +2679,7 @@
         heroQuickRun: 'Preview three layers',
         heroQuickHint: 'Understand the reasoning. Follow the workflow. Validate with evidence.',
         primaryCta: 'Explore methods',
-        secondaryCta: 'Contribute evidence',
+        secondaryCta: 'See methods awaiting evidence',
         metricNodes: 'Knowledge entries',
         metricForks: 'Tool methods',
         metricValidations: 'Case entries',
@@ -2753,20 +2744,20 @@
         vaultCaseTagB: 'Before/After',
         vaultCaseTagC: 'Evidence',
         vaultExploreCases: 'Open Cases',
-        cocreateKicker: 'CO-CREATION LOOP',
-        cocreateTitle: 'Public knowledge is not merely published. It is verified through use.',
-        cocreateCopy: 'A practice is structured, reused, challenged, and improved across contexts. It becomes a shared standard only when evidence keeps accumulating.',
-        flowContributeTitle: 'Contribute practice',
-        flowContributeCopy: 'Submit real problems, processes, tools, and outcomes.',
+        cocreateKicker: 'EVIDENCE LOOP',
+        cocreateTitle: 'This is a read-only catalog: every method states how far it has been validated.',
+        cocreateCopy: 'This shows the methods already recorded and their validation status. Contributing, validating, forking, and merging are later stages that require a writable store first.',
+        flowContributeTitle: 'Record practice',
+        flowContributeCopy: 'Structure real problems, processes, tools, and outcomes into a record.',
         flowStructureTitle: 'Structure into vaults',
         flowStructureCopy: 'Map it to knowledge, tools, or cases with tags and sources.',
-        flowValidateTitle: 'Community validation',
-        flowValidateCopy: 'Turn real reuse into trustworthy evidence.',
+        flowValidateTitle: 'State the validation status',
+        flowValidateCopy: 'Say honestly whether it is self-validated or externally re-run.',
         flowForkTitle: 'Fork improvements',
         flowForkCopy: 'Adapt versions for different roles, industries, and contexts.',
         flowMergeTitle: 'Merge standards',
         flowMergeCopy: 'Repeatedly validated branches return as shared standards.',
-        cocreateCta: 'Enter Community',
+        cocreateCta: 'See methods awaiting evidence',
         liveVaultsKicker: 'LIVE VAULTS',
         liveVaultsTitle: 'Read real entries before deciding what to use.',
         liveVaultsCopy: 'This view reads published knowledge, tool, and case entries directly, preserving source, trust, and applicable context.',
@@ -2795,49 +2786,47 @@
         dispatchIdle: 'Waiting for dispatch signal',
         dispatchRunning: 'Searching and reranking across the three vaults...',
         dispatchComplete: 'Dispatch complete: knowledge, tools, and case evidence assembled',
-        evolutionKicker: 'COMMUNITY EVOLUTION',
-        evolutionTitle: 'Strong methods earn a shared standard through evidence, not attention.',
-        evolutionCopy: 'Real use, validation, forks, merges, disputes, and decay determine whether a method should keep being recommended.',
+        evolutionKicker: 'PLANNED MECHANISM',
+        evolutionTitle: 'The following mechanisms are planned and not implemented on this site.',
+        evolutionCopy: 'Validation, forks, merges, disputes, and decay need a writable store and an identity layer. This version is a read-only catalog, so these signals produce no data.',
         signalValidateTitle: 'Field validation',
-        signalValidateCopy: 'Turn results, contexts, and confidence into traceable evidence.',
+        signalValidateCopy: 'Turn results, contexts, and confidence into traceable evidence. (not implemented)',
         signalForkTitle: 'Scenario forks',
-        signalForkCopy: 'Let different roles and industries create adapted versions.',
+        signalForkCopy: 'Let different roles and industries create adapted versions. (not implemented)',
         signalReputationTitle: 'Reputation weight',
-        signalReputationCopy: 'High-quality validators carry stronger signal weight.',
+        signalReputationCopy: 'High-quality validators carry stronger signal weight. (not implemented)',
         signalDecayTitle: 'Decay calibration',
-        signalDecayCopy: 'Outdated practices lose weight before they dominate recommendations.',
+        signalDecayCopy: 'Outdated practices lose weight before they dominate recommendations. (not implemented)',
         signalMergeTitle: 'Emergent merge',
-        signalMergeCopy: 'When a branch crosses the threshold, it becomes the new standard.',
-        demoKicker: 'LIVE SIMULATION',
-        demoTitle: 'Run a demo validation and watch a branch cross the merge threshold.',
-        demoCopy: 'This uses a demo signal that does not write to the database. When the weight crosses the threshold, the branch becomes a new shared version.',
-        demoSignal: 'Validation signal',
-        demoThreshold: 'Auto-merge threshold',
+        signalMergeCopy: 'When a branch crosses the threshold, it becomes the new standard. (not implemented)',
+        demoKicker: 'UI PROTOTYPE',
+        demoTitle: 'This is a UI mock-up. It produces no data.',
+        demoCopy: 'This site is read-only: the demo only plays an animation in the browser. It submits no signal, writes no database, and represents no real outcome.',
+        demoSignal: 'Example signal delta',
+        demoThreshold: 'Example threshold',
         consoleLabel: 'Active Node',
         consoleTitle: 'Cross-border Marketing SOP',
-        consoleStatus: 'Live',
+        consoleStatus: 'Mock-up',
         currentWeight: 'Current weight',
-        weightHint: 'Merge triggers after threshold 100',
+        weightHint: 'Example threshold: 100',
         trunkTitle: 'V1.0 Mainline',
         trunkCopy: 'Base translation prompt',
-        branchTitle: 'V1.1 LatAm Branch',
-        branchCopy: 'Waiting for more validation',
-        validateButton: 'Run Validation',
-        statusIdle: 'Ready to receive community validation signals',
-        statusRunning: 'Calculating validation weight...',
-        statusMerged: 'Emergence triggered: branch merged into the shared standard',
-        statusMergedPersisted: 'Emergence triggered: community signal written to backend',
-        statusMergedSimulated: 'Emergence triggered: community signal queued in demo mode',
-        validateComplete: 'Emergence Complete',
-        branchMerged: 'V2.0 New Mainline',
-        branchMergedCopy: 'Community validated',
-        branchStateMerged: 'merged',
+        branchTitle: 'V1.1 LatAm Branch (mock-up)',
+        branchCopy: 'Mock-up data, not submitted',
+        validateButton: 'Play mock-up animation',
+        statusIdle: 'Mock-up animation ready',
+        statusRunning: 'Playing mock-up animation...',
+        statusMerged: 'Animation finished: no data was submitted',
+        validateComplete: 'Animation complete',
+        branchMerged: 'V2.0 New Mainline (mock-up)',
+        branchMergedCopy: 'UI mock-up only',
+        branchStateMerged: 'demo',
         finalCtaKicker: 'JOIN THE BANK',
-        finalCtaTitle: 'Use one method. Bring back one real result.',
-        finalCtaCopy: 'Start from a verified method, then bring back what happened in real use so the next person has stronger evidence.',
+        finalCtaTitle: 'Find a method and check its validation status first.',
+        finalCtaCopy: 'This site is a read-only catalog. Every method states its validation status so you can judge the strength of the evidence before adopting it.',
         finalCtaPrimary: 'Explore methods',
-        finalCtaSecondary: 'Contribute evidence',
-        footerCopy: 'Where AI experience grows together.',
+        finalCtaSecondary: 'See methods awaiting evidence',
+        footerCopy: 'Where AI experience grows together. Currently a read-only catalog.',
         toggle: '中'
       }
     };
@@ -3184,8 +3173,7 @@
     async function checkApiHealth() {
       try {
         const data = await fetchApi('/health');
-        const apiOn = data.supabase?.configured || data.source === 'local';
-        setApiStatus(apiOn ? 'connected' : 'fallback', apiOn ? 'apiConnected' : 'apiDemoMode');
+        setApiStatus(data.ok ? 'fallback' : 'offline', data.ok ? 'apiDemoMode' : 'apiOffline');
       } catch {
         setApiStatus('fallback', 'apiOffline');
       }
@@ -3196,7 +3184,7 @@
         const data = await fetchApi(`/vaults?locale=${currentLanguage}`);
         latestVaultData = data;
         renderLiveVaults(data);
-        if (!data.ok || !['supabase', 'local'].includes(data.source)) return;
+        if (!data.ok) return;
 
         metricNodesValue.textContent = Number(data.stats?.knowledge || 0).toLocaleString();
         metricRoutesValue.textContent = Number(data.stats?.tools || 0).toLocaleString();
@@ -3277,7 +3265,7 @@
 
       const meta = document.createElement('div');
       meta.className = 'live-vault-meta';
-      meta.append(createMetaToken(`${dict.liveVaultsSource}: ${source === 'supabase' ? 'Supabase' : (source === 'local' ? '本地库' : 'Demo')}`));
+      meta.append(createMetaToken(`${dict.liveVaultsSource}: ${source === 'local' ? '本地库' : 'Demo'}`));
       (item.scenario_tags || []).slice(0, 2).forEach((tag) => meta.append(createMetaToken(tag)));
 
       article.append(header, title, summary);
@@ -3609,7 +3597,7 @@
         applyDispatchResult('case', data.results?.cases?.[0]);
 
         document.getElementById('dispatch-synthesis').textContent = data.synthesis;
-        setApiStatus(data.source === 'supabase' || data.source === 'local' ? 'connected' : 'fallback', data.source === 'supabase' || data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
+        setApiStatus(data.source === 'local' ? 'connected' : 'fallback', data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
       } catch {
         // Keep the local scenario copy when the backend is unavailable.
       }
@@ -3716,7 +3704,7 @@
         const link = document.createElement('a');
         link.className = 'search-result';
         link.href = item.href || vaultHref(item.vault_type);
-        link.dataset.source = source === 'supabase' || source === 'local' ? 'supabase' : 'fallback';
+        link.dataset.source = source === 'local' ? 'local' : 'fallback';
 
         const title = document.createElement('div');
         title.className = 'font-bold';
@@ -3731,7 +3719,7 @@
         meta.append(createMetaToken(vaultLabel(item.vault_type)));
         if (item.confidence) meta.append(createMetaToken(`${item.confidence}%`));
         if (item.source && item.source !== 'local') {
-          meta.append(createMetaToken((source === 'supabase' || source === 'local') ? translations[currentLanguage].searchSourceSupabase : translations[currentLanguage].searchSourceFallback));
+          meta.append(createMetaToken(source === 'local' ? 'Local' : translations[currentLanguage].searchSourceFallback));
         }
 
         link.append(title, summary, meta);
@@ -3786,7 +3774,7 @@
         const data = await fetchApi(`/search?q=${encodeURIComponent(normalized)}&locale=${currentLanguage}&limit=4`);
         if (requestId !== searchRequestId) return;
         renderSearchList(flattenSearchResults(data), data.source);
-        setApiStatus(data.source === 'supabase' || data.source === 'local' ? 'connected' : 'fallback', data.source === 'supabase' || data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
+        setApiStatus(data.source === 'local' ? 'connected' : 'fallback', data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
       } catch {
         if (requestId === searchRequestId) setApiStatus('fallback', 'apiOffline');
       }
@@ -3989,47 +3977,12 @@
       weightFill.style.width = `${Math.min(value, 112)}%`;
     }
 
-    async function submitCommunitySignal() {
-      const payload = {
-        node_id: null,
-        signal_type: 'validated',
-        impact_delta: 18,
-        confidence: Math.min(0.98, 0.72 + (demoState.weight / 180)),
-        metadata: {
-          scenario: activeScenario,
-          language: currentLanguage,
-          source: 'homepage-validation-demo'
-        }
-      };
-
-      try {
-        return await fetchApi('/community-signals', {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
-      } catch {
-        return null;
-      }
-    }
-
     validateButton.addEventListener('click', () => {
       if (demoState.running || demoState.merged) return;
 
       demoState.running = true;
       validateButton.disabled = true;
       demoStatus.textContent = translations[currentLanguage].statusRunning;
-      const signalPromise = submitCommunitySignal();
-      let signalResult = null;
-
-      signalPromise.then((signal) => {
-        signalResult = signal;
-        if (!signal || !signal.ok || !demoState.merged) return;
-
-        demoStatus.textContent = signal.persisted
-          ? translations[currentLanguage].statusMergedPersisted
-          : translations[currentLanguage].statusMergedSimulated;
-        setApiStatus(signal.persisted ? 'connected' : 'fallback', signal.persisted ? 'apiConnected' : 'apiDemoMode');
-      });
 
       const start = demoState.weight;
       const target = start + 31.5;
@@ -4061,12 +4014,6 @@
         branchState.className = 'font-mono text-xs font-bold text-emerald-300';
         validateButton.querySelector('span').textContent = translations[currentLanguage].validateComplete;
         demoStatus.textContent = translations[currentLanguage].statusMerged;
-        if (signalResult && signalResult.ok) {
-          demoStatus.textContent = signalResult.persisted
-            ? translations[currentLanguage].statusMergedPersisted
-            : translations[currentLanguage].statusMergedSimulated;
-          setApiStatus(signalResult.persisted ? 'connected' : 'fallback', signalResult.persisted ? 'apiConnected' : 'apiDemoMode');
-        }
       }
 
       requestAnimationFrame(animate);

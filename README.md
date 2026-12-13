@@ -19,7 +19,6 @@
 <p align="center">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-6.4-646CFF?logo=vite&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.3-3178C6?logo=typescript&logoColor=white" />
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-ready-3ECF8E?logo=supabase&logoColor=white" />
   <img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare%20Pages-live-F38020?logo=cloudflarepages&logoColor=white" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-111827" />
 </p>
@@ -76,18 +75,21 @@ The system borrows collaboration ideas from Git, but applies them to human skill
 
 ## Feature Matrix / 功能矩阵
 
-| Module | English | 中文 |
-| --- | --- | --- |
-| Three vault model | `vault_type` separates knowledge, tools, and cases | 用 `vault_type` 区分知识库、工具库和案例库 |
-| Cross-Vault RAG contract | Query once and receive knowledge, tool, and case result groups | 一次查询返回知识、工具和案例三组结果 |
-| Community signals | Validation, usage, forks, merges, and disputes can feed evolution scoring | 验证、使用、分叉、合并、争议可进入演化评分 |
-| Knowledge nodes | Create, update, search, version, and categorize knowledge | 创建、更新、搜索、版本化和分类知识节点 |
-| Validation | Submit fact checks, peer reviews, and scenario validation | 提交事实核验、同行评审和场景验证 |
-| Fork and merge | Create branches, propose merges, vote, and decide | 创建分支、发起合并提案、投票和决策 |
-| Discussion | Threaded comments, replies, and community feedback | 多级评论、回复和社区反馈 |
-| Subscription | Follow nodes and receive update notifications | 关注节点并接收更新通知 |
-| Evolution history | Track how knowledge changes over time | 追踪知识随时间变化的完整历史 |
-| CAS metrics | Calculate activity, reputation, and emergence indicators | 计算活跃度、声誉和涌现指标 |
+> 当前版本为**只读**：API 只提供检索与读取，不接受写入、没有登录与数据库。
+> 下表中标注为「路线图」的能力尚未实现，保留用于说明产品方向。
+
+| Module | Status | English | 中文 |
+| --- | --- | --- | --- |
+| Three vault model | Live | `vault_type` separates knowledge, tools, and cases | 用 `vault_type` 区分知识库、工具库和案例库 |
+| Cross-Vault RAG contract | Live | Query once and receive knowledge, tool, and case result groups | 一次查询返回知识、工具和案例三组结果 |
+| Knowledge nodes | Live | Read, search, and categorize knowledge nodes | 读取、搜索和分类知识节点 |
+| Community signals | Roadmap | Validation, usage, forks, merges, and disputes can feed evolution scoring | 验证、使用、分叉、合并、争议可进入演化评分 |
+| Validation | Roadmap | Submit fact checks, peer reviews, and scenario validation | 提交事实核验、同行评审和场景验证 |
+| Fork and merge | Roadmap | Create branches, propose merges, vote, and decide | 创建分支、发起合并提案、投票和决策 |
+| Discussion | Roadmap | Threaded comments, replies, and community feedback | 多级评论、回复和社区反馈 |
+| Subscription | Roadmap | Follow nodes and receive update notifications | 关注节点并接收更新通知 |
+| Evolution history | Roadmap | Track how knowledge changes over time | 追踪知识随时间变化的完整历史 |
+| CAS metrics | Roadmap | Calculate activity, reputation, and emergence indicators | 计算活跃度、声誉和涌现指标 |
 
 ## Live Preview / 在线预览
 
@@ -103,10 +105,9 @@ The system borrows collaboration ideas from Git, but applies them to human skill
 | --- | --- |
 | Frontend | Vite 6, TypeScript, HTML5, Canvas |
 | UI system | Tailwind CSS, liquid glass visual language |
-| Backend API | Cloudflare Pages Functions under `/api/*` |
-| Data layer | Supabase, PostgreSQL, Row Level Security |
-| Workflow logic | TypeScript service, SQL triggers, optimized views |
-| Deployment | Cloudflare Pages, GitHub Pages, Vercel |
+| Backend API | Cloudflare Pages Functions under `/api/*` (read-only) |
+| Data layer | Pinned catalog snapshot in `functions/api/[[path]].js`, generated from `data/db.json` |
+| Deployment | Cloudflare Pages, GitHub Pages |
 | Quality | Text health checks, ESLint 9 flat config, TypeScript build checks |
 
 ## Quick Start / 快速开始
@@ -127,69 +128,40 @@ npm run check:dist
 npm run preview
 ```
 
-## Supabase Setup / Supabase 配置
-
-The project can run as a static demo without Supabase credentials. To enable the full workflow backend, create a Supabase project and run the migrations in order:
-
-本项目可以在没有 Supabase 配置的情况下作为静态演示运行。如果要启用完整知识工作流后端，请创建 Supabase 项目并按顺序执行迁移：
-
-```text
-supabase/migrations/001_cas_emergence_algorithm.sql
-supabase/migrations/002_user_system.sql
-supabase/migrations/003_knowledge_workflow.sql
-supabase/migrations/004_three_vault_cross_rag.sql
-```
-
-Then configure / 然后配置：
-
-```env
-VITE_SUPABASE_URL=your-project-url
-VITE_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_URL=your-project-url
-SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-```
-
-On Cloudflare Pages, browser auth loads the public URL and anon key at runtime from `GET /api/public-config`; `VITE_*` remains an optional build-time path for static-only hosts. `SUPABASE_ANON_KEY` lets Pages Functions perform authenticated, user-scoped writes that respect RLS. `SUPABASE_SERVICE_ROLE_KEY` is reserved for trusted server-side reads and is never returned by the public-config endpoint or bundled into client code.
-
-在 Cloudflare Pages 上，浏览器登录会通过 `GET /api/public-config` 在运行时读取公开 URL 和 anon key；`VITE_*` 仅作为纯静态托管的可选构建配置。`SUPABASE_ANON_KEY` 用于执行受 RLS 约束的用户写入；`SUPABASE_SERVICE_ROLE_KEY` 只用于服务端可信读取，不会由公开配置接口返回，也不会打包进前端。
-
 ## Backend API / 后端接口
 
 Cloudflare Pages serves the real backend API from `functions/api/[[path]].js`. GitHub Pages remains a static mirror; when opened there, the homepage calls the Cloudflare API automatically and falls back to demo data if the backend is unavailable.
 
 Cloudflare Pages 通过 `functions/api/[[path]].js` 提供真实后端接口。GitHub Pages 仍是静态镜像；从 GitHub Pages 打开时，首页会自动调用 Cloudflare API，后端不可用时回退到演示数据。
 
+The API is **read-only**: it serves the pinned catalog snapshot and performs no writes, no authentication and no database access.
+
 | Endpoint | Purpose |
 | --- | --- |
-| `GET /api/health` | Backend health, runtime, Supabase configuration state |
-| `GET /api/public-config` | Public browser auth configuration; never includes service-role credentials |
+| `GET /api/health` | Backend health, runtime, and read-only mode |
 | `GET /api/vaults` | Three-vault grouped node data and stats |
 | `GET /api/vaults/:id` | Single node detail endpoint |
-| `GET /api/search?q=&locale=&limit=` | Cross-Vault RAG search contract returning knowledge, tools, and cases |
-| `POST /api/community-signals` | Authenticated community signals for real nodes; node-less requests remain non-persisted demos |
-| `GET /api/leaderboard` | User ranking endpoint |
+| `GET /api/search?q=&locale=&limit=` | Cross-vault search returning knowledge, tools, and cases |
 
 Related docs / 相关文档：
 
 | Guide | Purpose |
 | --- | --- |
-| [USER_SYSTEM_SETUP.md](./USER_SYSTEM_SETUP.md) | User auth, profile, badges, notifications |
-| [WORKFLOW_GUIDE.md](./WORKFLOW_GUIDE.md) | Knowledge workflow API and usage |
 | [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) | Deployment options and environment setup |
+| [docs/LOCAL_DEV.md](./docs/LOCAL_DEV.md) | Local data layer and contribution loop |
 
 ## Project Structure / 项目结构
 
 ```text
 .
 |-- index.html                 # Main experience and particle network UI
-|-- assets/readme/             # Repository homepage visual assets
-|-- components/                # React components and visual modules
+|-- assets/                    # Shared CSS, JS, and visual assets
+|-- data/                      # Source catalog nodes and retrieval benchmark
 |-- functions/api/             # Cloudflare Pages Functions backend API
-|-- lib/                       # Auth, workflow, and shared utilities
-|-- supabase/migrations/       # Database schema, policies, triggers, views
+|-- lib/                       # Shared browser API client
+|-- scripts/                   # Catalog build, retrieval eval, verification
 |-- types/                     # TypeScript definitions
-|-- .github/workflows/         # GitHub Pages deployment workflow
+|-- .github/workflows/         # CI and GitHub Pages deployment
 `-- dist/                      # Production build output
 ```
 

@@ -2,9 +2,9 @@
 /**
  * dev-server.mjs — AI Knowledge Bank 本地轻量数据服务（零依赖）
  *
- * 目的：不依赖 Supabase/云账号，先把「三库 + 读写 API」真正跑起来，验证产品可用。
+ * 目的：不依赖云账号，在本地把「三库 + 读写 API」跑起来，验证产品可用。
  * 数据落在 data/db.json；接口契约与 functions/api/[[path]].js 对齐，前端无需大改即可接。
- * 生产可把 store 换成 Supabase/D1，接口层不变。
+ * 生产可把 store 换成 Cloudflare D1，接口层不变。
  *
  * 用法：node server/dev-server.mjs   （默认 http://127.0.0.1:4319）
  * 环境：PORT 可改端口。
@@ -74,9 +74,8 @@ const server = createServer(async (req, res) => {
   if (p === '/api/health') {
     const valid = db.nodes.filter((n) => n.status === 'validated').length;
     return json(res, { ok: true, service: 'AI Knowledge Bank (local store)', source: 'local', version: 'local-store-1',
-      supabase: { configured: false, reachable: false }, local: { reachable: true, nodes: db.nodes.length, validated: valid, signals: db.signals.length }, generatedAt: new Date().toISOString() });
+      local: { reachable: true, nodes: db.nodes.length, validated: valid, signals: db.signals.length }, generatedAt: new Date().toISOString() });
   }
-  if (p === '/api/public-config') return json(res, { ok: true, supabase: null, mode: 'local' });
   if (p === '/api/vaults') return json(res, vaultPayload(db, url.searchParams.get('locale') || 'zh'));
   if (p.startsWith('/api/vaults/')) {
     const id = decodeURIComponent(p.slice('/api/vaults/'.length));

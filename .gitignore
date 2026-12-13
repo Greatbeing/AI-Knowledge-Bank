@@ -25,11 +25,6 @@ output/
 .DS_Store
 Thumbs.db
 
-# Supabase local development (if used)
-supabase/.branches
-supabase/.temp
-supabase/config.toml.local
-
 # Vite
 .vite/
 
