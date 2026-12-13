@@ -135,14 +135,30 @@ function githubHeaders(extra = {}) {
   return headers;
 }
 
+// The import makes ~30 sequential requests; a single transient network
+// failure must not fail the whole gate. Retry network errors only —
+// HTTP responses (including 4xx) are returned to the caller as before.
+async function fetchWithRetry(url, headers) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      return await fetch(url, { headers });
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+    }
+  }
+  throw lastError;
+}
+
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: githubHeaders({ Accept: "application/vnd.github+json" }) });
+  const response = await fetchWithRetry(url, githubHeaders({ Accept: "application/vnd.github+json" }));
   if (!response.ok) throw new Error(`GitHub API ${response.status} for ${url}`);
   return response.json();
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, { headers: githubHeaders() });
+  const response = await fetchWithRetry(url, githubHeaders());
   if (!response.ok) throw new Error(`Source fetch ${response.status} for ${url}`);
   return response.text();
 }

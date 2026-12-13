@@ -20,7 +20,8 @@ describe('Oracle Node API adapter', () => {
     expect(response.status).toBe(200);
     expect(payload.ok).toBe(true);
     expect(payload.runtime).toBe('oracle-node');
-    expect(payload.supabase.configured).toBe(false);
+    expect(payload.mode).toBe('read-only');
+    expect(payload).not.toHaveProperty('supabase');
   });
 
   it('returns a JSON 404 for paths outside the API namespace', async () => {

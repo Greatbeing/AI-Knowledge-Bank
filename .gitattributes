@@ -1,0 +1,4 @@
+# Normalize line endings in the repository. Contributions on Windows with
+# core.autocrlf=true must not turn shebang scripts into CRLF, which breaks
+# Vitest's transform ("Invalid or unexpected token").
+* text=auto eol=lf

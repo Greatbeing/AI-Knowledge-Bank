@@ -2,7 +2,7 @@
 /**
  * 同步脚本：data/db.json（唯一数据源）→ functions/api/[[path]].js 的 FALLBACK_NODES。
  *
- * 线上 API 在没有配置 Supabase 时使用 FALLBACK_NODES 作为只读数据源。
+ * 线上只读 API 使用 FALLBACK_NODES 作为唯一数据源。
  * 改动知识条目后运行：node scripts/sync-fallback-nodes.mjs
  * 校验是否最新：      node scripts/sync-fallback-nodes.mjs --check
  *

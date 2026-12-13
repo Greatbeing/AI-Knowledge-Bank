@@ -5,6 +5,12 @@ node_modules/
 dist/
 .worktrees/
 
+# Generated vault pages (source: scripts/build-vault-pages.mjs)
+/knowledge.html
+/tools.html
+/cases.html
+/community.html
+
 # Logs and temp files
 *.log
 *.tmp
@@ -24,11 +30,6 @@ output/
 # OS
 .DS_Store
 Thumbs.db
-
-# Supabase local development (if used)
-supabase/.branches
-supabase/.temp
-supabase/config.toml.local
 
 # Vite
 .vite/
