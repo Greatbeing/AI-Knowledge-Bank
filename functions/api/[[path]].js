@@ -209,6 +209,28 @@ export async function onRequest(context) {
       return jsonResponse(handleSearch(request), 200, {}, request, context.env);
     }
 
+    if (route === 'catalog' && request.method === 'GET') {
+      return jsonResponse(handleCatalog(request), 200, {}, request, context.env);
+    }
+
+    if (route.startsWith('catalog/') && request.method === 'GET') {
+      let itemId = '';
+      try {
+        itemId = decodeURIComponent(route.slice('catalog/'.length));
+      } catch {
+        itemId = '';
+      }
+      const node = itemId ? FALLBACK_NODES.find((candidate) => candidate.id === itemId) : null;
+      return jsonResponse({
+        ok: !!node,
+        source: 'fallback',
+        item: node ? buildCatalogItem(node) : null,
+        error: node ? undefined : 'not_found',
+        message: node ? undefined : 'Catalog item not found.',
+        generatedAt: new Date().toISOString()
+      }, node ? 200 : 404, {}, request, context.env);
+    }
+
     if (route.startsWith('vaults/') && request.method === 'GET') {
       const nodeId = route.replace('vaults/', '');
       return jsonResponse(handleVaultNodeDetail(nodeId), 200, {}, request, context.env);
@@ -242,7 +264,7 @@ function handleHealth(env) {
     version: API_VERSION,
     runtime: env.API_RUNTIME || 'cloudflare-pages-functions',
     mode: 'read-only',
-    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search'],
+    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog'],
     generatedAt: new Date().toISOString()
   };
 }
@@ -258,8 +280,64 @@ function handleSearch(request) {
   const query = (url.searchParams.get('q') || '').trim();
   const locale = normalizeLocale(url.searchParams.get('locale'));
   const limitPerVault = clampNumber(Number(url.searchParams.get('limit') || 3), 1, 6);
+  const selection = selectFallbackNodes(query, locale);
 
-  return buildSearchPayload(query, locale, filterFallbackNodes(query, locale), 'fallback', limitPerVault);
+  return buildSearchPayload(query, locale, selection.nodes, 'fallback', limitPerVault, selection.localeFallback);
+}
+
+function handleCatalog(request) {
+  const url = new URL(request.url);
+  const query = (url.searchParams.get('q') || '').trim();
+  const locale = normalizeLocale(url.searchParams.get('locale'));
+  const vault = normalizeCatalogVault(url.searchParams.get('vault'));
+  const kind = normalizeCatalogKind(url.searchParams.get('kind'));
+  const limit = clampNumber(Number(url.searchParams.get('limit') || 12), 1, 50);
+  const cursor = Math.max(0, Math.floor(Number(url.searchParams.get('cursor') || 0)) || 0);
+  const selection = selectFallbackNodes(query, locale);
+  const filtered = vault === null || kind === null
+    ? []
+    : selection.nodes.filter((node) => {
+        const itemKind = node.kind || node.vault_type;
+        return (!vault || node.vault_type === vault) && (!kind || itemKind === kind);
+      });
+  const total = filtered.length;
+  const pageNodes = filtered.slice(cursor, cursor + limit);
+  const items = pageNodes.map((node) => buildCatalogItem(node, locale));
+
+  return {
+    ok: true,
+    source: 'fallback',
+    locale,
+    query,
+    page: {
+      limit,
+      cursor,
+      nextCursor: cursor + limit < total ? cursor + limit : null,
+      total
+    },
+    items,
+    generatedAt: new Date().toISOString(),
+    notice: buildFallbackNotice()
+  };
+}
+
+const CATALOG_KINDS = new Set([
+  'principle', 'framework', 'prompt', 'script', 'tool', 'agent', 'workflow',
+  'case-study', 'dataset', 'model-adapter', 'engine', 'primitive', 'knowledge', 'case'
+]);
+
+function normalizeCatalogVault(value) {
+  if (!value) return '';
+  if (value === 'tools') return 'tool';
+  if (value === 'cases') return 'case';
+  return value === 'knowledge' || value === 'tool' || value === 'case' ? value : null;
+}
+
+function normalizeCatalogKind(value) {
+  if (!value) return '';
+  if (value === 'tools') return 'tool';
+  if (value === 'cases') return 'case';
+  return CATALOG_KINDS.has(value) ? value : null;
 }
 
 function handleVaultNodeDetail(nodeId) {
@@ -298,16 +376,20 @@ function buildVaultPayload(nodes, source, locale = 'bilingual') {
     generatedAt: new Date().toISOString()
   };
   if (source === 'fallback') {
-    payload.notice = {
-      level: 'demo',
-      zh: '当前展示的是示例数据（占位），不是经真实使用验证的内容；真实数据接入后此提示会移除。',
-      en: 'Showing placeholder demo data, not real-world validated content. This notice is removed once a live data source is connected.'
-    };
+    payload.notice = buildFallbackNotice();
   }
   return payload;
 }
 
-function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
+function buildFallbackNotice() {
+  return {
+    level: 'demo',
+    zh: '当前展示的是示例数据（占位），不是经真实使用验证的内容；真实数据接入后此提示会移除。',
+    en: 'Showing placeholder demo data, not real-world validated content. This notice is removed once a live data source is connected.'
+  };
+}
+
+function buildSearchPayload(query, locale, nodes, source, limitPerVault, localeFallback = false) {
   const normalized = nodes.map((node) => normalizeNode(node, locale));
   // 只有空查询（浏览态）才补足各库覆盖。带查询时补位会把「无命中」变成
   // 「返回不相关结果 + 一段编造的合成结论」，因此必须保留空结果让前端显示无匹配。
@@ -333,12 +415,11 @@ function buildSearchPayload(query, locale, nodes, source, limitPerVault) {
     synthesis: buildSynthesis(query, results, locale),
     generatedAt: new Date().toISOString()
   };
+  if (localeFallback) {
+    payload.localeFallback = true;
+  }
   if (source === 'fallback') {
-    payload.notice = {
-      level: 'demo',
-      zh: '当前展示的是示例数据（占位），不是经真实使用验证的内容；真实数据接入后此提示会移除。',
-      en: 'Showing placeholder demo data, not real-world validated content. This notice is removed once a live data source is connected.'
-    };
+    payload.notice = buildFallbackNotice();
   }
   return payload;
 }
@@ -370,7 +451,7 @@ function ensureVaultCoverage(nodes, locale, limitPerVault) {
 function normalizeNode(row, locale = 'bilingual') {
   const content = parseContent(row.content);
   const localized = getLocalizedContent(content, locale);
-  const vaultType = normalizeVaultType(row.vault_type || getContentVault(content), row.category || content?.category, row.node_type);
+  const vaultType = normalizeVaultType(row.vault_type || row.vault || getContentVault(content), row.category || content?.category, row.node_type);
   const summary = cleanText(localized?.summary || row.summary || row.description || content?.summary || content?.description || summarizeText(content) || fallbackSummary(vaultType));
   const weight = Number(row.weight);
   // 诚实性规则：只有节点真正带有 trust_score/emergence 数据来源时才计算分数；
@@ -386,11 +467,22 @@ function normalizeNode(row, locale = 'bilingual') {
 
   const recommendationReason = row.recommendation_reason ?? row.reason ?? content?.recommendation_reason ?? content?.reason
     ?? (trustScore != null && emergence != null ? buildReason(vaultType, trustScore, emergence) : null);
+  const verification = row.verification && typeof row.verification === 'object'
+    ? row.verification
+    : (content?.verification && typeof content.verification === 'object' ? content.verification : null);
+  const source = row.source && typeof row.source === 'object'
+    ? row.source
+    : (content?.source && typeof content.source === 'object' ? content.source : null);
+  const lifecycle = row.lifecycle ?? content?.lifecycle ?? null;
+  const maturity = row.maturity ?? content?.maturity ?? null;
+  const relationships = Array.isArray(row.relationships)
+    ? row.relationships
+    : (Array.isArray(content?.relationships) ? content.relationships : null);
 
   return {
     id: String(row.id),
     vault_type: vaultType,
-    title: cleanText(localized?.title || row.title || content?.title || fallbackTitle(vaultType)),
+    title: cleanText(localized?.title || row.title || row.name || content?.title || fallbackTitle(vaultType)),
     summary,
     recommendation_reason: cleanText(recommendationReason ?? ''),
     trust_score: trustScore,
@@ -403,7 +495,43 @@ function normalizeNode(row, locale = 'bilingual') {
     validation_count: Number(row.validation_count || content?.validation_count || 0),
     fork_count: Number(row.fork_count || content?.fork_count || 0),
     merge_count: Number(row.merge_count || content?.merge_count || 0),
-    created_at: row.created_at || null
+    created_at: row.created_at || null,
+    ...(lifecycle ? { lifecycle: String(lifecycle) } : {}),
+    ...(maturity ? { maturity: String(maturity) } : {}),
+    ...(verification ? {
+      verification: {
+        status: verification.status || 'unverified',
+        ...(verification.method ? { method: String(verification.method) } : {}),
+        ...(Array.isArray(verification.evidence) ? { evidence: verification.evidence.map(String) } : {}),
+        ...(verification.last_verified_at ? { last_verified_at: verification.last_verified_at } : {}),
+        ...(verification.evaluation_ref ? { evaluation_ref: String(verification.evaluation_ref) } : {})
+      }
+    } : {}),
+    ...(source ? {
+      provenance: {
+        ...(source.repository ? { repository: String(source.repository) } : {}),
+        ...(source.path ? { path: String(source.path) } : {}),
+        ...(source.commit_sha ? { commit_sha: String(source.commit_sha) } : {}),
+        ...(source.license_status ? { license_status: String(source.license_status) } : {})
+      }
+    } : {}),
+    ...(relationships ? { relationships } : {})
+  };
+}
+
+/**
+ * Project a stored record onto the public catalog-item contract. Fallback nodes
+ * supply only `kind` and `validation_status`; manifest records can also expose
+ * lifecycle, maturity, verification and provenance without inventing values.
+ */
+export function buildCatalogItem(record, locale = 'bilingual') {
+  const normalized = normalizeNode(record, locale);
+  return {
+    ...normalized,
+    kind: record?.kind || normalized.vault_type,
+    verification: normalized.verification || {
+      status: normalized.validation_status || 'unverified'
+    }
   };
 }
 
@@ -440,6 +568,8 @@ function normalizeArray(value) {
 }
 
 export function normalizeVaultType(vaultType, category = '', nodeType = '') {
+  if (vaultType === 'tools') return 'tool';
+  if (vaultType === 'cases') return 'case';
   if (vaultType === 'tool' || vaultType === 'case' || vaultType === 'knowledge') return vaultType;
   if (nodeType === 'workflow') return 'tool';
   if (nodeType === 'case_study' || nodeType === 'case') return 'case';
@@ -492,12 +622,8 @@ function tokenizeText(value) {
   return [...tokens];
 }
 
-function tokenOverlap(queryTokens, text) {
-  const set = new Set(tokenizeText(text));
-  return queryTokens.reduce((sum, token) => sum + (set.has(token) ? 1 : 0), 0);
-}
-
 const SEARCH_WEIGHTS = { title: 4, tags: 3, reason: 2, summary: 2, refs: 1 };
+const NODE_TOKEN_CACHE = new WeakMap();
 
 /**
  * 结构化检索（ADR-0003 压缩表示）：字段加权 + 中英 n-gram 词元。
@@ -505,9 +631,21 @@ const SEARCH_WEIGHTS = { title: 4, tags: 3, reason: 2, summary: 2, refs: 1 };
  * 本方案 MRR 0.9583 / nDCG 0.9692 / P@1 0.9167（见 docs/RETRIEVAL_BENCHMARK.md）。
  * 行为契约保留：locale 过滤、空查询返回全部、按标题/摘要/标签/出处命中。
  */
+/**
+ * Locale tag for a node. Fallback nodes use `language`; manifest records use
+ * `languages: ["zh", "en"]`, which behaves as bilingual.
+ */
+function nodeLanguage(node) {
+  if (node.language === 'zh' || node.language === 'en' || node.language === 'bilingual') return node.language;
+  const languages = Array.isArray(node.languages) ? node.languages : [];
+  if (languages.includes('zh') && languages.includes('en')) return 'bilingual';
+  return languages.find((value) => value === 'zh' || value === 'en') || undefined;
+}
+
 export function filterNodes(nodes, query, locale) {
   const localeMatched = nodes.filter((node) => {
-    return locale === 'bilingual' || node.language === 'bilingual' || node.language === locale;
+    const language = nodeLanguage(node);
+    return locale === 'bilingual' || language === 'bilingual' || language === locale;
   });
   const normalized = query.trim().toLowerCase();
   if (!normalized) return localeMatched;
@@ -516,14 +654,13 @@ export function filterNodes(nodes, query, locale) {
   if (!queryTokens.length) return localeMatched;
 
   const scored = localeMatched.map((node) => {
-    const tags = (node.scenario_tags || []).join(' ');
-    const refs = (node.source_refs || []).join(' ');
+    const sets = nodeTokenSets(node);
     const score =
-      tokenOverlap(queryTokens, node.title || '') * SEARCH_WEIGHTS.title +
-      tokenOverlap(queryTokens, tags) * SEARCH_WEIGHTS.tags +
-      tokenOverlap(queryTokens, node.recommendation_reason || '') * SEARCH_WEIGHTS.reason +
-      tokenOverlap(queryTokens, node.summary || '') * SEARCH_WEIGHTS.summary +
-      tokenOverlap(queryTokens, refs) * SEARCH_WEIGHTS.refs;
+      overlapCount(queryTokens, sets.title) * SEARCH_WEIGHTS.title +
+      overlapCount(queryTokens, sets.tags) * SEARCH_WEIGHTS.tags +
+      overlapCount(queryTokens, sets.reason) * SEARCH_WEIGHTS.reason +
+      overlapCount(queryTokens, sets.summary) * SEARCH_WEIGHTS.summary +
+      overlapCount(queryTokens, sets.refs) * SEARCH_WEIGHTS.refs;
     return { node, score };
   });
 
@@ -534,8 +671,45 @@ export function filterNodes(nodes, query, locale) {
     .map((item) => item.node);
 }
 
-function filterFallbackNodes(query, locale) {
-  return filterNodes(FALLBACK_NODES.map(normalizeNode), query, locale);
+/**
+ * Fallback nodes are stored once; their token sets can be reused across every
+ * request. The WeakMap keeps the cache scoped to the node objects, so callers
+ * that pass fresh copies still get correct results.
+ */
+function nodeTokenSets(node) {
+  const cached = NODE_TOKEN_CACHE.get(node);
+  if (cached) return cached;
+  const sets = {
+    title: new Set(tokenizeText(node.title || node.name || '')),
+    tags: new Set(tokenizeText((node.scenario_tags || node.tags || []).join(' '))),
+    reason: new Set(tokenizeText(node.recommendation_reason || '')),
+    summary: new Set(tokenizeText(node.summary || '')),
+    refs: new Set(tokenizeText((node.source_refs || []).join(' ')))
+  };
+  NODE_TOKEN_CACHE.set(node, sets);
+  return sets;
+}
+
+function overlapCount(queryTokens, tokenSet) {
+  let count = 0;
+  for (const token of queryTokens) {
+    if (tokenSet.has(token)) count += 1;
+  }
+  return count;
+}
+
+/**
+ * Select fallback nodes for a locale. A locale with no records in the snapshot
+ * must not turn browsing into an empty result: /api/vaults already returns the
+ * full snapshot for such a locale, so search falls back to it as well.
+ */
+function selectFallbackNodes(query, locale) {
+  const preferred = filterNodes(FALLBACK_NODES, query, locale);
+  if (preferred.length || locale === 'bilingual') {
+    return { nodes: preferred, localeFallback: false };
+  }
+  const all = filterNodes(FALLBACK_NODES, query, 'bilingual');
+  return { nodes: all, localeFallback: all.length > 0 };
 }
 
 function buildSynthesis(query, results, locale) {

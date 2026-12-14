@@ -22,19 +22,35 @@ export function tokenize(value) {
   return [...tokens];
 }
 
+function recordId(record, index = 0) {
+  return String(record.asset_id || record.id || `record-${index}`);
+}
+
+function recordName(record) {
+  return record.name || record.title || recordId(record);
+}
+
+function recordDescription(record) {
+  return record.description || record.recommendation_reason || record.summary || "";
+}
+
+function recordTags(record) {
+  return record.tags || record.scenario_tags || [];
+}
+
 function searchableFields(record) {
   return {
-    name: tokenize(record.name),
-    description: tokenize(record.description),
-    summary: tokenize(record.summary),
-    tags: tokenize((record.tags || []).join(" "))
+    name: tokenize(recordName(record)),
+    description: tokenize(recordDescription(record)),
+    summary: tokenize(record.summary || recordDescription(record)),
+    tags: tokenize(recordTags(record).join(" "))
   };
 }
 
 export function rankCapabilities(query, records, limit = 10) {
   const queryTokens = tokenize(query);
   if (!queryTokens.length) return [];
-  const ranked = records.map((record) => {
+  const ranked = records.map((record, index) => {
     const fields = searchableFields(record);
     const count = (tokens) => {
       const set = new Set(tokens);
@@ -42,7 +58,7 @@ export function rankCapabilities(query, records, limit = 10) {
     };
     const score = count(fields.name) * 4 + count(fields.tags) * 3
       + count(fields.description) * 2 + count(fields.summary) * 2;
-    return { asset_id: record.id, score, kind: record.kind, name: record.name };
+    return { asset_id: recordId(record, index), score, kind: record.kind || record.vault_type || "", name: recordName(record) };
   });
   return ranked.filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score || a.asset_id.localeCompare(b.asset_id))
@@ -55,6 +71,16 @@ function dcg(relevances) {
 
 export function evaluateBenchmark(catalog, benchmark) {
   const k = benchmark.k || 5;
+  const sourceRecords = Array.isArray(catalog) ? catalog : (catalog.records || []);
+  const records = sourceRecords.map((record, index) => ({
+    ...record,
+    id: recordId(record, index),
+    name: recordName(record),
+    description: recordDescription(record),
+    summary: record.summary || recordDescription(record),
+    tags: recordTags(record),
+    kind: record.kind || record.vault_type || record.provenance?.vault || "primitive"
+  }));
   const taskResults = benchmark.tasks.map((task) => {
     const relevant = new Map(task.relevant.map((item) => [item.asset_id, item.relevance]));
     const ranked = rankCapabilities(task.query, catalog.records, Math.max(k, 10));
@@ -79,7 +105,7 @@ export function evaluateBenchmark(catalog, benchmark) {
   const mean = (key) => taskResults.reduce((sum, task) => sum + task[key], 0) / Math.max(1, taskResults.length);
   return {
     benchmark_version: benchmark.schema_version,
-    catalog_record_count: catalog.records.length,
+    catalog_record_count: records.length,
     task_count: taskResults.length,
     k,
     metrics: {

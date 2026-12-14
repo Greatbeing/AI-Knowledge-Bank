@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
+  buildCatalogItem,
   clampNumber,
   filterNodes,
   normalizeLocale,
@@ -235,6 +236,30 @@ describe('filterNodes', () => {
     expect(result[0].id).toBe('n1');
   });
 
+  it('matches manifest records by name and tags', () => {
+    const manifestNode = {
+      id: 'we.engine.test-engine',
+      name: 'Test Engine',
+      kind: 'engine',
+      vault: 'tools',
+      languages: ['zh', 'en'],
+      tags: ['writing', 'review'],
+      description: 'A test engine with a sufficiently detailed description.'
+    };
+
+    expect(filterNodes([manifestNode], 'test engine', 'bilingual')).toHaveLength(1);
+    expect(filterNodes([manifestNode], 'review', 'bilingual')).toHaveLength(1);
+    expect(filterNodes([manifestNode], 'writing', 'en')).toHaveLength(1);
+  });
+
+  it('treats zh+en manifest records as bilingual', () => {
+    const manifestNode = { id: 'we.engine.test-engine', name: 'Test Engine', languages: ['zh', 'en'] };
+
+    expect(filterNodes([manifestNode], '', 'zh')).toHaveLength(1);
+    expect(filterNodes([manifestNode], '', 'en')).toHaveLength(1);
+    expect(filterNodes([manifestNode], '', 'bilingual')).toHaveLength(1);
+  });
+
   it('returns empty array when no nodes match the query', () => {
     const result = filterNodes(SAMPLE_NODES, 'nonexistentterm', 'bilingual');
     expect(result).toHaveLength(0);
@@ -304,5 +329,141 @@ describe('sanitizeError', () => {
   it('coerces non-string message to string', () => {
     const error = { message: 12345 };
     expect(sanitizeError(error)).toBe('12345');
+  });
+});
+
+/* -------------------------------------------------------------------------- */
+/*  buildCatalogItem                                                           */
+/* -------------------------------------------------------------------------- */
+
+describe('buildCatalogItem', () => {
+  it('projects manifest provenance, lifecycle and verification without inventing values', () => {
+    const item = buildCatalogItem({
+      id: 'we.engine.test-engine',
+      name: 'Test Engine',
+      kind: 'engine',
+      vault: 'tools',
+      description: 'A test engine with a sufficiently detailed description.',
+      summary: 'Test engine summary',
+      tags: ['writing', 'test'],
+      lifecycle: 'parsed',
+      maturity: 'draft',
+      verification: {
+        status: 'unverified',
+        method: 'schema validation only',
+        evidence: ['https://example.test/evidence'],
+        last_verified_at: '2026-12-14T00:00:00.000Z'
+      },
+      source: {
+        repository: 'Greatbeing/writing-engines',
+        path: 'engines/test/SKILL.md',
+        commit_sha: 'a'.repeat(40),
+        license_status: 'review_required'
+      },
+      relationships: [{ type: 'contains', target_id: 'we.atom.test' }]
+    });
+
+    expect(item).toMatchObject({
+      id: 'we.engine.test-engine',
+      kind: 'engine',
+      vault_type: 'tool',
+      lifecycle: 'parsed',
+      maturity: 'draft',
+      verification: {
+        status: 'unverified',
+        method: 'schema validation only',
+        evidence: ['https://example.test/evidence'],
+        last_verified_at: '2026-12-14T00:00:00.000Z'
+      },
+      provenance: {
+        repository: 'Greatbeing/writing-engines',
+        path: 'engines/test/SKILL.md',
+        commit_sha: 'a'.repeat(40),
+        license_status: 'review_required'
+      },
+      relationships: [{ type: 'contains', target_id: 'we.atom.test' }]
+    });
+  });
+
+  it('keeps fallback validation status and does not fabricate manifest fields', () => {
+    const item = buildCatalogItem({
+      id: 'kb-test',
+      vault_type: 'knowledge',
+      title: 'Fallback knowledge node',
+      summary: 'A fallback node.',
+      validation_status: 'self-validated'
+    });
+
+    expect(item.kind).toBe('knowledge');
+    expect(item.verification.status).toBe('self-validated');
+    expect(item).not.toHaveProperty('provenance');
+    expect(item).not.toHaveProperty('lifecycle');
+    expect(item).not.toHaveProperty('maturity');
+    expect(item).not.toHaveProperty('relationships');
+  });
+});
+
+describe('vault type aliases', () => {
+  it('maps plural vault names onto singular vault types', () => {
+    expect(normalizeVaultType('tools')).toBe('tool');
+    expect(normalizeVaultType('cases')).toBe('case');
+    expect(normalizeVaultType('knowledge')).toBe('knowledge');
+  });
+});
+
+describe('Phase 1 manifest records', () => {
+  const phase1Record = {
+    schema_version: '1.0',
+    id: 'we.engine.test-engine',
+    name: 'Test Engine',
+    kind: 'engine',
+    vault: 'tools',
+    description: 'A test engine with a sufficiently detailed description.',
+    summary: 'Test engine summary',
+    tags: ['writing', 'test'],
+    languages: ['zh', 'en'],
+    relationships: [{ type: 'contains', target_id: 'we.atom.test' }],
+    source: {
+      repository: 'Greatbeing/writing-engines',
+      path: 'engines/test/SKILL.md',
+      ref: 'main',
+      commit_sha: 'b'.repeat(40),
+      blob_sha: 'c'.repeat(40),
+      url: 'https://github.com/Greatbeing/writing-engines/blob/main/engines/test/SKILL.md',
+      license: 'unknown',
+      license_status: 'review_required'
+    },
+    lifecycle: 'parsed',
+    maturity: 'draft',
+    verification: { status: 'unverified', method: 'Read-only source parsing.' },
+    content_hash: 'd'.repeat(64)
+  };
+
+  it('maps manifest fields onto the catalog item without inventing values', () => {
+    const item = buildCatalogItem(phase1Record);
+
+    expect(item.id).toBe('we.engine.test-engine');
+    expect(item.title).toBe('Test Engine');
+    expect(item.summary).toBe('Test engine summary');
+    expect(item.vault_type).toBe('tool');
+    expect(item.kind).toBe('engine');
+    expect(item.scenario_tags).toEqual(['writing', 'test']);
+    expect(item.lifecycle).toBe('parsed');
+    expect(item.maturity).toBe('draft');
+    expect(item.verification).toEqual({ status: 'unverified', method: 'Read-only source parsing.' });
+    expect(item.provenance).toMatchObject({
+      repository: 'Greatbeing/writing-engines',
+      path: 'engines/test/SKILL.md',
+      commit_sha: 'b'.repeat(40),
+      license_status: 'review_required'
+    });
+    expect(item.relationships).toEqual([{ type: 'contains', target_id: 'we.atom.test' }]);
+    expect(item.confidence).toBeNull();
+  });
+
+  it('does not fall back to placeholder titles for records that carry a name', () => {
+    const item = buildCatalogItem(phase1Record);
+
+    expect(item.title).not.toMatch(/^未命名/);
   });
 });

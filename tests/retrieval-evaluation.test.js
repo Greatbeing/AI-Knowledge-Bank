@@ -21,6 +21,25 @@ describe("offline catalog retrieval baseline", () => {
     expect(results[0].asset_id).toBe("we.engine.gongwen-writing");
   });
 
+  it("accepts catalogs that use asset_id and title instead of id and name", () => {
+    const localCatalog = {
+      records: [
+        { asset_id: "case-alert-false-positive-fix", kind: "case", title: "告警误报的回归修复记录", description: "一次真实误报的复盘", summary: "关键词命中误报", tags: ["告警", "回归"] }
+      ]
+    };
+    const report = evaluateBenchmark(localCatalog, {
+      schema_version: "1.0",
+      k: 1,
+      tasks: [
+        { id: "a", query: "告警误报", relevant: [{ asset_id: "case-alert-false-positive-fix", relevance: 3 }] }
+      ]
+    });
+
+    expect(report.catalog_record_count).toBe(1);
+    expect(report.metrics.recall_at_k).toBe(1);
+    expect(report.metrics.precision_at_1).toBe(1);
+  });
+
   it("computes Recall@K, MRR and NDCG@K against explicit judgments", () => {
     const report = evaluateBenchmark({ records }, {
       schema_version: "1.0",

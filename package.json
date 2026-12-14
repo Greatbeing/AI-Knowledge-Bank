@@ -19,6 +19,7 @@
     "catalog:build": "node scripts/build-catalog.mjs",
     "catalog:check": "node scripts/build-catalog.mjs --check",
     "catalog:import:phase1": "node scripts/phase1-import.mjs",
+    "catalog:ingest": "node scripts/catalog-ingest.mjs",
     "catalog:check:phase1": "node scripts/phase1-import.mjs --check",
     "github:discover": "node scripts/github-capability-discovery.mjs",
     "deploy": "npm run build && wrangler deploy"

@@ -57,11 +57,57 @@ function vaultPayload(db, locale) {
 }
 function searchPayload(db, q, locale, limit) {
   const query = (q || '').toLowerCase().trim();
+  // 本地服务用子串匹配做快速验证；线上 API 使用 filterNodes 的 n-gram 排序。
+  // 两者的响应结构保持一致（results），前端无需区分数据来源。
   const hit = (n) => !query || [n.title, n.summary, n.recommendation_reason, ...(n.scenario_tags || []), ...(n.source_refs || [])].join(' ').toLowerCase().includes(query);
   const b = { knowledge: [], tools: [], cases: [] };
   for (const n of db.nodes) if (n.status !== 'draft' && n.status !== 'rejected' && hit(n)) b[VAULT_KEY[n.vault_type]].push(decorate(db, n));
   for (const k of Object.keys(b)) b[k] = b[k].slice(0, limit);
-  return { ok: true, source: 'local', query: q || '', locale, ...b, generatedAt: new Date().toISOString() };
+  const synthesis = query
+    ? `针对“${q}”，先从知识库形成判断框架，再选择工具库的执行路径，最后用案例库的真实结果验证。`
+    : '按三库顺序浏览：先理解判断框架，再选择执行路径，最后用案例证据核对。';
+  return { ok: true, source: 'local', query: q || '', locale, results: b, synthesis, generatedAt: new Date().toISOString() };
+}
+// Catalog mirrors the production /api/catalog contract: same filters, page
+// shape and item envelope, so local verification exercises the real surface.
+const CATALOG_VAULT_ALIASES = { tools: 'tool', cases: 'case' };
+function catalogItem(db, n) {
+  const decorated = decorate(db, n);
+  const kind = n.kind || n.vault_type;
+  return {
+    ...decorated,
+    kind,
+    verification: { status: decorated.validation_status || 'unverified' }
+  };
+}
+function catalogPayload(db, url) {
+  const query = (url.searchParams.get('q') || '').trim();
+  const needle = query.toLowerCase();
+  const vaultParam = url.searchParams.get('vault');
+  const kindParam = url.searchParams.get('kind');
+  const limit = Math.max(1, Math.min(50, Number(url.searchParams.get('limit') || 12) || 12));
+  const cursor = Math.max(0, Math.floor(Number(url.searchParams.get('cursor') || 0)) || 0);
+  const vault = vaultParam ? (CATALOG_VAULT_ALIASES[vaultParam] || vaultParam) : '';
+  const kind = kindParam ? (CATALOG_VAULT_ALIASES[kindParam] || kindParam) : '';
+  const filtered = db.nodes.filter((n) => {
+    if (vault && n.vault_type !== vault) return false;
+    if (kind && (n.kind || n.vault_type) !== kind) return false;
+    if (!needle) return true;
+    return [n.title, n.summary, n.recommendation_reason, ...(n.scenario_tags || []), ...(n.source_refs || [])]
+      .join(' ').toLowerCase().includes(needle);
+  });
+  const pageNodes = filtered.slice(cursor, cursor + limit);
+  const items = pageNodes.map((n) => catalogItem(db, n));
+  const nextCursor = cursor + items.length < filtered.length ? cursor + items.length : null;
+  return {
+    ok: true,
+    source: 'local',
+    locale: url.searchParams.get('locale') || 'bilingual',
+    query,
+    page: { limit, cursor, nextCursor, total: filtered.length },
+    items,
+    generatedAt: new Date().toISOString()
+  };
 }
 const json = (res, obj, code = 200) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); };
 function readBody(req) { return new Promise((r) => { let d = ''; req.on('data', (c) => (d += c)); req.on('end', () => { try { r(d ? JSON.parse(d) : {}); } catch { r({}); } }); }); }
@@ -83,6 +129,17 @@ const server = createServer(async (req, res) => {
     return n ? json(res, { ok: true, source: 'local', node: decorate(db, n) }) : json(res, { ok: false, error: 'not found' }, 404);
   }
   if (p === '/api/search') return json(res, searchPayload(db, url.searchParams.get('q'), url.searchParams.get('locale') || 'zh', Number(url.searchParams.get('limit') || 6)));
+  if (p === '/api/catalog') return json(res, catalogPayload(db, url));
+  if (p.startsWith('/api/catalog/')) {
+    let id = '';
+    try {
+      id = decodeURIComponent(p.slice('/api/catalog/'.length));
+    } catch {
+      id = '';
+    }
+    const n = id ? db.nodes.find((x) => x.id === id) : null;
+    return n ? json(res, { ok: true, source: 'local', item: catalogItem(db, n) }) : json(res, { ok: false, source: 'local', item: null, error: 'not_found' }, 404);
+  }
   if (p === '/api/leaderboard') {
     const by = {};
     for (const s of db.signals) { by[s.actor || 'seed'] = (by[s.actor || 'seed'] || 0) + 1; }

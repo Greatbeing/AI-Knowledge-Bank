@@ -1939,6 +1939,7 @@
               <div>
                 <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="methodOutputLabel">Three-layer answer</div>
                 <p id="method-synthesis" class="mt-3 max-w-2xl text-sm font-semibold leading-6 text-white/68"></p>
+                <p id="method-demo-note" class="mt-2 text-xs font-semibold text-white/45" data-i18n="methodDemoNote">演示用示意权重，不是实测可信度。</p>
               </div>
               <div class="method-header-actions">
                 <button id="method-copy-all" class="method-copy-all" type="button" data-i18n="methodCopyAll">复制完整方案</button>
@@ -2206,6 +2207,8 @@
               </article>
             </div>
 
+            <p class="mt-3 text-xs font-semibold text-white/45" data-i18n="dispatchDemoNote">演示用示意条，不是实测可信度。</p>
+
             <div id="dispatch-status" class="mt-5 min-h-6 text-center text-sm font-semibold text-white/56" data-i18n="dispatchIdle">等待调度信号</div>
           </div>
         </div>
@@ -2433,7 +2436,8 @@
         methodCopyAll: '复制完整方案',
         methodImproveAction: '改进',
         methodUsefulAction: '有用',
-        methodTrust: '可信度',
+        methodTrust: '演示权重',
+        methodDemoNote: '这里的百分比是演示用的示意权重，不是实测可信度。',
         methodUsefulCount: '有用反馈',
         methodCustomPrefix: '针对你输入的问题，建议先把目标、边界和可验证结果写清楚，再调用三库组合出可执行路径：',
         methodCustomKnowledgeTitle: '目标与边界判断框架',
@@ -2485,7 +2489,7 @@
         cocreateCta: '查看等待验证的方法',
         liveVaultsKicker: 'LIVE VAULTS',
         liveVaultsTitle: '先看真实条目，再决定是否采用。',
-        liveVaultsCopy: '这里直接读取已发布的知识、工具和案例条目，并保留来源、可信度与适用场景。',
+        liveVaultsCopy: '这里直接读取已发布的知识、工具和案例条目，并保留来源、验证状态与适用场景。',
         liveVaultsLoading: '正在读取实时三库内容...',
         liveVaultsEmpty: '暂时没有可展示的实时条目',
         liveVaultsSource: '实时数据',
@@ -2509,6 +2513,7 @@
         resultToolLabel: 'Tool',
         resultCaseLabel: 'Case',
         dispatchIdle: '等待调度信号',
+        dispatchDemoNote: '结果卡中的条形为演示示意，不是实测可信度；接口返回真实分数时才会替换。',
         dispatchRunning: '正在跨三库检索与重排...',
         dispatchComplete: '调度完成：已组合知识、工具和案例证据',
         evolutionKicker: 'PLANNED MECHANISM',
@@ -2626,7 +2631,8 @@
         methodCopyAll: 'Copy full method',
         methodImproveAction: 'Improve',
         methodUsefulAction: 'Useful',
-        methodTrust: 'Trust',
+        methodTrust: 'Demo weight',
+        methodDemoNote: 'These percentages are illustrative demo weights, not measured confidence.',
         methodUsefulCount: 'useful',
         methodCustomPrefix: 'For your question, first define the goal, boundaries, and proof of success, then combine the three vaults into an executable path:',
         methodCustomKnowledgeTitle: 'Goal and Boundary Frame',
@@ -2678,7 +2684,7 @@
         cocreateCta: 'See methods awaiting evidence',
         liveVaultsKicker: 'LIVE VAULTS',
         liveVaultsTitle: 'Read real entries before deciding what to use.',
-        liveVaultsCopy: 'This view reads published knowledge, tool, and case entries directly, preserving source, trust, and applicable context.',
+        liveVaultsCopy: 'This view reads published knowledge, tool, and case entries directly, preserving source, validation status, and applicable context.',
         liveVaultsLoading: 'Loading live vault content...',
         liveVaultsEmpty: 'No live vault entries are available yet',
         liveVaultsSource: 'Live data',
@@ -2702,6 +2708,7 @@
         resultToolLabel: 'Tool',
         resultCaseLabel: 'Case',
         dispatchIdle: 'Waiting for dispatch signal',
+        dispatchDemoNote: 'The bars in the result cards are illustrative, not measured confidence; they are replaced only when the API returns a real score.',
         dispatchRunning: 'Searching and reranking across the three vaults...',
         dispatchComplete: 'Dispatch complete: knowledge, tools, and case evidence assembled',
         evolutionKicker: 'PLANNED MECHANISM',
@@ -3406,6 +3413,13 @@
       }
     }
 
+    function firstDispatchItem(data, layer) {
+      const nested = data?.results?.[layer];
+      const topLevel = data?.[layer];
+      const list = Array.isArray(nested) ? nested : (Array.isArray(topLevel) ? topLevel : []);
+      return list[0];
+    }
+
     async function syncDispatchResults(query) {
       const requestId = dispatchRequestId + 1;
       dispatchRequestId = requestId;
@@ -3414,11 +3428,12 @@
         const data = await fetchApi(`/search?q=${encodeURIComponent(query)}&locale=${currentLanguage}&limit=1`);
         if (requestId !== dispatchRequestId || !data?.ok) return;
 
-        applyDispatchResult('knowledge', data.results?.knowledge?.[0]);
-        applyDispatchResult('tool', data.results?.tools?.[0]);
-        applyDispatchResult('case', data.results?.cases?.[0]);
+        applyDispatchResult('knowledge', firstDispatchItem(data, 'knowledge'));
+        applyDispatchResult('tool', firstDispatchItem(data, 'tool'));
+        applyDispatchResult('case', firstDispatchItem(data, 'case'));
 
-        document.getElementById('dispatch-synthesis').textContent = data.synthesis;
+        const synthesis = data.synthesis || '';
+        if (synthesis) document.getElementById('dispatch-synthesis').textContent = synthesis;
         setApiStatus(data.source === 'local' ? 'connected' : 'fallback', data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
       } catch {
         // Keep the local scenario copy when the backend is unavailable.
