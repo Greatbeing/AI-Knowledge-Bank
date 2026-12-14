@@ -236,6 +236,30 @@ describe('filterNodes', () => {
     expect(result[0].id).toBe('n1');
   });
 
+  it('matches manifest records by name and tags', () => {
+    const manifestNode = {
+      id: 'we.engine.test-engine',
+      name: 'Test Engine',
+      kind: 'engine',
+      vault: 'tools',
+      languages: ['zh', 'en'],
+      tags: ['writing', 'review'],
+      description: 'A test engine with a sufficiently detailed description.'
+    };
+
+    expect(filterNodes([manifestNode], 'test engine', 'bilingual')).toHaveLength(1);
+    expect(filterNodes([manifestNode], 'review', 'bilingual')).toHaveLength(1);
+    expect(filterNodes([manifestNode], 'writing', 'en')).toHaveLength(1);
+  });
+
+  it('treats zh+en manifest records as bilingual', () => {
+    const manifestNode = { id: 'we.engine.test-engine', name: 'Test Engine', languages: ['zh', 'en'] };
+
+    expect(filterNodes([manifestNode], '', 'zh')).toHaveLength(1);
+    expect(filterNodes([manifestNode], '', 'en')).toHaveLength(1);
+    expect(filterNodes([manifestNode], '', 'bilingual')).toHaveLength(1);
+  });
+
   it('returns empty array when no nodes match the query', () => {
     const result = filterNodes(SAMPLE_NODES, 'nonexistentterm', 'bilingual');
     expect(result).toHaveLength(0);

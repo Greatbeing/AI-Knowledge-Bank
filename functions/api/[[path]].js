@@ -631,9 +631,21 @@ const NODE_TOKEN_CACHE = new WeakMap();
  * 本方案 MRR 0.9583 / nDCG 0.9692 / P@1 0.9167（见 docs/RETRIEVAL_BENCHMARK.md）。
  * 行为契约保留：locale 过滤、空查询返回全部、按标题/摘要/标签/出处命中。
  */
+/**
+ * Locale tag for a node. Fallback nodes use `language`; manifest records use
+ * `languages: ["zh", "en"]`, which behaves as bilingual.
+ */
+function nodeLanguage(node) {
+  if (node.language === 'zh' || node.language === 'en' || node.language === 'bilingual') return node.language;
+  const languages = Array.isArray(node.languages) ? node.languages : [];
+  if (languages.includes('zh') && languages.includes('en')) return 'bilingual';
+  return languages.find((value) => value === 'zh' || value === 'en') || undefined;
+}
+
 export function filterNodes(nodes, query, locale) {
   const localeMatched = nodes.filter((node) => {
-    return locale === 'bilingual' || node.language === 'bilingual' || node.language === locale;
+    const language = nodeLanguage(node);
+    return locale === 'bilingual' || language === 'bilingual' || language === locale;
   });
   const normalized = query.trim().toLowerCase();
   if (!normalized) return localeMatched;
@@ -668,8 +680,8 @@ function nodeTokenSets(node) {
   const cached = NODE_TOKEN_CACHE.get(node);
   if (cached) return cached;
   const sets = {
-    title: new Set(tokenizeText(node.title || '')),
-    tags: new Set(tokenizeText((node.scenario_tags || []).join(' '))),
+    title: new Set(tokenizeText(node.title || node.name || '')),
+    tags: new Set(tokenizeText((node.scenario_tags || node.tags || []).join(' '))),
     reason: new Set(tokenizeText(node.recommendation_reason || '')),
     summary: new Set(tokenizeText(node.summary || '')),
     refs: new Set(tokenizeText((node.source_refs || []).join(' ')))
