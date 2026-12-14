@@ -378,3 +378,68 @@ describe('buildCatalogItem', () => {
     expect(item).not.toHaveProperty('relationships');
   });
 });
+
+describe('vault type aliases', () => {
+  it('maps plural vault names onto singular vault types', () => {
+    expect(normalizeVaultType('tools')).toBe('tool');
+    expect(normalizeVaultType('cases')).toBe('case');
+    expect(normalizeVaultType('knowledge')).toBe('knowledge');
+  });
+});
+
+describe('Phase 1 manifest records', () => {
+  const phase1Record = {
+    schema_version: '1.0',
+    id: 'we.engine.test-engine',
+    name: 'Test Engine',
+    kind: 'engine',
+    vault: 'tools',
+    description: 'A test engine with a sufficiently detailed description.',
+    summary: 'Test engine summary',
+    tags: ['writing', 'test'],
+    languages: ['zh', 'en'],
+    relationships: [{ type: 'contains', target_id: 'we.atom.test' }],
+    source: {
+      repository: 'Greatbeing/writing-engines',
+      path: 'engines/test/SKILL.md',
+      ref: 'main',
+      commit_sha: 'b'.repeat(40),
+      blob_sha: 'c'.repeat(40),
+      url: 'https://github.com/Greatbeing/writing-engines/blob/main/engines/test/SKILL.md',
+      license: 'unknown',
+      license_status: 'review_required'
+    },
+    lifecycle: 'parsed',
+    maturity: 'draft',
+    verification: { status: 'unverified', method: 'Read-only source parsing.' },
+    content_hash: 'd'.repeat(64)
+  };
+
+  it('maps manifest fields onto the catalog item without inventing values', () => {
+    const item = buildCatalogItem(phase1Record);
+
+    expect(item.id).toBe('we.engine.test-engine');
+    expect(item.title).toBe('Test Engine');
+    expect(item.summary).toBe('Test engine summary');
+    expect(item.vault_type).toBe('tool');
+    expect(item.kind).toBe('engine');
+    expect(item.scenario_tags).toEqual(['writing', 'test']);
+    expect(item.lifecycle).toBe('parsed');
+    expect(item.maturity).toBe('draft');
+    expect(item.verification).toEqual({ status: 'unverified', method: 'Read-only source parsing.' });
+    expect(item.provenance).toMatchObject({
+      repository: 'Greatbeing/writing-engines',
+      path: 'engines/test/SKILL.md',
+      commit_sha: 'b'.repeat(40),
+      license_status: 'review_required'
+    });
+    expect(item.relationships).toEqual([{ type: 'contains', target_id: 'we.atom.test' }]);
+    expect(item.confidence).toBeNull();
+  });
+
+  it('does not fall back to placeholder titles for records that carry a name', () => {
+    const item = buildCatalogItem(phase1Record);
+
+    expect(item.title).not.toMatch(/^未命名/);
+  });
+});

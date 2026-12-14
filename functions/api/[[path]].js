@@ -482,7 +482,7 @@ function normalizeNode(row, locale = 'bilingual') {
   return {
     id: String(row.id),
     vault_type: vaultType,
-    title: cleanText(localized?.title || row.title || content?.title || fallbackTitle(vaultType)),
+    title: cleanText(localized?.title || row.title || row.name || content?.title || fallbackTitle(vaultType)),
     summary,
     recommendation_reason: cleanText(recommendationReason ?? ''),
     trust_score: trustScore,

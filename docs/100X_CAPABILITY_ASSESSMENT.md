@@ -334,13 +334,14 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 
 ### 10.2 验证结果
 
-- `npm test`：11 个测试文件、**116 个测试全部通过**（新增 locale 回退、catalog 分页/`kind` 过滤/单条查找、`asset_id` 记录形态等 15 条）。
+- `npm test`：12 个测试文件、**122 个测试全部通过**（新增 locale 回退、catalog 分页/`kind` 过滤/单条查找、Manifest 记录投影、`asset_id` 记录形态等 22 条）。
 - `npm run lint`、`npm run check:text`：通过。
 - `npm run build` 与 `scripts/check-build-output.mjs`：通过；6 个 HTML 入口与 3 个平台资产齐全。
 - 独立评测脚本在 231 条真实导入记录上重跑，基线保持不变：**Recall@5 0.9600、MRR 0.7993、nDCG@5 0.8386、P@1 0.7200**。
 - API 的 `filterNodes` 另外与未缓存的完整扫描参考实现逐条比对：5 个代表查询的 **top-N 顺序完全一致**；缓存后 p50 **0.31–0.48ms**、p95 **0.43–0.69ms**。
 - 本地 dev-server 实测：`/api/search?q=模型&locale=en&limit=2` 返回 `results` 结构、3 条知识/1 条工具/2 条案例中的前两条，`locale` 字段保留；响应不再需要前端回退。
 - `/api/catalog` 实测：`?limit=2` 返回 2 条且 `nextCursor=2`；`?vault=tools&q=Prompt` 返回 1 条；`?limit=999` 被钳制为 50；`?vault=bogus` 返回空页而不是静默忽略过滤条件。
+- 投影门禁实测：`node scripts/catalog-ingest.mjs /tmp/phase1-real.json --check` → 231 条全部通过 schema 校验、231 条成功投影、0 issues；产物 **271,041 B 原始 / 27,482 B gzip**（均值 1,173 B/条），`kind` 分布为 primitive 186、engine 17、case 9、knowledge 9、tool 9、workflow 1；`verification.status` 全部为 `unverified`。
 
 ### 10.3 目录契约加固（本轮追加）
 
@@ -349,6 +350,7 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 - **记录字段透传**：`normalizeNode` 在记录携带 `lifecycle`、`maturity`、`verification`、`source`、`relationships` 时原样透出（`verification` 归一为 `status` 加证据字段，`source` 归一为 `provenance`）；缺失时不生成占位值，避免把“未验证”伪装成“已验证”。
 - **vault 别名扩展**：`normalizeVaultType` 接受 `tools`/`cases` 复数形式，与 catalog 过滤别名一致，避免同一份记录因字段拼写不同被归入 `knowledge`。
 - **本地契约对齐**：`server/dev-server.mjs` 新增 `/api/catalog` 与 `/api/catalog/:id`，复用同一套分页/过滤语义，本地验证无需为目录另写适配层。
+- **投影复用生产实现**：`scripts/catalog-ingest.mjs` 把 Phase 1 产物投影到同一 item 契约（直接复用 `buildCatalogItem`），并逐条用 Manifest Schema 校验；`--check` 以退出码表达发布门禁，默认只读、不写仓库。
 
 实测：`?kind=knowledge` → 3 条；`?kind=tools` → 3 条且 `vault_type = "tool"`；`?kind=engine` → 0 条（快照没有该类型，不臆造）；`/api/catalog/kb-define-acceptance-first` → 200 与单条 item；未知 id → 404。
 

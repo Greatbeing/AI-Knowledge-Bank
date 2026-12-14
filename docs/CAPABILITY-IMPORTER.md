@@ -69,6 +69,23 @@ defer / reject` 决策与风险标记。评分是初筛信号，**不是**功能
 固定快照，产物是带完整溯源的 Manifest。两者职责不同，暂不合并；待导入目录接入
 线上检索后，再评估是否统一表示（见 ADR-0003）。
 
+## 目录投影与发布门禁
+
+导入器输出的是 Manifest，不是可以直接发布的目录项。`scripts/catalog-ingest.mjs`
+把任意 `{ records: [...] }` 产物投影到 `/api/catalog` 的 item 契约——复用
+`buildCatalogItem`，与线上函数同源——并用 `schemas/capability-manifest.schema.json`
+逐条校验：
+
+```bash
+node scripts/catalog-ingest.mjs /tmp/phase1-real.json --check
+node scripts/catalog-ingest.mjs /tmp/phase1-real.json --json
+```
+
+输出是只读的：记录数、投影数、`kind` / vault / maturity 分布、`verification.status`
+以及原始与 gzip 体积；`--check` 在存在非法记录时以退出码 1 失败。脚本不写仓库、
+不改线上数据；把第三方派生内容发布出去仍是独立决定，需先完成 `license_status`
+审阅。
+
 ## 范围说明
 
 本 PR 是 Draft PR #17（GitHub 原生 AI 能力平台架构）的拆分部分，只包含可运行的
