@@ -1,4 +1,5 @@
 import { fetchApi } from '../lib/shared/api.js';
+import { startNetworkCanvas } from './network-canvas.js';
 
 const pageType = document.body.dataset.page || 'knowledge';
 const vaultKeyByPage = {
@@ -732,103 +733,6 @@ function vaultLabel(vaultType) {
   return dict.navKnowledge;
 }
 
-function initParticles() {
-  const canvas = document.getElementById('network-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  const pointer = { x: null, y: null };
-  let particles = [];
-
-  function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * ratio);
-    canvas.height = Math.floor(window.innerHeight * ratio);
-    canvas.style.width = `${window.innerWidth}px`;
-    canvas.style.height = `${window.innerHeight}px`;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    createParticles();
-  }
-
-  function createParticles() {
-    const area = window.innerWidth * window.innerHeight;
-    const count = Math.max(42, Math.min(110, Math.floor(area / 16000)));
-    const palette = ['#0f9f8e', '#2563eb', '#d3912c', '#d96a43', '#6d5bd0'];
-    particles = Array.from({ length: count }, (_, index) => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      size: Math.random() * 2.1 + 0.8,
-      color: palette[index % palette.length]
-    }));
-  }
-
-  function drawNetwork() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particles.forEach((particle, index) => {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      if (particle.x < -20) particle.x = window.innerWidth + 20;
-      if (particle.x > window.innerWidth + 20) particle.x = -20;
-      if (particle.y < -20) particle.y = window.innerHeight + 20;
-      if (particle.y > window.innerHeight + 20) particle.y = -20;
-
-      for (let next = index + 1; next < particles.length; next += 1) {
-        const other = particles[next];
-        const dx = particle.x - other.x;
-        const dy = particle.y - other.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < 150) {
-          const opacity = (1 - distance / 150) * 0.18;
-          ctx.strokeStyle = `rgba(17, 24, 39, ${opacity})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(particle.x, particle.y);
-          ctx.lineTo(other.x, other.y);
-          ctx.stroke();
-        }
-      }
-
-      if (pointer.x !== null) {
-        const dx = particle.x - pointer.x;
-        const dy = particle.y - pointer.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < 210) {
-          const opacity = (1 - distance / 210) * 0.35;
-          ctx.strokeStyle = `rgba(15, 159, 142, ${opacity})`;
-          ctx.beginPath();
-          ctx.moveTo(particle.x, particle.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.stroke();
-        }
-      }
-
-      ctx.globalAlpha = 0.62;
-      ctx.fillStyle = particle.color;
-      ctx.beginPath();
-      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    });
-
-    requestAnimationFrame(drawNetwork);
-  }
-
-  window.addEventListener('resize', resizeCanvas);
-  window.addEventListener('pointermove', (event) => {
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
-  });
-  window.addEventListener('pointerleave', () => {
-    pointer.x = null;
-    pointer.y = null;
-  });
-
-  resizeCanvas();
-  drawNetwork();
-}
 
 dispatchForm?.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -856,4 +760,4 @@ document.querySelectorAll('[data-nav]').forEach((link) => {
 
 applyLanguage(currentLanguage);
 loadPageData();
-initParticles();
+startNetworkCanvas(document.getElementById('network-canvas'));
