@@ -30,6 +30,8 @@ npm run dev:local        # = node server/dev-server.mjs   → http://127.0.0.1:4
 | GET | `/api/vaults/:id` | 单节点 |
 | GET | `/api/nodes?status=` | 节点列表（可按 `pending`/`validated` 过滤） |
 | GET | `/api/search?q=&limit=` | 跨三库检索 |
+| GET | `/api/catalog?q=&vault=&kind=&limit=&cursor=` | 扁平分页目录（与线上同契约，`kind` 缺失时回落 `vault_type`） |
+| GET | `/api/catalog/:id` | 单条目录项 |
 | GET | `/api/leaderboard` | 按贡献者统计信号数 |
 | POST | `/api/community-signals` | 记录验证/使用/分叉/争议信号 |
 | POST | `/api/nodes` | 提交新节点（进入 `pending` 审核） |

@@ -35,7 +35,6 @@ const TEMPLATE = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/base.css" />
   <link rel="stylesheet" href="./assets/vault-page.css" />
   <link rel="stylesheet" href="./assets/typography.css" />
   <link rel="stylesheet" href="./assets/experience-refresh.css" />
