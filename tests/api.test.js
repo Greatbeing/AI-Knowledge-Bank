@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
+  buildCatalogItem,
   clampNumber,
   filterNodes,
   normalizeLocale,
@@ -304,5 +305,76 @@ describe('sanitizeError', () => {
   it('coerces non-string message to string', () => {
     const error = { message: 12345 };
     expect(sanitizeError(error)).toBe('12345');
+  });
+});
+
+/* -------------------------------------------------------------------------- */
+/*  buildCatalogItem                                                           */
+/* -------------------------------------------------------------------------- */
+
+describe('buildCatalogItem', () => {
+  it('projects manifest provenance, lifecycle and verification without inventing values', () => {
+    const item = buildCatalogItem({
+      id: 'we.engine.test-engine',
+      name: 'Test Engine',
+      kind: 'engine',
+      vault: 'tools',
+      description: 'A test engine with a sufficiently detailed description.',
+      summary: 'Test engine summary',
+      tags: ['writing', 'test'],
+      lifecycle: 'parsed',
+      maturity: 'draft',
+      verification: {
+        status: 'unverified',
+        method: 'schema validation only',
+        evidence: ['https://example.test/evidence'],
+        last_verified_at: '2026-12-14T00:00:00.000Z'
+      },
+      source: {
+        repository: 'Greatbeing/writing-engines',
+        path: 'engines/test/SKILL.md',
+        commit_sha: 'a'.repeat(40),
+        license_status: 'review_required'
+      },
+      relationships: [{ type: 'contains', target_id: 'we.atom.test' }]
+    });
+
+    expect(item).toMatchObject({
+      id: 'we.engine.test-engine',
+      kind: 'engine',
+      vault_type: 'tool',
+      lifecycle: 'parsed',
+      maturity: 'draft',
+      verification: {
+        status: 'unverified',
+        method: 'schema validation only',
+        evidence: ['https://example.test/evidence'],
+        last_verified_at: '2026-12-14T00:00:00.000Z'
+      },
+      provenance: {
+        repository: 'Greatbeing/writing-engines',
+        path: 'engines/test/SKILL.md',
+        commit_sha: 'a'.repeat(40),
+        license_status: 'review_required'
+      },
+      relationships: [{ type: 'contains', target_id: 'we.atom.test' }]
+    });
+  });
+
+  it('keeps fallback validation status and does not fabricate manifest fields', () => {
+    const item = buildCatalogItem({
+      id: 'kb-test',
+      vault_type: 'knowledge',
+      title: 'Fallback knowledge node',
+      summary: 'A fallback node.',
+      validation_status: 'self-validated'
+    });
+
+    expect(item.kind).toBe('knowledge');
+    expect(item.verification.status).toBe('self-validated');
+    expect(item).not.toHaveProperty('provenance');
+    expect(item).not.toHaveProperty('lifecycle');
+    expect(item).not.toHaveProperty('maturity');
+    expect(item).not.toHaveProperty('relationships');
   });
 });

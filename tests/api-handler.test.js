@@ -197,4 +197,43 @@ describe('catalog pagination', () => {
     expect(payload.page.total).toBe(0);
     expect(payload.items).toEqual([]);
   });
+
+  it('filters by kind and accepts the plural vault aliases', async () => {
+    const knowledge = (await catalog('?kind=knowledge')).payload;
+    const tools = (await catalog('?kind=tools')).payload;
+
+    expect(knowledge.page.total).toBe(3);
+    expect(knowledge.items.every((item) => item.kind === 'knowledge')).toBe(true);
+    expect(tools.page.total).toBe(3);
+    expect(tools.items.every((item) => item.vault_type === 'tool')).toBe(true);
+  });
+
+  it('does not invent kinds that the snapshot does not carry', async () => {
+    const { payload } = await catalog('?kind=engine');
+
+    expect(payload.page.total).toBe(0);
+    expect(payload.items).toEqual([]);
+  });
+});
+
+describe('catalog item lookup', () => {
+  it('returns one item by id', async () => {
+    const request = new Request('https://example.test/api/catalog/kb-define-acceptance-first', { method: 'GET' });
+    const response = await onRequest({ request, env: {}, params: { path: 'catalog/kb-define-acceptance-first' } });
+    const payload = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(payload).toMatchObject({ ok: true, source: 'fallback' });
+    expect(payload.item).toMatchObject({ id: 'kb-define-acceptance-first', kind: 'knowledge' });
+    expect(payload.item.verification.status).toBe('self-validated');
+  });
+
+  it('reports an unknown item honestly', async () => {
+    const request = new Request('https://example.test/api/catalog/not-a-real-node', { method: 'GET' });
+    const response = await onRequest({ request, env: {}, params: { path: 'catalog/not-a-real-node' } });
+    const payload = await response.json();
+
+    expect(response.status).toBe(404);
+    expect(payload).toMatchObject({ ok: false, item: null, error: 'not_found' });
+  });
 });

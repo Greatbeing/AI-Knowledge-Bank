@@ -213,6 +213,24 @@ export async function onRequest(context) {
       return jsonResponse(handleCatalog(request), 200, {}, request, context.env);
     }
 
+    if (route.startsWith('catalog/') && request.method === 'GET') {
+      let itemId = '';
+      try {
+        itemId = decodeURIComponent(route.slice('catalog/'.length));
+      } catch {
+        itemId = '';
+      }
+      const node = itemId ? FALLBACK_NODES.find((candidate) => candidate.id === itemId) : null;
+      return jsonResponse({
+        ok: !!node,
+        source: 'fallback',
+        item: node ? buildCatalogItem(node) : null,
+        error: node ? undefined : 'not_found',
+        message: node ? undefined : 'Catalog item not found.',
+        generatedAt: new Date().toISOString()
+      }, node ? 200 : 404, {}, request, context.env);
+    }
+
     if (route.startsWith('vaults/') && request.method === 'GET') {
       const nodeId = route.replace('vaults/', '');
       return jsonResponse(handleVaultNodeDetail(nodeId), 200, {}, request, context.env);
@@ -271,26 +289,20 @@ function handleCatalog(request) {
   const url = new URL(request.url);
   const query = (url.searchParams.get('q') || '').trim();
   const locale = normalizeLocale(url.searchParams.get('locale'));
-  const vault = normalizeCatalogFilter(url.searchParams.get('vault'));
-  const kind = normalizeCatalogFilter(url.searchParams.get('kind'));
+  const vault = normalizeCatalogVault(url.searchParams.get('vault'));
+  const kind = normalizeCatalogKind(url.searchParams.get('kind'));
   const limit = clampNumber(Number(url.searchParams.get('limit') || 12), 1, 50);
   const cursor = Math.max(0, Math.floor(Number(url.searchParams.get('cursor') || 0)) || 0);
   const selection = selectFallbackNodes(query, locale);
   const filtered = vault === null || kind === null
     ? []
     : selection.nodes.filter((node) => {
-        return (!vault || node.vault_type === vault) && (!kind || node.vault_type === kind);
+        const itemKind = node.kind || node.vault_type;
+        return (!vault || node.vault_type === vault) && (!kind || itemKind === kind);
       });
   const total = filtered.length;
   const pageNodes = filtered.slice(cursor, cursor + limit);
-  const items = pageNodes.map((node) => {
-    const normalized = normalizeNode(node, locale);
-    return {
-      ...normalized,
-      kind: normalized.vault_type,
-      verification: { status: normalized.validation_status || 'unverified' }
-    };
-  });
+  const items = pageNodes.map((node) => buildCatalogItem(node, locale));
 
   return {
     ok: true,
@@ -309,12 +321,23 @@ function handleCatalog(request) {
   };
 }
 
-function normalizeCatalogFilter(value) {
+const CATALOG_KINDS = new Set([
+  'principle', 'framework', 'prompt', 'script', 'tool', 'agent', 'workflow',
+  'case-study', 'dataset', 'model-adapter', 'engine', 'primitive', 'knowledge', 'case'
+]);
+
+function normalizeCatalogVault(value) {
   if (!value) return '';
   if (value === 'tools') return 'tool';
   if (value === 'cases') return 'case';
-  if (value === 'knowledge' || value === 'tool' || value === 'case') return value;
-  return null;
+  return value === 'knowledge' || value === 'tool' || value === 'case' ? value : null;
+}
+
+function normalizeCatalogKind(value) {
+  if (!value) return '';
+  if (value === 'tools') return 'tool';
+  if (value === 'cases') return 'case';
+  return CATALOG_KINDS.has(value) ? value : null;
 }
 
 function handleVaultNodeDetail(nodeId) {
@@ -428,7 +451,7 @@ function ensureVaultCoverage(nodes, locale, limitPerVault) {
 function normalizeNode(row, locale = 'bilingual') {
   const content = parseContent(row.content);
   const localized = getLocalizedContent(content, locale);
-  const vaultType = normalizeVaultType(row.vault_type || getContentVault(content), row.category || content?.category, row.node_type);
+  const vaultType = normalizeVaultType(row.vault_type || row.vault || getContentVault(content), row.category || content?.category, row.node_type);
   const summary = cleanText(localized?.summary || row.summary || row.description || content?.summary || content?.description || summarizeText(content) || fallbackSummary(vaultType));
   const weight = Number(row.weight);
   // 诚实性规则：只有节点真正带有 trust_score/emergence 数据来源时才计算分数；
@@ -444,6 +467,17 @@ function normalizeNode(row, locale = 'bilingual') {
 
   const recommendationReason = row.recommendation_reason ?? row.reason ?? content?.recommendation_reason ?? content?.reason
     ?? (trustScore != null && emergence != null ? buildReason(vaultType, trustScore, emergence) : null);
+  const verification = row.verification && typeof row.verification === 'object'
+    ? row.verification
+    : (content?.verification && typeof content.verification === 'object' ? content.verification : null);
+  const source = row.source && typeof row.source === 'object'
+    ? row.source
+    : (content?.source && typeof content.source === 'object' ? content.source : null);
+  const lifecycle = row.lifecycle ?? content?.lifecycle ?? null;
+  const maturity = row.maturity ?? content?.maturity ?? null;
+  const relationships = Array.isArray(row.relationships)
+    ? row.relationships
+    : (Array.isArray(content?.relationships) ? content.relationships : null);
 
   return {
     id: String(row.id),
@@ -461,7 +495,43 @@ function normalizeNode(row, locale = 'bilingual') {
     validation_count: Number(row.validation_count || content?.validation_count || 0),
     fork_count: Number(row.fork_count || content?.fork_count || 0),
     merge_count: Number(row.merge_count || content?.merge_count || 0),
-    created_at: row.created_at || null
+    created_at: row.created_at || null,
+    ...(lifecycle ? { lifecycle: String(lifecycle) } : {}),
+    ...(maturity ? { maturity: String(maturity) } : {}),
+    ...(verification ? {
+      verification: {
+        status: verification.status || 'unverified',
+        ...(verification.method ? { method: String(verification.method) } : {}),
+        ...(Array.isArray(verification.evidence) ? { evidence: verification.evidence.map(String) } : {}),
+        ...(verification.last_verified_at ? { last_verified_at: verification.last_verified_at } : {}),
+        ...(verification.evaluation_ref ? { evaluation_ref: String(verification.evaluation_ref) } : {})
+      }
+    } : {}),
+    ...(source ? {
+      provenance: {
+        ...(source.repository ? { repository: String(source.repository) } : {}),
+        ...(source.path ? { path: String(source.path) } : {}),
+        ...(source.commit_sha ? { commit_sha: String(source.commit_sha) } : {}),
+        ...(source.license_status ? { license_status: String(source.license_status) } : {})
+      }
+    } : {}),
+    ...(relationships ? { relationships } : {})
+  };
+}
+
+/**
+ * Project a stored record onto the public catalog-item contract. Fallback nodes
+ * supply only `kind` and `validation_status`; manifest records can also expose
+ * lifecycle, maturity, verification and provenance without inventing values.
+ */
+export function buildCatalogItem(record, locale = 'bilingual') {
+  const normalized = normalizeNode(record, locale);
+  return {
+    ...normalized,
+    kind: record?.kind || normalized.vault_type,
+    verification: normalized.verification || {
+      status: normalized.validation_status || 'unverified'
+    }
   };
 }
 
@@ -498,6 +568,8 @@ function normalizeArray(value) {
 }
 
 export function normalizeVaultType(vaultType, category = '', nodeType = '') {
+  if (vaultType === 'tools') return 'tool';
+  if (vaultType === 'cases') return 'case';
   if (vaultType === 'tool' || vaultType === 'case' || vaultType === 'knowledge') return vaultType;
   if (nodeType === 'workflow') return 'tool';
   if (nodeType === 'case_study' || nodeType === 'case') return 'case';

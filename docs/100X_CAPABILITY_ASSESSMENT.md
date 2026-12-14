@@ -325,7 +325,7 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 ### 10.1 已完成的修改
 
 - **`/api/search` 的 locale 回退**：当请求 locale 在快照中没有任何记录时，空查询回退到完整快照，而不是返回与 `/api/vaults` 矛盾的空结果；非空查询只在回退后重新排名，并通过 `localeFallback: true` 显式标记。`zh`、`bilingual` 的既有行为不变。
-- **`/api/catalog`**：新增只读的扁平目录端点，支持 `vault`、`kind`、`q`、`locale`、`limit`（1–50）和 `cursor`；响应带 `page.total`、`nextCursor`、`kind`、`verification.status`。当前数据仍是同一份 9 条 fallback 快照，端点是为后续 231 条目录预留的稳定契约，并不冒充“已接入 231 条”。
+- **`/api/catalog`**：新增只读的扁平目录端点，支持 `vault`、`kind`、`q`、`locale`、`limit`（1–50）和 `cursor`；响应带 `page.total`、`nextCursor`、`kind`、`verification.status`。当前数据仍是同一份 9 条 fallback 快照，端点是为后续 231 条目录预留的稳定契约，并不冒充“已接入 231 条”。`vault` 与 `kind` 使用同一套别名（`tools`→`tool`、`cases`→`case`）；无法识别的取值返回空页而不是静默忽略过滤条件。
 - **词元预计算**：`filterNodes` 为每个节点对象缓存标题/标签/理由/摘要/出处的词集（`WeakMap`），查询时只做集合求交；未命中缓存时行为与旧实现一致。`search` 的字段权重 `4/3/2/2/1`、locale 过滤和稳定排序均未改变。
 - **本地 dev-server 契约**：`/api/search` 改为返回 `results: { knowledge, tools, cases }`，并补充 `synthesis`；注释明确本地用子串匹配、线上用 n-gram 排序。
 - **前端双形状读取**：`assets/vault-page.js` 与 `index.html` 的跨库调度统一先读 `payload.results[layer]`，缺失时回退到顶层 `payload[layer]`；这样线上和本地响应都能直接使用，不再静默回退到硬编码演示。
@@ -334,7 +334,7 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 
 ### 10.2 验证结果
 
-- `npm test`：11 个测试文件、**110 个测试全部通过**（新增 locale 回退、catalog 分页、`asset_id` 记录形态等 9 条）。
+- `npm test`：11 个测试文件、**116 个测试全部通过**（新增 locale 回退、catalog 分页/`kind` 过滤/单条查找、`asset_id` 记录形态等 15 条）。
 - `npm run lint`、`npm run check:text`：通过。
 - `npm run build` 与 `scripts/check-build-output.mjs`：通过；6 个 HTML 入口与 3 个平台资产齐全。
 - 独立评测脚本在 231 条真实导入记录上重跑，基线保持不变：**Recall@5 0.9600、MRR 0.7993、nDCG@5 0.8386、P@1 0.7200**。
@@ -342,7 +342,17 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 - 本地 dev-server 实测：`/api/search?q=模型&locale=en&limit=2` 返回 `results` 结构、3 条知识/1 条工具/2 条案例中的前两条，`locale` 字段保留；响应不再需要前端回退。
 - `/api/catalog` 实测：`?limit=2` 返回 2 条且 `nextCursor=2`；`?vault=tools&q=Prompt` 返回 1 条；`?limit=999` 被钳制为 50；`?vault=bogus` 返回空页而不是静默忽略过滤条件。
 
-### 10.3 仍未完成、需要另行决定的部分
+### 10.3 目录契约加固（本轮追加）
+
+- **`kind` 的诚实来源**：`buildCatalogItem` 优先使用记录自带的 `kind`（manifest 的 `kind` 字段），缺失时回落到 `vault_type`；过滤时同样回落。因此当前 9 条 fallback 节点只会出现 `knowledge`/`tool`/`case` 三个 `kind`，不会被伪造成 `engine` 或 `primitive`。等 231 条 manifest 记录接入后，`engine`、`primitive`、`case-study` 等真实类型才会自然出现。
+- **`/api/catalog/:id`**：新增单条查找，成功返回 `{ ok: true, item }`，未知 id 返回 404 与 `ok: false`，客户端可以按需补水而不必重复拉取分页。
+- **记录字段透传**：`normalizeNode` 在记录携带 `lifecycle`、`maturity`、`verification`、`source`、`relationships` 时原样透出（`verification` 归一为 `status` 加证据字段，`source` 归一为 `provenance`）；缺失时不生成占位值，避免把“未验证”伪装成“已验证”。
+- **vault 别名扩展**：`normalizeVaultType` 接受 `tools`/`cases` 复数形式，与 catalog 过滤别名一致，避免同一份记录因字段拼写不同被归入 `knowledge`。
+- **本地契约对齐**：`server/dev-server.mjs` 新增 `/api/catalog` 与 `/api/catalog/:id`，复用同一套分页/过滤语义，本地验证无需为目录另写适配层。
+
+实测：`?kind=knowledge` → 3 条；`?kind=tools` → 3 条且 `vault_type = "tool"`；`?kind=engine` → 0 条（快照没有该类型，不臆造）；`/api/catalog/kb-define-acceptance-first` → 200 与单条 item；未知 id → 404。
+
+### 10.4 仍未完成、需要另行决定的部分
 
 1. **231 条目录的数据接入**：导入器可以生成 231 条记录，但把第三方仓库的派生内容提交进本仓库会带来许可与维护负担；在 `license_status` 完成审阅前，不应把它们直接发布到 `/api/catalog`。
 2. **基准扩展**：现有 25 条任务没有知识库/案例库用例，也没有“无匹配”负例；新增任务需要独立标注，不能靠现有 25 条自证。
