@@ -341,6 +341,7 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 - API 的 `filterNodes` 另外与未缓存的完整扫描参考实现逐条比对：5 个代表查询的 **top-N 顺序完全一致**；缓存后 p50 **0.31–0.48ms**、p95 **0.43–0.69ms**。
 - 本地 dev-server 实测：`/api/search?q=模型&locale=en&limit=2` 返回 `results` 结构、3 条知识/1 条工具/2 条案例中的前两条，`locale` 字段保留；响应不再需要前端回退。
 - `/api/catalog` 实测：`?limit=2` 返回 2 条且 `nextCursor=2`；`?vault=tools&q=Prompt` 返回 1 条；`?limit=999` 被钳制为 50；`?vault=bogus` 返回空页而不是静默忽略过滤条件。
+- 检索兼容实测：同一份 231 条产物上 `filterNodes(records, "prompt", "bilingual")` 返回 5 条相关引擎/Prompt 记录，`filterNodes(records, "模型", "bilingual")` 返回 8 条；标题字段可用后排名不再依赖摘要偶然命中。
 - 投影门禁实测：`node scripts/catalog-ingest.mjs /tmp/phase1-real.json --check` → 231 条全部通过 schema 校验、231 条成功投影、0 issues；产物 **271,041 B 原始 / 27,482 B gzip**（均值 1,173 B/条），`kind` 分布为 primitive 186、engine 17、case 9、knowledge 9、tool 9、workflow 1；`verification.status` 全部为 `unverified`。
 
 ### 10.3 目录契约加固（本轮追加）
@@ -351,6 +352,7 @@ API 可以新增一个版本化端点，例如 `/api/catalog?vault=tools&kind=en
 - **vault 别名扩展**：`normalizeVaultType` 接受 `tools`/`cases` 复数形式，与 catalog 过滤别名一致，避免同一份记录因字段拼写不同被归入 `knowledge`。
 - **本地契约对齐**：`server/dev-server.mjs` 新增 `/api/catalog` 与 `/api/catalog/:id`，复用同一套分页/过滤语义，本地验证无需为目录另写适配层。
 - **投影复用生产实现**：`scripts/catalog-ingest.mjs` 把 Phase 1 产物投影到同一 item 契约（直接复用 `buildCatalogItem`），并逐条用 Manifest Schema 校验；`--check` 以退出码表达发布门禁，默认只读、不写仓库。
+- **检索字段兼容**：`filterNodes` 的标题、标签与语言读取改为 `title || name`、`scenario_tags || tags`、`languages`（`["zh","en"]` 视为 bilingual），避免 Manifest 记录因字段命名不同被静默降权或过滤掉。
 
 实测：`?kind=knowledge` → 3 条；`?kind=tools` → 3 条且 `vault_type = "tool"`；`?kind=engine` → 0 条（快照没有该类型，不臆造）；`/api/catalog/kb-define-acceptance-first` → 200 与单条 item；未知 id → 404。
 
