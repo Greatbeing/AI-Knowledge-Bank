@@ -56,6 +56,10 @@ jobs:
           if (report.record_count < 230) throw new Error("Catalog record count unexpectedly low");
           NODE
 
+      - name: Project imported catalog onto the catalog contract
+        run: |
+          node scripts/catalog-ingest.mjs /tmp/phase1-capability-catalog.json --check
+
       - name: Evaluate retrieval baseline
         run: |
           node scripts/evaluate-catalog-retrieval.mjs /tmp/phase1-capability-catalog.json data/retrieval-benchmark.phase1.json > /tmp/phase1-retrieval-report.json

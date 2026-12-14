@@ -142,6 +142,8 @@ The API is **read-only**: it serves the pinned catalog snapshot and performs no 
 | `GET /api/vaults` | Three-vault grouped node data and stats |
 | `GET /api/vaults/:id` | Single node detail endpoint |
 | `GET /api/search?q=&locale=&limit=` | Cross-vault search returning knowledge, tools, and cases |
+| `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | Flat, paginated capability catalog; each item carries `kind` and `verification.status` |
+| `GET /api/catalog/:id` | Single catalog item; unknown ids return 404 with `ok: false` |
 
 Related docs / 相关文档：
 
