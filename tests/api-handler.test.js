@@ -53,7 +53,7 @@ describe('API request handler', () => {
 
     expect(response.status).toBe(200);
     expect(payload).toMatchObject({ ok: true, mode: 'read-only' });
-    expect(payload.endpoints).toEqual(['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search']);
+    expect(payload.endpoints).toEqual(['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog']);
     expect(payload).not.toHaveProperty('supabase');
   });
 
@@ -89,8 +89,9 @@ describe('API request handler', () => {
 });
 
 describe('search honesty', () => {
-  async function search(query, ip) {
-    const request = new Request(`https://example.test/api/search?q=${encodeURIComponent(query)}`, {
+  async function search(query, ip, locale = '') {
+    const localeQuery = locale ? `&locale=${encodeURIComponent(locale)}` : '';
+    const request = new Request(`https://example.test/api/search?q=${encodeURIComponent(query)}${localeQuery}`, {
       method: 'GET',
       headers: { 'CF-Connecting-IP': ip }
     });
@@ -121,5 +122,79 @@ describe('search honesty', () => {
 
     expect(payload.results.knowledge.length).toBeGreaterThan(0);
     expect(payload.synthesis).toContain('模型');
+  });
+
+  it('keeps an empty browse query consistent across locales', async () => {
+    const { payload } = await search('', '192.0.2.243', 'en');
+
+    expect(payload.results.knowledge).toHaveLength(3);
+    expect(payload.results.tools).toHaveLength(3);
+    expect(payload.results.cases).toHaveLength(3);
+    expect(payload.localeFallback).toBe(true);
+  });
+
+  it('falls back to the full snapshot when a locale has no records', async () => {
+    const { payload } = await search('模型', '192.0.2.244', 'en');
+
+    expect(payload.locale).toBe('en');
+    expect(payload.localeFallback).toBe(true);
+    expect(payload.results.knowledge.length).toBeGreaterThan(0);
+  });
+
+  it('does not invent English matches for Chinese-only content', async () => {
+    const { payload } = await search('model', '192.0.2.245', 'en');
+
+    expect(payload.results).toEqual({ knowledge: [], tools: [], cases: [] });
+    expect(payload.localeFallback).toBeUndefined();
+  });
+});
+
+describe('catalog pagination', () => {
+  async function catalog(query = '') {
+    const request = new Request(`https://example.test/api/catalog${query}`, {
+      method: 'GET',
+      headers: { 'CF-Connecting-IP': '192.0.2.250' }
+    });
+    const response = await onRequest({ request, env: {}, params: { path: 'catalog' } });
+    return { response, payload: await response.json() };
+  }
+
+  it('returns a bounded page with item metadata', async () => {
+    const { response, payload } = await catalog('?limit=2');
+
+    expect(response.status).toBe(200);
+    expect(payload.source).toBe('fallback');
+    expect(payload.page).toMatchObject({ limit: 2, cursor: 0, total: 9, nextCursor: 2 });
+    expect(payload.items).toHaveLength(2);
+    expect(payload.items[0]).toMatchObject({ kind: 'knowledge', vault_type: 'knowledge' });
+    expect(payload.items[0].verification.status).toBe('self-validated');
+  });
+
+  it('filters by vault and query', async () => {
+    const { payload } = await catalog('?vault=tools&q=Prompt');
+
+    expect(payload.page.total).toBe(1);
+    expect(payload.items[0].vault_type).toBe('tool');
+  });
+
+  it('paginates with a cursor', async () => {
+    const { payload } = await catalog('?limit=2&cursor=2');
+
+    expect(payload.page.cursor).toBe(2);
+    expect(payload.items).toHaveLength(2);
+    expect(payload.page.nextCursor).toBe(4);
+  });
+
+  it('clamps the page size', async () => {
+    const { payload } = await catalog('?limit=999');
+
+    expect(payload.page.limit).toBe(50);
+  });
+
+  it('returns an empty page for an unknown filter value', async () => {
+    const { payload } = await catalog('?vault=bogus');
+
+    expect(payload.page.total).toBe(0);
+    expect(payload.items).toEqual([]);
   });
 });

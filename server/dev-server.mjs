@@ -57,11 +57,16 @@ function vaultPayload(db, locale) {
 }
 function searchPayload(db, q, locale, limit) {
   const query = (q || '').toLowerCase().trim();
+  // 本地服务用子串匹配做快速验证；线上 API 使用 filterNodes 的 n-gram 排序。
+  // 两者的响应结构保持一致（results），前端无需区分数据来源。
   const hit = (n) => !query || [n.title, n.summary, n.recommendation_reason, ...(n.scenario_tags || []), ...(n.source_refs || [])].join(' ').toLowerCase().includes(query);
   const b = { knowledge: [], tools: [], cases: [] };
   for (const n of db.nodes) if (n.status !== 'draft' && n.status !== 'rejected' && hit(n)) b[VAULT_KEY[n.vault_type]].push(decorate(db, n));
   for (const k of Object.keys(b)) b[k] = b[k].slice(0, limit);
-  return { ok: true, source: 'local', query: q || '', locale, ...b, generatedAt: new Date().toISOString() };
+  const synthesis = query
+    ? `针对“${q}”，先从知识库形成判断框架，再选择工具库的执行路径，最后用案例库的真实结果验证。`
+    : '按三库顺序浏览：先理解判断框架，再选择执行路径，最后用案例证据核对。';
+  return { ok: true, source: 'local', query: q || '', locale, results: b, synthesis, generatedAt: new Date().toISOString() };
 }
 const json = (res, obj, code = 200) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); };
 function readBody(req) { return new Promise((r) => { let d = ''; req.on('data', (c) => (d += c)); req.on('end', () => { try { r(d ? JSON.parse(d) : {}); } catch { r({}); } }); }); }

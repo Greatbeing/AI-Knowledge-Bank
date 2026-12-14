@@ -455,10 +455,15 @@ function buildFallbackDispatch(query) {
   };
 }
 
+function dispatchLayerItems(payload, layer) {
+  const nested = payload?.results?.[layer];
+  const topLevel = payload?.[layer];
+  const list = Array.isArray(nested) ? nested : (Array.isArray(topLevel) ? topLevel : []);
+  return list;
+}
+
 function hasDispatchResults(payload) {
-  return dispatchLayers.some((layer) => {
-    return Array.isArray(payload?.results?.[layer]) && payload.results[layer].length > 0;
-  });
+  return dispatchLayers.some((layer) => dispatchLayerItems(payload, layer).length > 0);
 }
 
 function renderCurrentDispatch() {
@@ -484,7 +489,7 @@ function renderDispatchPayload(payload, source = payload?.source || 'fallback') 
   latestDispatchQuery = payload?.query || latestDispatchQuery || getDefaultDispatchQuery();
 
   dispatchLayers.forEach((layer) => {
-    renderDispatchResult(layer, payload?.results?.[layer]?.[0], source);
+    renderDispatchResult(layer, dispatchLayerItems(payload, layer)[0], source);
   });
 
   if (dispatchStatus) {
