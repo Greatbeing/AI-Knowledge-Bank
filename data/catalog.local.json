@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "purpose": "Read-only capability catalog compressed from local knowledge nodes; safe to regenerate from data/db.json.",
-  "record_count": 9,
+  "record_count": 35,
   "records": [
     {
       "asset_id": "case-alert-false-positive-fix",
@@ -64,6 +64,97 @@
         ],
         "language": "zh",
         "created_at": "2026-11-14T02:00:00.000Z"
+      }
+    },
+    {
+      "asset_id": "ce.general.claim_decomposition",
+      "kind": "tool",
+      "name": "主张拆解",
+      "description": "把一段论述拆成可逐条检验的原子主张，区分事实、推断与价值判断。",
+      "summary": "把一段论述拆成可逐条检验的原子主张，区分事实、推断与价值判断。",
+      "tags": [
+        "family:主张拆解",
+        "origin:compute-recycling",
+        "origin:general",
+        "verification"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "unverified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/cognitive-engine"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "ce.general.counterexample_search",
+      "kind": "tool",
+      "name": "反例挑战",
+      "description": "为宽泛、因果或全称主张寻找可信反例，并据此收窄主张范围。",
+      "summary": "为宽泛、因果或全称主张寻找可信反例，并据此收窄主张范围。",
+      "tags": [
+        "adversarial",
+        "family:反例挑战",
+        "origin:compute-recycling",
+        "origin:general",
+        "verification"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "unverified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/spec/COGNITIVE_PRIMITIVES_SPEC.md §7"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "ce.general.evidence_grounding",
+      "kind": "tool",
+      "name": "证据绑定",
+      "description": "把每条结论绑定到给定素材中的具体出处，找不到出处的标为无支撑。",
+      "summary": "把每条结论绑定到给定素材中的具体出处，找不到出处的标为无支撑。",
+      "tags": [
+        "family:证据绑定",
+        "origin:compute-recycling",
+        "origin:general",
+        "provenance",
+        "verification"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "unverified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/cognitive-engine"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "ce.general.redline_audit",
+      "kind": "tool",
+      "name": "红线审查",
+      "description": "按预先声明的硬约束逐条审查产出，每处违规给出位置和改法。",
+      "summary": "按预先声明的硬约束逐条审查产出，每处违规给出位置和改法。",
+      "tags": [
+        "constraint",
+        "family:红线审查",
+        "origin:compute-recycling",
+        "origin:general",
+        "verification"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "unverified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/writing-engines 红线审查机制的通用化"
+        ],
+        "language": "zh",
+        "created_at": null
       }
     },
     {
@@ -191,6 +282,513 @@
         "language": "zh",
         "created_at": "2026-11-22T05:00:00.000Z"
       }
+    },
+    {
+      "asset_id": "we.acheng.a10",
+      "kind": "tool",
+      "name": "冷收",
+      "description": "冷收",
+      "summary": "冷收",
+      "tags": [
+        "acheng-writing",
+        "family:不收的收尾",
+        "family:不收的收尾",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/acheng-writing/references/atom-ops.md### 10. 冷收"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.acheng.a2",
+      "kind": "tool",
+      "name": "吃相",
+      "description": "吃相",
+      "summary": "吃相",
+      "tags": [
+        "acheng-writing",
+        "family:冷笔白描",
+        "family:冷笔白描",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/acheng-writing/references/atom-ops.md### 2. 吃相"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.guanfang.a4",
+      "kind": "tool",
+      "name": "数据并举",
+      "description": "数据并举",
+      "summary": "数据并举",
+      "tags": [
+        "family:数据压舱",
+        "family:数据压舱",
+        "guanfang-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/guanfang-writing/references/atom-ops.md### 4. 数据并举"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.guanfang.a9",
+      "kind": "tool",
+      "name": "辩证回应",
+      "description": "辩证回应",
+      "summary": "辩证回应",
+      "tags": [
+        "family:预设驳论",
+        "family:预设驳论",
+        "guanfang-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/guanfang-writing/references/atom-ops.md### 9. 辩证回应"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.jinyong.a5",
+      "kind": "tool",
+      "name": "反转揭底",
+      "description": "反转揭底",
+      "summary": "反转揭底",
+      "tags": [
+        "family:反转揭底",
+        "family:反转揭底",
+        "jinyong-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/jinyong-writing/references/atom-ops.md### 5. 反转揭底"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.lijuan.a2",
+      "kind": "tool",
+      "name": "琐事铺满",
+      "description": "琐事铺满",
+      "summary": "琐事铺满",
+      "tags": [
+        "family:冷笔白描",
+        "family:冷笔白描",
+        "lijuan-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/lijuan-writing/references/atom-ops.md### 2. 琐事铺满"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.luxun.a1",
+      "kind": "tool",
+      "name": "小处切入",
+      "description": "小处切入",
+      "summary": "小处切入",
+      "tags": [
+        "family:小处起笔",
+        "family:小处起笔",
+        "luxun-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 1. 小处切入"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.luxun.a10",
+      "kind": "tool",
+      "name": "不收的收尾",
+      "description": "不收的收尾",
+      "summary": "不收的收尾",
+      "tags": [
+        "family:不收的收尾",
+        "family:不收的收尾",
+        "luxun-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 10. 不收的收尾"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.luxun.a3",
+      "kind": "tool",
+      "name": "揭底一句",
+      "description": "揭底一句",
+      "summary": "揭底一句",
+      "tags": [
+        "family:金句断语",
+        "family:金句断语",
+        "luxun-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 3. 揭底一句"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.luxun.a8",
+      "kind": "tool",
+      "name": "自剖",
+      "description": "自剖",
+      "summary": "自剖",
+      "tags": [
+        "family:自嘲",
+        "family:自嘲",
+        "luxun-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 8. 自剖"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.mao.a6",
+      "kind": "tool",
+      "name": "反面典型",
+      "description": "反面典型",
+      "summary": "反面典型",
+      "tags": [
+        "family:典型画像",
+        "family:典型画像",
+        "mao-writing",
+        "origin:compute-recycling",
+        "origin:domain"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/mao-writing/references/atom-ops.md### 6. 反面典型"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.standup.a1",
+      "kind": "tool",
+      "name": "观察切口",
+      "description": "观察切口",
+      "summary": "观察切口",
+      "tags": [
+        "family:小处起笔",
+        "family:小处起笔",
+        "origin:compute-recycling",
+        "origin:domain",
+        "standup-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/standup-writing/references/atom-ops.md### 1. 观察切口"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.standup.a2",
+      "kind": "tool",
+      "name": "铺垫-包袱",
+      "description": "铺垫-包袱",
+      "summary": "铺垫-包袱",
+      "tags": [
+        "family:反转揭底",
+        "family:反转揭底",
+        "origin:compute-recycling",
+        "origin:domain",
+        "standup-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/standup-writing/references/atom-ops.md### 2. 铺垫-包袱"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.standup.a8",
+      "kind": "tool",
+      "name": "callback",
+      "description": "callback",
+      "summary": "callback",
+      "tags": [
+        "family:回环呼应",
+        "family:回环呼应",
+        "origin:compute-recycling",
+        "origin:domain",
+        "standup-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/standup-writing/references/atom-ops.md### 8. callback"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.sushi.a4",
+      "kind": "tool",
+      "name": "主客问答",
+      "description": "主客问答",
+      "summary": "主客问答",
+      "tags": [
+        "family:预设驳论",
+        "family:预设驳论",
+        "origin:compute-recycling",
+        "origin:domain",
+        "sushi-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/sushi-writing/references/atom-ops.md### 4. 主客问答"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.wangxiaobo.a1",
+      "kind": "tool",
+      "name": "一本正经推演",
+      "description": "一本正经推演",
+      "summary": "一本正经推演",
+      "tags": [
+        "family:正经夸张",
+        "family:正经夸张",
+        "origin:compute-recycling",
+        "origin:domain",
+        "wangxiaobo-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/wangxiaobo-writing/references/atom-ops.md### 1. 一本正经推演"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.wangzengqi.a4",
+      "kind": "tool",
+      "name": "几笔传神",
+      "description": "几笔传神",
+      "summary": "几笔传神",
+      "tags": [
+        "family:典型画像",
+        "family:典型画像",
+        "origin:compute-recycling",
+        "origin:domain",
+        "wangzengqi-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/wangzengqi-writing/references/atom-ops.md### 4. 几笔传神"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.yuhua.a6",
+      "kind": "tool",
+      "name": "数字与账目",
+      "description": "数字与账目",
+      "summary": "数字与账目",
+      "tags": [
+        "family:数据压舱",
+        "family:数据压舱",
+        "origin:compute-recycling",
+        "origin:domain",
+        "yuhua-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/yuhua-writing/references/atom-ops.md### 6. 数字与账目"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.yuhua.a9",
+      "kind": "tool",
+      "name": "自嘲式幽默",
+      "description": "自嘲式幽默",
+      "summary": "自嘲式幽默",
+      "tags": [
+        "family:自嘲",
+        "family:自嘲",
+        "origin:compute-recycling",
+        "origin:domain",
+        "yuhua-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/yuhua-writing/references/atom-ops.md### 9. 自嘲式幽默"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.zhangailing.a2",
+      "kind": "tool",
+      "name": "刁钻比喻",
+      "description": "刁钻比喻",
+      "summary": "刁钻比喻",
+      "tags": [
+        "family:比喻",
+        "family:比喻",
+        "origin:compute-recycling",
+        "origin:domain",
+        "zhangailing-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/zhangailing-writing/references/atom-ops.md### 2. 刁钻比喻"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.zhexuan.a6",
+      "kind": "tool",
+      "name": "升维 / 重新定义（Elevate & Redefine）",
+      "description": "升维 / 重新定义（Elevate & Redefine）",
+      "summary": "升维 / 重新定义（Elevate & Redefine）",
+      "tags": [
+        "family:换层级",
+        "family:换层级",
+        "origin:compute-recycling",
+        "origin:domain",
+        "zhexuan-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/zhexuan-writing/references/atom-ops.md### 6. 升维 / 重新定义（Elevate & Redefine）"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
+    },
+    {
+      "asset_id": "we.zhexuan.a8",
+      "kind": "tool",
+      "name": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
+      "description": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
+      "summary": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
+      "tags": [
+        "family:换层级",
+        "family:换层级",
+        "origin:compute-recycling",
+        "origin:domain",
+        "zhexuan-writing"
+      ],
+      "provenance": {
+        "vault": "tools",
+        "status": "verified",
+        "source_refs": [
+          "Greatbeing/compute-recycling/zhexuan-writing/references/atom-ops.md### 8. 具体-抽象双层结构（Concrete-Abstract Sandwich）"
+        ],
+        "language": "zh",
+        "created_at": null
+      }
     }
-  ]
+  ],
+  "candidate_count": 166
 }

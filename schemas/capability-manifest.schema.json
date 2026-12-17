@@ -183,6 +183,9 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 3600
+        },
+        "step_count": {
+          "type": "integer"
         }
       },
       "additionalProperties": false
@@ -243,6 +246,10 @@
         },
         "evaluation_ref": {
           "type": "string"
+        },
+        "reviewed": {
+          "type": "object",
+          "additionalProperties": true
         }
       },
       "additionalProperties": false
@@ -381,6 +388,24 @@
       "type": "string",
       "pattern": "^[a-f0-9]{64}$",
       "description": "SHA-256 fingerprint of normalized source content for deterministic change detection."
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "economics": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "import_layer": {
+      "enum": [
+        "A",
+        "B"
+      ]
     }
   },
   "additionalProperties": false

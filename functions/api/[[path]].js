@@ -209,6 +209,10 @@ export async function onRequest(context) {
       return jsonResponse(handleSearch(request), 200, {}, request, context.env);
     }
 
+    if (route === 'reuse-events' && (request.method === 'POST' || request.method === 'GET')) {
+      return handleReuseEvents(context, request);
+    }
+
     if (route === 'catalog' && request.method === 'GET') {
       return jsonResponse(handleCatalog(request), 200, {}, request, context.env);
     }
@@ -842,4 +846,39 @@ function corsHeaders(request, env = {}) {
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
   };
+}
+
+// 复用事件信号回流（最小写入端点）：只追加，记录 asset_id/组合伙伴/结果/成本。
+// 存储依赖 Cloudflare KV 绑定 REUSE_EVENTS；未绑定时诚实返回 503，不假装写入。
+async function handleReuseEvents(context, request) {
+  const kv = context.env && context.env.REUSE_EVENTS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'storage_unbound',
+      message: 'REUSE_EVENTS KV binding not configured; event not recorded.' },
+      503, {}, request, context.env);
+  }
+  if (request.method === 'GET') {
+    const list = await kv.list({ prefix: 'reuse:', limit: 100 });
+    const events = [];
+    for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
+    return jsonResponse({ ok: true, count: events.length, events }, 200, {}, request, context.env);
+  }
+  let body;
+  try { body = await request.json(); } catch { body = null; }
+  const results = ['success', 'fail', 'abandoned'];
+  if (!body || !body.asset_id || !results.includes(body.result)) {
+    return jsonResponse({ ok: false, error: 'invalid_event',
+      message: 'asset_id and result (success|fail|abandoned) are required.' },
+      400, {}, request, context.env);
+  }
+  const event = {
+    asset_id: String(body.asset_id),
+    partners: Array.isArray(body.partners) ? body.partners.map(String) : [],
+    result: body.result,
+    cost: body.cost ?? null,
+    caller: body.caller ? String(body.caller) : null,
+    at: new Date().toISOString()
+  };
+  await kv.put(`reuse:${event.at}:${event.asset_id}`, JSON.stringify(event));
+  return jsonResponse({ ok: true, event }, 201, {}, request, context.env);
 }

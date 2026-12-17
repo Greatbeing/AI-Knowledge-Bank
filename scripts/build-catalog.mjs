@@ -67,6 +67,25 @@ function main() {
   const inputPath = resolve(ROOT, args.input);
   const outputPath = resolve(ROOT, args.output);
   const catalog = buildCatalog(JSON.parse(readFileSync(inputPath, 'utf8')));
+  // 分层导入：compute-recycling A 可见层并入目录，B 候选层默认不露出。
+  const crPath = resolve(ROOT, 'data/compute-recycling.json');
+  if (existsSync(crPath)) {
+    const cr = JSON.parse(readFileSync(crPath, 'utf8'));
+    for (const r of cr.visible || []) {
+      catalog.records.push({
+        asset_id: r.id, kind: 'tool', name: r.name,
+        description: r.description, summary: r.summary, tags: r.tags,
+        provenance: {
+          vault: 'tools', status: r.verification?.status || 'unverified',
+          source_refs: [`Greatbeing/compute-recycling/${r.source?.path || ''}`],
+          language: 'zh', created_at: null
+        }
+      });
+    }
+    catalog.records.sort((a, b) => a.asset_id.localeCompare(b.asset_id));
+    catalog.record_count = catalog.records.length;
+    catalog.candidate_count = (cr.candidates || []).length;
+  }
   const serialized = JSON.stringify(catalog, null, 2) + '\n';
 
   if (args.check) {
