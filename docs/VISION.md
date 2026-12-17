@@ -45,6 +45,11 @@ AI 的智能分成两个沉积层：
 可直接粘贴给 agent。这个包携带候选资产的 id、验证状态、契约、证据与谱系，
 并明确写明“未执行、不包含执行权限”。它让外部智能第一次有了**可携带、可交接**的形态。
 
+能力包有机器可读 schema（`schemas/akb.capability-route.schema.json`），字段说明见
+[CAPABILITY-ROUTE.md](CAPABILITY-ROUTE.md)。当契约未声明时，能力包会显式标出
+`contract_status: "unspecified"`，要求接收方自行确认输入、输出与前置条件——
+**不编造契约**，这是外部智能可交接的前提。
+
 ## 3. 分工：算力回收 × 智能复用
 
 两个仓库是同一系统的两半，不重复造轮子：

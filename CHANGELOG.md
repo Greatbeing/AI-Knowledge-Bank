@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file.
 - 首页按概念阶段主线重写：**两个沉积层（参数层 RSI ↔ 外部层）→ 目标 → 与算力回收的分工 → 路线图 → 一分钟体验 MVP → 能力目录（作为公开台账）**。目录不再占据首屏。
 - 新增「一分钟体验」MVP：输入一个任务 → `/api/search` 在 35 条只读快照上检索 → 给出 知识 → 工具 → 案例 的能力路径；点任一卡片看五件套。
 - MVP 现在可以把能力路径一键复制为 `akb.capability-route/0.1` 能力包：携带候选资产的 id、验证状态、契约、证据与谱系，并明确“未执行、不包含执行权限”，可直接粘贴给 agent。
+- 能力包新增机器可读 schema 与文档；当契约为空时显式标出 `contract_status: "unspecified"` 与 `requires_contract_review: true`，不编造契约。
+- 首页“理念”节新增涌现门槛：当前 35 条能力单元 + 0 复用事件 + 0 组合关系，明确“这是骨架，不是会进化的系统”。
 - **个人作品页从站点移除**（`portfolio.html` 与其构建入口）；首页与页脚改为链接算力回收仓库（compute-recycling），不重复造轮子。
 - 新增 `docs/VISION.md`（概念、目标、路线图、成功标准、非目标）；README / docs 索引同步。
 - 能力单元五件套、`/api/*` 数据契约保持不变。

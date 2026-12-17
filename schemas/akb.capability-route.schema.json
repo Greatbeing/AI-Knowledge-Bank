@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aiknowledgebank.pages.dev/schemas/akb.capability-route.schema.json",
+  "title": "AKB Capability Route",
+  "description": "A portable candidate capability route exported from the AI Knowledge Bank read-only catalog. It is not an execution grant.",
+  "type": "object",
+  "required": ["schema", "source", "task", "route", "instruction"],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "akb.capability-route/0.1"
+    },
+    "created_at": {
+      "type": "string",
+      "description": "ISO timestamp generated locally when the pack was copied."
+    },
+    "source": {
+      "type": "object",
+      "required": ["site", "endpoint", "snapshot"],
+      "properties": {
+        "site": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "snapshot": { "type": "string" },
+        "schema_url": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The user's task description. Stored only inside the copied text; the site does not save it."
+    },
+    "route": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["step", "layer", "asset_id", "name", "status", "contract_status", "requires_contract_review", "note"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "layer": { "type": "string", "enum": ["knowledge", "tools", "cases"] },
+          "label": { "type": "string" },
+          "asset_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["self-validated", "verified", "unverified"] },
+          "summary": { "type": "string" },
+          "reason": { "type": "string" },
+          "contract": { "type": ["object", "null"] },
+          "contract_status": { "type": "string", "enum": ["declared", "unspecified"] },
+          "requires_contract_review": { "type": "boolean" },
+          "evidence": { "type": ["object", "null"] },
+          "lineage": { "type": ["object", "null"] },
+          "note": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}
