@@ -50,9 +50,9 @@ Example: `fix: stop padding unmatched search results`
 The site is read-only, so nodes are added through the data file, not a form:
 
 1. Add the node to `data/db.json` following the [Genesis Node format](data/genesis_nodes.md)
-2. Run `node scripts/sync-fallback-nodes.mjs` to regenerate the API snapshot
-3. Run `node scripts/sync-fallback-nodes.mjs --check` to confirm the snapshot is current
-4. Keep `validation_status` honest: use `self-validated` unless an external party has re-run it
+2. Run `npm run catalog:build` to regenerate `data/catalog.local.json` (the single API / 检索 / 审计 source)
+3. Run `npm run catalog:check` to confirm the catalog is current
+4. Keep verification honest: `self-validated` unless an external party has re-run it; see `docs/SEDIMENTATION.md`
 
 ### File Structure Reference
 

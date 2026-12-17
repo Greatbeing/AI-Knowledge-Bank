@@ -3,11 +3,7 @@ import { resolve } from 'node:path';
 
 const requiredPages = [
   'index.html',
-  'portfolio.html',
-  'knowledge.html',
-  'tools.html',
-  'cases.html',
-  'community.html'
+  'portfolio.html'
 ];
 
 // Files referenced by absolute URL or by platform convention. Vite only

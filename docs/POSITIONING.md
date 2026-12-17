@@ -6,6 +6,9 @@
 > The core of AI-Knowledge-Bank is **intelligence reuse**: letting
 > intelligence assets evolve automatically as a complex system.
 > Storage and retrieval are only the carrier; evolution is the point.
+>
+> 沉淀的原子——能力单元（工件 / 契约 / 证据 / 谱系 / 生命状态）——见
+> [SEDIMENTATION.md](SEDIMENTATION.md)。本仓库的目录、API、页面都以它为标准。
 
 ## 是什么 / What it is
 
@@ -95,31 +98,31 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
 
 ## 当前阶段与下一步 / Current stage and next steps
 
-诚实标注（2026-12-17）：
+诚实标注（2026-12-17，重构后）：
 
 已成立：
-- 资产标准收敛（schema 1.1）与分层导入：目录 35 条
-  （A 可见层 26 = 22 已验证 + 4 通用资产；B 候选池 166
-  默认不露出；C 已淘汰 4 不导入），验证状态已填充。
-- 复用事件端点已实现（`POST/GET /api/reuse-events`，
-  只追加、带校验）。
-- Cloudflare Pages 自动部署 workflow 已上线。
+- 资产标准收敛（schema 1.1）与分层导入：**35 条能力单元**（9 条作者自验 + 22 条策划复核
+  verified + 4 条未验证；B 候选池 166 默认不露出；C 已淘汰 4 不导入），且已进入 API
+  与检索（`/api/vaults`、`/api/search`、`/api/catalog`、`/api/catalog/:id` 同一数据源）。
+- 能力单元五件套结构（工件/契约/证据/谱系/生命状态）已落进 `data/catalog.local.json`；
+  缺字段如实为空，不伪造（见 SEDIMENTATION 第 6 节填充度）。
+- 复用事件端点已实现（`POST/GET /api/reuse-events`，只追加、带校验）。
+- 只读快照的真相标注：`notice.level=snapshot` 带计数；验证状态三档（作者自验 / 已验证 / 未验证）。
+- Cloudflare Pages 部署 workflow 已配置（手动部署可用）。
 
 未成立（不要当作已有能力引用）：
-- 复用事件存储待 Cloudflare KV 绑定（`REUSE_EVENTS`），
-  未绑定时端点返回 503，不假装写入——信号回路还没真正
-  通电。
-- 自动部署待仓库 Secret 配置，配置前主站不随推送更新。
-- 组合机制只有 schema 与关系字段，组合记录与组合增益
-  度量未实现。
-- 进化度量（复用率/组合增益/半衰期）已定义，未有真实
-  数据。
-- 资产规模（可见层 26）远未到涌现门槛；当前是进化
-  机制的骨架，不是会进化的系统。
+- **契约（inputs/outputs/requirements）0/35**：能力单元能怎么用还没写。
+- 复用事件存储待 Cloudflare KV 绑定（`REUSE_EVENTS`），未绑定时端点返回 503，
+  不假装写入——信号回路还没真正通电（真实复用事件 0 条）。
+- 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新
+  （需手动 `wrangler pages deploy --branch main`）。
+- 组合机制只有 schema 与关系字段（relationships 0/35），组合记录与组合增益度量未实现。
+- 进化度量（复用率/组合增益/半衰期）已定义，未有真实数据。
+- 资产规模（35 条）远未到涌现门槛；当前是进化机制的骨架，不是会进化的系统。
 
-下一步顺序：KV 绑定让信号回路通电 → 真实复用事件积累 →
-measure 侧读事件算回收率与复用度量 → 候选池靠信号晋升
-扩规模。
+下一步顺序：补契约 → KV 绑定让信号回路通电 → 真实复用事件积累 →
+measure 侧读事件算回收率与复用度量 → 候选池靠信号晋升扩规模。
+详细评审见 [REVIEW-2026-12-17.md](REVIEW-2026-12-17.md)。
 
 ## 相关仓库 / Related
 

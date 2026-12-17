@@ -18,7 +18,7 @@ function resolveRef(ref) {
 }
 
 describe('page asset references', () => {
-  it('finds the pages that ship in the repository', () => {
+  it('ships the capability catalog homepage and the personal portfolio page', () => {
     expect(pages).toEqual(expect.arrayContaining(['index.html', 'portfolio.html']));
   });
 
@@ -29,8 +29,8 @@ describe('page asset references', () => {
     }
   });
 
-  it('loads the shared base stylesheet from public/assets', () => {
-    expect(resolveRef('./assets/base.css')).toBe(true);
-    expect(existsSync(join('.', 'public', 'assets', 'base.css'))).toBe(true);
+  it('keeps the shared particle field in assets and the brand logo reachable', () => {
+    expect(existsSync(join('.', 'assets', 'network-canvas.js'))).toBe(true);
+    expect(existsSync(join('.', 'assets', 'brand', 'akb-love-logo.svg'))).toBe(true);
   });
 });

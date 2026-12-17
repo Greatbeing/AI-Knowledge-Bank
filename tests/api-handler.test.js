@@ -53,7 +53,16 @@ describe('API request handler', () => {
 
     expect(response.status).toBe(200);
     expect(payload).toMatchObject({ ok: true, mode: 'read-only' });
-    expect(payload.endpoints).toEqual(['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog']);
+    expect(payload.endpoints).toEqual([
+      '/api/health',
+      '/api/vaults',
+      '/api/vaults/:id',
+      '/api/search',
+      '/api/catalog',
+      '/api/catalog/:id',
+      '/api/reuse-events'
+    ]);
+    expect(payload.catalog).toMatchObject({ unit_version: '1.0', records: 35 });
     expect(payload).not.toHaveProperty('supabase');
   });
 
@@ -73,18 +82,22 @@ describe('API request handler', () => {
     const { response, payload } = await invoke({ path: 'vaults' });
 
     expect(response.status).toBe(200);
-    expect(payload.source).toBe('fallback');
-    expect(payload.stats).toMatchObject({ knowledge: 3, tools: 3, cases: 3, total: 9 });
+    expect(payload.source).toBe('snapshot');
+    // 单一目录快照：9 条作者自验方法 + 26 条 compute-recycling 可见层资产（导入后归入 tools）
+    expect(payload.stats).toMatchObject({ knowledge: 3, tools: 29, cases: 3, total: 35 });
     expect(payload.vaults.knowledge).toHaveLength(3);
+    expect(payload.vaults.tools).toHaveLength(29);
+    expect(payload.notice).toMatchObject({ level: 'snapshot' });
+    expect(payload.notice.counts).toMatchObject({ total: 35, verified: 22, unverified: 4, self_validated: 9 });
   });
 
   it('returns a single node by id and reports a miss honestly', async () => {
     const found = await invoke({ path: 'vaults/kb-define-acceptance-first' });
-    expect(found.payload).toMatchObject({ ok: true, source: 'fallback' });
+    expect(found.payload).toMatchObject({ ok: true, source: 'snapshot' });
     expect(found.payload.node.id).toBe('kb-define-acceptance-first');
 
     const missing = await invoke({ path: 'vaults/does-not-exist' });
-    expect(missing.payload).toMatchObject({ ok: false, source: 'fallback', node: null });
+    expect(missing.payload).toMatchObject({ ok: false, source: 'snapshot', node: null });
   });
 });
 
@@ -103,7 +116,7 @@ describe('search honesty', () => {
     const { response, payload } = await search('zzzzqqqq', '192.0.2.240');
 
     expect(response.status).toBe(200);
-    expect(payload.source).toBe('fallback');
+    expect(payload.source).toBe('snapshot');
     expect(payload.results).toEqual({ knowledge: [], tools: [], cases: [] });
     // 合成结论不得把无命中包装成一条推荐路线
     expect(payload.synthesis).not.toContain('zzzzqqqq');
@@ -163,11 +176,18 @@ describe('catalog pagination', () => {
     const { response, payload } = await catalog('?limit=2');
 
     expect(response.status).toBe(200);
-    expect(payload.source).toBe('fallback');
-    expect(payload.page).toMatchObject({ limit: 2, cursor: 0, total: 9, nextCursor: 2 });
+    expect(payload.source).toBe('snapshot');
+    expect(payload.unit_version).toBe('1.0');
+    expect(payload.page).toMatchObject({ limit: 2, cursor: 0, total: 35, nextCursor: 2 });
     expect(payload.items).toHaveLength(2);
-    expect(payload.items[0]).toMatchObject({ kind: 'knowledge', vault_type: 'knowledge' });
-    expect(payload.items[0].verification.status).toBe('self-validated');
+    expect(payload.items[0]).toMatchObject({ id: 'case-alert-false-positive-fix', kind: 'case', vault_type: 'case' });
+    // 每一项是能力单元：五件套
+    expect(payload.items[0].unit_version).toBe('1.0');
+    expect(payload.items[0].evidence.verification.status).toBe('self-validated');
+    expect(payload.items[0].artifact).toBeTruthy();
+    expect(payload.items[0].contract).toBeTruthy();
+    expect(payload.items[0].lineage).toBeTruthy();
+    expect(payload.items[0].lifecycle).toBeTruthy();
   });
 
   it('filters by vault and query', async () => {
@@ -223,9 +243,9 @@ describe('catalog item lookup', () => {
     const payload = await response.json();
 
     expect(response.status).toBe(200);
-    expect(payload).toMatchObject({ ok: true, source: 'fallback' });
-    expect(payload.item).toMatchObject({ id: 'kb-define-acceptance-first', kind: 'knowledge' });
-    expect(payload.item.verification.status).toBe('self-validated');
+    expect(payload).toMatchObject({ ok: true, source: 'snapshot' });
+    expect(payload.item).toMatchObject({ id: 'kb-define-acceptance-first', kind: 'knowledge', vault_type: 'knowledge' });
+    expect(payload.item.evidence.verification.status).toBe('self-validated');
   });
 
   it('reports an unknown item honestly', async () => {

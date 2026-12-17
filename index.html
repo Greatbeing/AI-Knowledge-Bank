@@ -1,3780 +1,687 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Knowledge Bank｜可验证、可复用的 AI 能力网络</title>
-  <meta name="description" content="发现经过实践验证的 AI 方法、执行工作流与真实案例，并通过使用反馈持续改进。" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Knowledge Bank｜能力单元目录 · AI 智能的沉淀形态</title>
+  <meta name="description" content="AI 智能的沉淀形态：能力单元。35 条只读能力目录，每条写明工件、契约、证据、谱系与生命状态。" />
   <link rel="canonical" href="https://aiknowledgebank.pages.dev/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AI Knowledge Bank | Public Knowledge Bank for AI" />
-  <meta property="og:description" content="A living network of verified AI capabilities, reusable workflows, and real-world evidence." />
+  <meta property="og:title" content="AI Knowledge Bank｜能力单元目录" />
+  <meta property="og:description" content="人类把智慧沉淀成可教的东西；AI 把智能沉淀成可调用、可组合、可检验、可淘汰的东西。" />
   <meta property="og:url" content="https://aiknowledgebank.pages.dev/" />
-  <meta property="og:image" content="https://aiknowledgebank.pages.dev/assets/readme/hero.svg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AI Knowledge Bank | Public Knowledge Bank for AI" />
-  <meta name="twitter:description" content="AI-driven knowledge evolution network for human-AI collaboration." />
-  <meta name="twitter:image" content="https://aiknowledgebank.pages.dev/assets/readme/hero.svg" />
   <link rel="icon" href="./assets/brand/akb-love-logo.svg" type="image/svg+xml" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AI Knowledge Bank",
-    "url": "https://aiknowledgebank.pages.dev",
-    "description": "A living network of verified AI capabilities, reusable workflows, and real-world evidence.",
-    "applicationCategory": "KnowledgeManagement",
-    "operatingSystem": "Web",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Organization", "name": "Greatbeing", "url": "https://github.com/Greatbeing" }
-  }
-  </script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="./assets/base.css" />
   <style>
     :root {
-      --glass: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(255, 255, 255, 0.78);
-      --jade-dark: #087d72;
-}    body {
-      background:
-        linear-gradient(115deg, rgba(15, 159, 142, 0.12), transparent 32%),
-        linear-gradient(245deg, rgba(217, 106, 67, 0.1), transparent 34%),
-        linear-gradient(180deg, #fbfcf8 0%, var(--paper) 48%, #eef4ef 100%);
-}
-
-    body::before {
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92), transparent 78%);
-}    .liquid {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.36));
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 24px 70px rgba(17, 24, 39, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.82),
-        inset 0 -1px 0 rgba(17, 24, 39, 0.06);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      --paper: #f2eee3;
+      --paper-2: #e9e3d4;
+      --card: rgba(255, 255, 255, .66);
+      --ink: #15181d;
+      --muted: #5c6470;
+      --faint: #858c96;
+      --line: rgba(21, 24, 29, .14);
+      --line-strong: rgba(21, 24, 29, .28);
+      --jade: #0b7f74;
+      --jade-bg: rgba(11, 127, 116, .10);
+      --cobalt: #1f48c4;
+      --cobalt-bg: rgba(31, 72, 196, .09);
+      --amber: #97590f;
+      --amber-bg: rgba(151, 89, 15, .10);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --wrap: 1180px;
+      --radius: 18px;
     }
-
-    .nav {
-      top: 0;
-      left: 0;
-      width: 100%;
-}
-
-    .nav-inner {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-}
-    .hero-mark {
-      width: 86px;
-      height: 86px;
-      display: block;
-      margin: 0 auto 18px;
-      filter: drop-shadow(0 22px 34px rgba(15, 159, 142, 0.22));
-    }
-
-    .nav-link {
-      color: rgba(219, 230, 244, 0.5);
-      transition: color 180ms ease, transform 180ms ease;
-    }
-
-    .nav-link:hover {
-      color: white;
-      transform: translateY(-1px);
-    }
-
-    .nav-primary {
-      padding: 8px 0;
-    }
-
-    .nav-link-main {
-      border-radius: 999px;
-      padding: 8px 12px;
-      color: rgba(219, 230, 244, 0.5);
-      background: transparent;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-
-    .nav-link-main:hover {
-      color: white;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .more-menu {
-      position: relative;
-    }
-
-    .more-menu summary {
-      list-style: none;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .more-menu summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .more-panel {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      z-index: 40;
-      width: 210px;
-      border-radius: 8px;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      box-shadow: 0 24px 70px rgba(17, 24, 39, 0.14);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .command-btn {
-      min-height: 44px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 12px;
-      color: rgba(255, 255, 255, 0.86);
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      font-weight: 700;
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-    }
-
-    .command-btn:hover {
-      transform: translateY(-1px);
-      background: rgba(255, 255, 255, 0.32);
-      border-color: rgba(255, 255, 255, 0.46);
-    }
-
-    .kbd {
-      border-radius: 6px;
-      padding: 3px 7px;
-      color: #334155;
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 -1px 0 rgba(17, 24, 39, 0.12);
-      font-size: 12px;
-      line-height: 1;
-    }
-
-    .start-btn {
-      min-height: 48px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 0 20px;
-      color: white;
-      background: linear-gradient(135deg, #2388dc, #2f94e7);
-      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.22);
-      font-weight: 700;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .start-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 22px 42px rgba(37, 99, 235, 0.3);
-    }
-
-    .language-btn,
-    .more-summary {
-      min-height: 44px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 12px;
-      color: rgba(255, 255, 255, 0.82);
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-weight: 700;
-    }
-
-    .search-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: none;
-      place-items: start center;
-      padding: 110px 20px 32px;
-      background: rgba(17, 24, 39, 0.38);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .search-overlay.is-open {
-      display: grid;
-    }
-
-    .search-panel {
-      width: min(680px, 100%);
-      border-radius: 8px;
-      padding: 18px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 34px 100px rgba(17, 24, 39, 0.24);
-    }
-
-    .search-input {
-      width: 100%;
-      min-height: 54px;
-      border: 0;
-      outline: 0;
-      padding: 0 16px;
-      color: var(--ink);
-      background: rgba(241, 245, 249, 0.95);
-      font: inherit;
-      font-weight: 700;
-}
-
-    .search-result {
-      display: block;
-      border-radius: 8px;
-      padding: 14px;
-      color: var(--ink);
-      transition: background 160ms ease, transform 160ms ease;
-    }
-
-    .search-result[data-source="local"] {
-      background:
-        linear-gradient(135deg, rgba(15, 159, 142, 0.08), transparent 46%),
-        rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(15, 159, 142, 0.12);
-    }
-
-    .search-result:hover {
-      background: rgba(15, 159, 142, 0.09);
-      transform: translateY(-1px);
-    }
-
-    .search-result-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(71, 85, 105, 0.78);
-      text-transform: uppercase;
-    }
-
-    .search-empty {
-      border-radius: 8px;
-      padding: 18px;
-      color: rgba(71, 85, 105, 0.78);
-      background: rgba(241, 245, 249, 0.82);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .api-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 999px;
-      padding: 7px 10px;
-      color: rgba(71, 85, 105, 0.86);
-      background: rgba(241, 245, 249, 0.86);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .api-status::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #94a3b8;
-      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.14);
-    }
-
-    .api-status[data-state="connected"]::before {
-      background: var(--jade);
-      box-shadow: 0 0 0 4px rgba(15, 159, 142, 0.14), 0 0 18px rgba(15, 159, 142, 0.46);
-    }
-
-    .api-status[data-state="fallback"]::before {
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(211, 145, 44, 0.14), 0 0 18px rgba(211, 145, 44, 0.38);
-    }
-
-    .more-panel a {
-      display: block;
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: rgba(17, 24, 39, 0.68);
-      transition: color 180ms ease, background 180ms ease;
-    }
-
-    .more-panel a:hover {
-      color: var(--ink);
-      background: rgba(15, 159, 142, 0.08);
-    }
-
-    .brand-name {
-      white-space: nowrap;
-      color: white;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.56);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76);
-}
-
-    .btn {
-      min-height: 44px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-weight: 700;
-      transition: transform 190ms ease, box-shadow 190ms ease, background 190ms ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      color: white;
-      background: linear-gradient(135deg, var(--ink), #223044 52%, var(--jade-dark));
-      box-shadow: 0 18px 36px rgba(17, 24, 39, 0.18);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 24px 46px rgba(15, 159, 142, 0.22);
-    }
-
-    .btn-secondary {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(17, 24, 39, 0.1);
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 128px 0 78px;
-      position: relative;
-    }
-
-    .hero-title {
-      display: grid;
-      gap: 10px;
-      line-height: 0.98;
-      font-weight: 700;
-      max-width: 1180px;
-      margin: 0 auto;
-      text-wrap: balance;
-    }
-
-    .hero-title span {
-      display: block;
-      color: transparent;
-      background: linear-gradient(100deg, var(--jade-dark), var(--blue) 50%, var(--coral));
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
-
-    .hero-title .hero-title-main {
-      color: var(--ink);
-      background: none;
-      -webkit-text-fill-color: currentColor;
-    }
-
-    .hero-title .hero-title-accent {
-      line-height: 0.98;
-      font-weight: 700;
-    }
-
-    html[lang="en"] .hero-title .hero-title-accent {
-    }
-
-    .hero-quick {
-      width: min(760px, 100%);
-      margin: 34px auto 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px;
-      padding: 8px;
-      border-radius: 8px;
-    }
-
-    .hero-quick-input {
-      min-height: 52px;
-      border: 0;
-      outline: 0;
-      border-radius: 8px;
-      padding: 0 16px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.72);
-      font: inherit;
-      font-weight: 700;
-    }
-
-    .hero-quick-input:focus {
-      box-shadow: 0 0 0 4px rgba(15, 159, 142, 0.1);
-      background: rgba(255, 255, 255, 0.94);
-    }
-
-    .hero-quick-run {
-      min-height: 52px;
-      border-radius: 8px;
-      padding: 0 18px;
-      color: white;
-      background: linear-gradient(135deg, var(--ink), var(--jade-dark));
-      box-shadow: 0 16px 34px rgba(15, 159, 142, 0.18);
-      font-weight: 700;
-      white-space: nowrap;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .hero-quick-run:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 20px 40px rgba(15, 159, 142, 0.24);
-    }
-
-    .hero-quick-hint {
-      margin-top: 10px;
-      color: rgba(71, 85, 105, 0.7);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .method-workbench {
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
-      gap: 18px;
-      min-height: 520px;
-      padding: 18px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(15, 159, 142, 0.2), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(211, 145, 44, 0.18), transparent 30%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.36));
-      box-shadow:
-        0 28px 80px rgba(17, 24, 39, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
-    }
-
-    .method-workbench::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(17, 24, 39, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.18), transparent 62%);
-    }
-
-    .method-workbench::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 38%;
-      pointer-events: none;
-      background: linear-gradient(112deg, transparent 12%, rgba(255, 255, 255, 0.48) 46%, transparent 72%);
-      opacity: 0;
-      transform: translateX(-130%);
-    }
-
-    .method-workbench.is-generated::after {
-      animation: emergenceSweep 1.25s ease-out forwards;
-    }
-
-    .method-query-panel,
-    .method-results-panel {
-      position: relative;
-      z-index: 1;
-      border-radius: 8px;
-    }
-
-    .method-query-panel {
-      display: flex;
-      min-height: 484px;
-      flex-direction: column;
-      padding: 24px;
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-    }
-
-    .method-input {
-      width: 100%;
-      min-height: 132px;
-      resize: vertical;
-      border: 1px solid rgba(17, 24, 39, 0.1);
-      outline: 0;
-      border-radius: 8px;
-      padding: 14px 15px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.78);
-      font: inherit;
-      font-weight: 700;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
       line-height: 1.65;
-      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-    }
-
-    .method-input:focus {
-      border-color: rgba(15, 159, 142, 0.34);
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 0 4px rgba(15, 159, 142, 0.1);
-    }
-
-    .method-chip-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .method-chip {
-      min-height: 44px;
-      border-radius: 8px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      padding: 10px 12px;
-      color: rgba(17, 24, 39, 0.68);
-      background: rgba(255, 255, 255, 0.6);
-      text-align: left;
-      font-size: 13px;
-      font-weight: 700;
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
-    }
-
-    .method-chip:hover,
-    .method-chip.is-active {
-      transform: translateY(-1px);
       color: var(--ink);
-      border-color: rgba(15, 159, 142, 0.28);
-      background: linear-gradient(135deg, rgba(15, 159, 142, 0.12), rgba(255, 255, 255, 0.78));
-    }
-
-    .method-status {
-      min-height: 24px;
-      color: rgba(17, 24, 39, 0.58);
-      font-size: 13px;
-      font-weight: 700;
-      transition: color 220ms ease, text-shadow 220ms ease;
-    }
-
-    .method-status.is-hot {
-      color: #8a5d0c;
-      text-shadow: 0 0 22px rgba(250, 204, 21, 0.28);
-    }
-
-    .method-results-panel {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      min-height: 484px;
-      padding: 24px;
-      color: white;
       background:
-        radial-gradient(circle at 14% 10%, rgba(15, 159, 142, 0.22), transparent 32%),
-        radial-gradient(circle at 92% 6%, rgba(109, 91, 208, 0.24), transparent 30%),
-        linear-gradient(145deg, rgba(9, 14, 25, 0.96), rgba(21, 34, 45, 0.94));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .method-results-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.22;
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    .method-header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .method-copy-all {
-      min-height: 34px;
-      border-radius: 8px;
-      padding: 0 12px;
-      color: #34260a;
-      background: linear-gradient(135deg, #fff7d1, #f1d16b);
-      box-shadow: 0 14px 30px rgba(214, 164, 48, 0.18);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .method-copy-all:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 36px rgba(214, 164, 48, 0.25);
-    }
-
-    .method-result-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      align-content: stretch;
-    }
-
-    .method-result {
-      position: relative;
-      display: flex;
-      min-height: 312px;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 18px;
-      background:
-        radial-gradient(circle at 16% 0%, var(--method-glow), transparent 36%),
-        rgba(255, 255, 255, 0.08);
-      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
-    }
-
-    .method-result::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--method-start), var(--method-end));
-      opacity: 0.82;
-    }
-
-    .method-result.is-hot {
-      transform: translateY(-3px);
-      border-color: rgba(251, 215, 122, 0.34);
-      background:
-        radial-gradient(circle at 16% 0%, var(--method-glow), transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
-      box-shadow: 0 20px 46px rgba(214, 164, 48, 0.12);
-    }
-
-    .method-result[data-layer="knowledge"] {
-      --method-glow: rgba(15, 159, 142, 0.24);
-      --method-start: var(--jade);
-      --method-end: var(--blue);
-    }
-
-    .method-result[data-layer="tool"] {
-      --method-glow: rgba(109, 91, 208, 0.26);
-      --method-start: var(--violet);
-      --method-end: var(--blue);
-    }
-
-    .method-result[data-layer="case"] {
-      --method-glow: rgba(211, 145, 44, 0.28);
-      --method-start: var(--gold);
-      --method-end: var(--coral);
-    }
-
-    .method-result p {
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .method-reason {
-      min-height: 72px;
-      border-radius: 8px;
-      padding: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.62);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.6;
-    }
-
-    .method-actions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-      margin-top: 14px;
-    }
-
-    .method-action {
-      min-height: 34px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 12px;
-      font-weight: 700;
-      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
-    }
-
-    .method-action:hover {
-      transform: translateY(-1px);
-      color: white;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .method-trust {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: rgba(255, 255, 255, 0.62);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .method-trust::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold), #fde68a);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.38);
-    }
-
-    .section {
-      padding: 96px 0;
-      position: relative;
-    }
-
-    .section-band {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2)),
-        linear-gradient(90deg, rgba(15, 159, 142, 0.08), rgba(37, 99, 235, 0.06), rgba(217, 106, 67, 0.08));
-      border-top: 1px solid rgba(17, 24, 39, 0.06);
-      border-bottom: 1px solid rgba(17, 24, 39, 0.06);
-    }
-
-    #knowledge-vault,
-    #tool-vault,
-    #case-vault,
-    #method-finder,
-    #vaults,
-    #vision-mission,
-    #engines,
-    #co-create,
-    #experience-map,
-    #live-vaults,
-    #dispatch,
-    #evolution,
-    #demo,
-    #ecosystem {
-      scroll-margin-top: 120px;
-    }
-
-    .mission-card {
-      position: relative;
-      overflow: hidden;
-      min-height: 228px;
-      padding: 28px;
-    }
-
-    .mission-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(15, 159, 142, 0.16), transparent 34%),
-        radial-gradient(circle at 92% 12%, rgba(211, 145, 44, 0.16), transparent 30%);
-      pointer-events: none;
-    }
-
-    .mission-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .value-grid,
-    .engine-grid,
-    .flow-grid,
-    .entry-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .value-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .value-card,
-    .engine-card,
-    .flow-step,
-    .entry-card,
-    .cta-panel {
-      position: relative;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background:
-        radial-gradient(circle at 16% 0%, var(--card-glow, rgba(15, 159, 142, 0.14)), transparent 34%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
-      box-shadow: 0 22px 58px rgba(17, 24, 39, 0.08);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-    }
-
-    .value-card {
-      min-height: 168px;
-      padding: 20px;
-    }
-
-    .engine-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .engine-card {
-      min-height: 300px;
-      padding: 30px;
-    }
-
-    .engine-card[data-engine="rag"] {
-      --card-glow: rgba(15, 159, 142, 0.2);
-      border-color: rgba(15, 159, 142, 0.24);
-    }
-
-    .engine-card[data-engine="community"] {
-      --card-glow: rgba(211, 145, 44, 0.22);
-      border-color: rgba(211, 145, 44, 0.26);
-    }
-
-    .engine-orbit {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .engine-orbit span,
-    .flow-index {
-      border-radius: 999px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background: rgba(255, 255, 255, 0.62);
-      padding: 8px 10px;
-      color: rgba(17, 24, 39, 0.62);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      border-radius: 8px;
-      padding: 0 14px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.66);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-    }
-
-    .card-link:hover {
-      transform: translateY(-1px);
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(15, 159, 142, 0.28);
-    }
-
-    .entry-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .entry-card {
-      display: flex;
-      min-height: 164px;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 22px;
-      color: var(--ink);
-      text-decoration: none;
-      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-    }
-
-    .entry-card::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--jade), var(--blue), var(--gold), var(--coral));
-      opacity: 0.78;
-    }
-
-    .entry-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(15, 159, 142, 0.28);
-      box-shadow: 0 26px 70px rgba(15, 159, 142, 0.12);
-    }
-
-    .entry-card[data-tone="tool"] {
-      --card-glow: rgba(109, 91, 208, 0.18);
-    }
-
-    .entry-card[data-tone="case"],
-    .entry-card[data-tone="community"] {
-      --card-glow: rgba(211, 145, 44, 0.2);
-    }
-
-    .flow-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .flow-step {
-      min-height: 190px;
-      padding: 22px;
-    }
-
-    .cta-panel {
-      padding: 46px;
-      text-align: center;
-      --card-glow: rgba(37, 99, 235, 0.16);
-    }
-
-
-    .metric {
-      min-height: 116px;
-      padding: 22px;
-      position: relative;
-      overflow: hidden;
-}
-
-    .metric::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--jade), var(--blue), var(--gold), var(--coral));
-      opacity: 0.76;
-    }
-
-    .card {
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.66);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      box-shadow: 0 18px 52px rgba(17, 24, 39, 0.08);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-    }
-
-    .card-hover {
-      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-    }
-
-    .card-hover:hover {
-      transform: translateY(-4px);
-      border-color: rgba(15, 159, 142, 0.32);
-      box-shadow: 0 26px 70px rgba(15, 159, 142, 0.13);
-    }
-
-    .vault-card {
-      position: relative;
-      min-height: 280px;
-      padding: 28px;
-      overflow: hidden;
-    }
-
-    .vault-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.82;
-      background:
-        radial-gradient(circle at 18% 0%, var(--vault-glow), transparent 32%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.46));
-      pointer-events: none;
-    }
-
-    .vault-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .vault-card[data-vault="knowledge"] {
-      --vault-glow: rgba(15, 159, 142, 0.18);
-      border-color: rgba(15, 159, 142, 0.24);
-    }
-
-    .vault-card[data-vault="tool"] {
-      --vault-glow: rgba(109, 91, 208, 0.2);
-      border-color: rgba(109, 91, 208, 0.24);
-    }
-
-    .vault-card[data-vault="case"] {
-      --vault-glow: rgba(211, 145, 44, 0.22);
-      border-color: rgba(211, 145, 44, 0.28);
-    }
-
-    .vault-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      color: white;
-      background: linear-gradient(135deg, var(--vault-start), var(--vault-end));
-      box-shadow: 0 16px 34px var(--vault-shadow);
-    }
-
-    .vault-card[data-vault="knowledge"] .vault-icon {
-      --vault-start: var(--jade);
-      --vault-end: var(--blue);
-      --vault-shadow: rgba(15, 159, 142, 0.22);
-    }
-
-    .vault-card[data-vault="tool"] .vault-icon {
-      --vault-start: var(--violet);
-      --vault-end: var(--blue);
-      --vault-shadow: rgba(109, 91, 208, 0.22);
-    }
-
-    .vault-card[data-vault="case"] .vault-icon {
-      --vault-start: var(--gold);
-      --vault-end: var(--coral);
-      --vault-shadow: rgba(211, 145, 44, 0.24);
-    }
-
-    .vault-token {
-      border-radius: 999px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background: rgba(255, 255, 255, 0.62);
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: rgba(17, 24, 39, 0.62);
-    }
-
-    .live-vault-card {
-      position: relative;
-      display: grid;
-      min-height: 230px;
-      overflow: hidden;
-      padding: 22px;
-      border-radius: 8px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background:
-        radial-gradient(circle at 14% 0%, var(--live-glow), transparent 34%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
-      box-shadow: 0 22px 58px rgba(17, 24, 39, 0.08);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-    }
-
-    .live-vault-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, 0.38) 45%, transparent 70%);
-      opacity: 0;
-      transform: translateX(-120%);
-      pointer-events: none;
-    }
-
-    .live-vault-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 28px 70px rgba(17, 24, 39, 0.11);
-    }
-
-    .live-vault-card:hover::before {
-      animation: emergenceSweep 1.25s ease-out forwards;
-    }
-
-    .live-vault-card[data-vault="knowledge"] {
-      --live-glow: rgba(15, 159, 142, 0.18);
-      border-color: rgba(15, 159, 142, 0.22);
-    }
-
-    .live-vault-card[data-vault="tool"] {
-      --live-glow: rgba(109, 91, 208, 0.18);
-      border-color: rgba(109, 91, 208, 0.22);
-    }
-
-    .live-vault-card[data-vault="case"] {
-      --live-glow: rgba(211, 145, 44, 0.2);
-      border-color: rgba(211, 145, 44, 0.26);
-    }
-
-    .live-vault-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 18px;
-    }
-
-    .live-vault-meta span {
-      border-radius: 999px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background: rgba(255, 255, 255, 0.58);
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(17, 24, 39, 0.58);
-    }
-
-    .live-vault-score {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: rgba(17, 24, 39, 0.64);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .live-vault-score::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold), var(--coral));
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.36);
-    }
-
-    .live-vault-summary {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-    }
-
-    .live-vault-empty {
-      grid-column: 1 / -1;
-      min-height: 156px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: rgba(17, 24, 39, 0.54);
-      font-weight: 700;
-    }
-
-    .dispatch-console {
-      position: relative;
-      min-height: 650px;
-      overflow: hidden;
-      border-radius: 8px;
-      color: white;
-      background:
-        radial-gradient(circle at 18% 18%, rgba(15, 159, 142, 0.24), transparent 30%),
-        radial-gradient(circle at 82% 0%, rgba(109, 91, 208, 0.22), transparent 32%),
-        linear-gradient(145deg, rgba(9, 14, 25, 0.96), rgba(21, 34, 45, 0.94));
-      box-shadow: 0 30px 92px rgba(17, 24, 39, 0.25);
-    }
-
-    .dispatch-console::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-      background-size: 38px 38px;
-      mask-image: radial-gradient(circle at 50% 30%, black, transparent 78%);
-      pointer-events: none;
-    }
-
-    .dispatch-console::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.13) 46%, transparent 68%);
-      transform: translateX(-120%);
-      opacity: 0;
-    }
-
-    .dispatch-console.is-routing::after {
-      animation: emergenceSweep 1.25s ease-out forwards;
-    }
-
-    .scenario-btn {
-      min-height: 48px;
-      border-radius: 8px;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background: rgba(255, 255, 255, 0.62);
-      color: rgba(17, 24, 39, 0.7);
-      font-weight: 700;
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
-    }
-
-    .scenario-btn:hover,
-    .scenario-btn.is-active {
-      transform: translateY(-2px);
-      color: var(--ink);
-      border-color: rgba(15, 159, 142, 0.34);
-      background: rgba(255, 255, 255, 0.88);
-    }
-
-    .dispatch-chip {
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.08);
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .dispatch-chip.is-active {
-      color: #fff2b8;
-      border-color: rgba(251, 215, 122, 0.34);
-      background: rgba(245, 158, 11, 0.14);
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
-    }
-
-    .result-card {
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.08);
-      padding: 18px;
-      transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
-    }
-
-    .result-card.is-hot {
-      transform: translateY(-3px);
-      border-color: rgba(251, 215, 122, 0.34);
-      box-shadow:
-        0 18px 38px rgba(245, 158, 11, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .confidence-track,
-    .signal-track {
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(17, 24, 39, 0.09);
-    }
-
-    .dispatch-console .confidence-track {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .confidence-fill,
-    .signal-fill {
-      height: 100%;
-      border-radius: inherit;
-      transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      background: linear-gradient(90deg, var(--jade), var(--blue), var(--gold));
-    }
-
-    .evolution-loop {
-      position: relative;
-      min-height: 360px;
-      align-items: start;
-      overflow: hidden;
-    }
-
-    .evolution-loop::before {
-      content: "";
-      position: absolute;
-      inset: 44px 90px 72px;
-      border: 1px solid rgba(15, 159, 142, 0.2);
-      border-radius: 50%;
-      box-shadow:
-        0 0 0 24px rgba(15, 159, 142, 0.04),
-        0 0 0 52px rgba(211, 145, 44, 0.04);
-      animation: orbitGlow 5s ease-in-out infinite;
-    }
-
-    .signal-card {
-      position: relative;
-      min-height: 144px;
-      padding: 18px;
-      overflow: hidden;
-    }
-
-    .signal-card::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--jade), var(--blue), var(--gold), var(--coral));
-      opacity: 0.75;
-    }
-
-    .signal-card.is-gold {
-      border-color: rgba(211, 145, 44, 0.34);
-      box-shadow: 0 26px 70px rgba(211, 145, 44, 0.13);
-    }
-
-    .node-map {
-      position: relative;
-      min-height: 460px;
-      overflow: hidden;
-      border-radius: 8px;
-    }
-
-    .node-map::before {
-      content: "";
-      position: absolute;
-      inset: 26px;
-      background:
-        linear-gradient(rgba(17, 24, 39, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(17, 24, 39, 0.06) 1px, transparent 1px);
-      background-size: 34px 34px;
-      border-radius: 8px;
-      opacity: 0.74;
-    }
-
-    .node {
-      position: absolute;
-      width: 124px;
-      min-height: 76px;
-      border-radius: 8px;
-      padding: 14px;
-      border: 1px solid rgba(17, 24, 39, 0.1);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 16px 38px rgba(17, 24, 39, 0.12);
-      animation: drift 7s ease-in-out infinite;
-    }
-
-    .node strong {
-      display: block;
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .node small {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.35;
-    }
-
-    .node-a { left: 9%; top: 14%; border-color: rgba(15, 159, 142, 0.36); }
-    .node-b { right: 12%; top: 17%; animation-delay: -2s; border-color: rgba(37, 99, 235, 0.28); }
-    .node-c { left: 31%; top: 48%; animation-delay: -4s; border-color: rgba(211, 145, 44, 0.34); }
-    .node-d { right: 22%; bottom: 12%; animation-delay: -1s; border-color: rgba(217, 106, 67, 0.34); }
-
-    .flow-line {
-      position: absolute;
-      height: 2px;
-      transform-origin: left center;
-      background: linear-gradient(90deg, rgba(15, 159, 142, 0.02), rgba(15, 159, 142, 0.62), rgba(37, 99, 235, 0.08));
-      animation: signal 2.8s ease-in-out infinite;
-    }
-
-    .line-1 { left: 23%; top: 29%; width: 44%; transform: rotate(4deg); }
-    .line-2 { left: 23%; top: 36%; width: 26%; transform: rotate(35deg); animation-delay: -1s; }
-    .line-3 { left: 44%; top: 57%; width: 34%; transform: rotate(20deg); animation-delay: -1.8s; }
-
-    .step {
-      min-height: 236px;
-      padding: 26px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .step::before {
-      content: attr(data-step);
-      position: absolute;
-      right: 18px;
-      top: 12px;
-      font-size: 42px;
-      font-weight: 700;
-      color: rgba(17, 24, 39, 0.07);
-    }
-
-    .workbench {
-      position: relative;
-      border-radius: 8px;
-      min-height: 540px;
-      overflow: hidden;
-      background:
-        linear-gradient(140deg, rgba(17, 24, 39, 0.92), rgba(22, 42, 51, 0.88) 48%, rgba(24, 53, 47, 0.9));
-      color: white;
-      box-shadow: 0 28px 86px rgba(17, 24, 39, 0.22);
-      transition: background 420ms ease, box-shadow 420ms ease, transform 420ms ease;
-    }
-
-    .workbench::before,
-    .workbench::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    .workbench::before {
-      inset: -12%;
-      background: radial-gradient(circle at 50% 48%, rgba(251, 215, 122, 0.34) 0%, rgba(251, 215, 122, 0.14) 28%, rgba(251, 215, 122, 0) 62%);
-      mix-blend-mode: screen;
-    }
-
-    .workbench::after {
-      inset: 0;
-      background: linear-gradient(118deg, transparent 22%, rgba(255, 243, 191, 0) 34%, rgba(255, 243, 191, 0.38) 46%, rgba(255, 255, 255, 0.12) 50%, rgba(245, 158, 11, 0.18) 58%, transparent 72%);
-      transform: translateX(-130%);
-    }
-
-    .workbench.emergence-active {
-      background:
-        radial-gradient(circle at 50% 45%, rgba(251, 215, 122, 0.16), transparent 30%),
-        linear-gradient(140deg, rgba(32, 28, 15, 0.96), rgba(63, 51, 17, 0.9) 52%, rgba(24, 53, 47, 0.92));
-      box-shadow:
-        0 32px 96px rgba(214, 164, 48, 0.24),
-        0 0 0 1px rgba(251, 215, 122, 0.16) inset;
-      transform: translateY(-2px);
-    }
-
-    .workbench.emergence-active::before {
-      animation: emergenceHalo 1.8s ease-out forwards;
-    }
-
-    .workbench.emergence-active::after {
-      animation: emergenceSweep 1.25s ease-out 120ms forwards;
-    }
-
-    .console-row {
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.08);
-      transition: border-color 360ms ease, background 360ms ease, box-shadow 360ms ease, transform 360ms ease;
-    }
-
-    .console-row.emergence-hot {
-      border-color: rgba(251, 215, 122, 0.42);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(255, 255, 255, 0.1));
-      box-shadow:
-        0 0 0 1px rgba(251, 215, 122, 0.14) inset,
-        0 18px 38px rgba(214, 164, 48, 0.12);
-      transform: translateY(-2px);
-    }
-
-    .progress-track {
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 72%;
-      background: linear-gradient(90deg, var(--jade), #61c8ff, var(--gold));
-      border-radius: inherit;
-      transition: width 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .progress-fill.emergence-hot {
-      background: linear-gradient(90deg, #f59e0b, #fde68a, #fff3bf, #f59e0b);
-      background-size: 200% 100%;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
-      animation: goldPulse 1.4s ease-in-out infinite;
-    }
-
-    #weight-value,
-    #demo-status {
-      transition: color 320ms ease, text-shadow 320ms ease;
-    }
-
-    #weight-value.emergence-hot,
-    #demo-status.emergence-hot {
-      color: #f8e7a1;
-      text-shadow: 0 0 24px rgba(250, 204, 21, 0.28);
-    }
-
-    #validate-btn {
-      transition: background 300ms ease, color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
-    }
-
-    #validate-btn.emergence-complete {
-      background: linear-gradient(135deg, #fff7d1, #f1d16b);
-      color: #48320a;
-      box-shadow: 0 20px 40px rgba(214, 164, 48, 0.28);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 700ms ease, transform 700ms ease;
-    }
-
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes drift {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -12px, 0); }
-    }
-
-    @keyframes signal {
-      0%, 100% { opacity: 0.24; }
-      50% { opacity: 0.86; }
-    }
-
-    @keyframes emergenceHalo {
-      0% { opacity: 0; transform: scale(0.92); }
-      45% { opacity: 1; }
-      100% { opacity: 0.7; transform: scale(1.03); }
-    }
-
-    @keyframes emergenceSweep {
-      0% { transform: translateX(-130%); opacity: 0; }
-      25% { opacity: 1; }
-      100% { transform: translateX(135%); opacity: 0; }
-    }
-
-    @keyframes goldPulse {
-      0%, 100% { background-position: 0% 50%; filter: brightness(1); }
-      50% { background-position: 100% 50%; filter: brightness(1.12); }
-    }
-
-    @keyframes orbitGlow {
-      0%, 100% {
-        opacity: 0.72;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.025);
-      }
-    }
-
-    @media (max-width: 1100px) {
-      .value-grid,
-      .flow-grid,
-      .entry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .method-workbench {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-
-      .method-query-panel,
-      .method-results-panel {
-        min-height: auto;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .shell {
-        width: min(100% - 28px, 720px);
-      }
-
-      .nav-inner {
-        width: min(100% - 20px, 720px);
-        padding: 10px 0;
-        gap: 10px;
-      }
-
-      .nav-links {
-        order: 3;
-        width: 100%;
-        gap: 8px;
-        overflow-x: auto;
-        padding-top: 8px;
-        scrollbar-width: none;
-      }
-
-      .nav-links::-webkit-scrollbar {
-        display: none;
-      }
-
-      .nav-link-main {
-        padding: 7px 10px;
-      }
-
-      .nav-actions {
-        margin-left: auto;
-        gap: 6px;
-      }
-
-      .command-btn span[data-i18n="searchLabel"],
-      .start-btn span {
-        display: none;
-      }
-
-      .command-btn,
-      .language-btn,
-      .more-summary {
-        min-width: 44px;
-        padding: 0 10px;
-      }
-
-      .start-btn {
-        min-width: 46px;
-        padding: 0 12px;
-      }
-
-      .hero {
-        padding-top: 224px;
-        min-height: auto;
-      }
-
-      .hero-quick {
-        grid-template-columns: 1fr;
-        margin-top: 28px;
-      }
-
-      .hero-quick-run {
-        width: 100%;
-      }
-
-      .hero-mark {
-        width: 66px;
-        height: 66px;
-        margin-bottom: 14px;
-      }
-
-      .hero-title {
-        gap: 8px;
-      }
-
-      .hero-title .hero-title-accent {
-      }
-
-      html[lang="en"] .hero-title .hero-title-accent {
-      }
-
-      .section {
-        padding: 72px 0;
-      }
-
-      .value-grid,
-      .engine-grid,
-      .method-result-grid,
-      .flow-grid,
-      .entry-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .engine-card,
-      .method-query-panel,
-      .method-results-panel,
-      .cta-panel {
-        padding: 26px;
-      }
-
-      .method-workbench {
-        padding: 12px;
-      }
-
-      .method-header-actions {
-        justify-content: flex-start;
-      }
-
-      .method-result {
-        min-height: 260px;
-      }
-
-      .method-actions {
-        grid-template-columns: 1fr;
-      }
-
-      .engine-orbit {
-        grid-template-columns: 1fr;
-      }
-
-      .node-map {
-        min-height: 380px;
-      }
-
-      .node {
-        width: 112px;
-      }
-
-      .more-menu {
-        flex: 0 0 auto;
-      }
-
-      .more-panel {
-        position: fixed;
-        top: 92px;
-        right: 14px;
-        width: min(250px, calc(100vw - 28px));
-      }
-
-      .dispatch-console {
-        min-height: auto;
-      }
-
-      .evolution-loop {
-        min-height: auto;
-      }
-
-      .evolution-loop::before {
-        inset: 52px 34px;
-      }
-    }
-
-    @media (max-width: 460px) {
-      .nav-inner {
-        width: min(100% - 18px, 720px);
-      }
-
-      .brand-name {
-        max-width: 190px;
-        white-space: normal;
-        font-size: 17px;
-        line-height: 1.15;
-      }
-
-      .brand-mark {
-        width: 34px;
-        height: 34px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
+        radial-gradient(1100px 620px at 82% -8%, rgba(31, 72, 196, .10), transparent 60%),
+        radial-gradient(900px 520px at 6% 16%, rgba(11, 127, 116, .10), transparent 62%),
+        var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--ink); color: var(--paper); }
+    #network-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .55; }
+    a { color: inherit; }
+    .wrap { width: min(var(--wrap), calc(100% - 44px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+
+    /* ---------- header ---------- */
+    .site-head {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(242, 238, 227, .82);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-head .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; text-decoration: none; letter-spacing: .01em; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .site-nav { display: flex; gap: 20px; margin-left: auto; align-items: center; }
+    .site-nav a { text-decoration: none; font-size: 14px; color: var(--muted); }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav .nav-cta { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+    @media (max-width: 720px) { .site-nav a:not(.nav-cta):not(.nav-docs) { display: none; } .site-nav { gap: 14px; } }
+
+    /* ---------- shared ---------- */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .11em; color: var(--muted); margin: 0 0 22px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--jade); box-shadow: 0 0 0 4px var(--jade-bg); }
+    .section { padding: 84px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 28px 48px; align-items: end; margin-bottom: 40px; }
+    .section-head h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4vw, 44px); line-height: 1.2; margin: 0; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 34em; }
+    @media (max-width: 860px) { .section-head { grid-template-columns: 1fr; } .section { padding: 60px 0; } }
+    .sec-id { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--faint); letter-spacing: .08em; display: block; margin-bottom: 12px; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 96px 0 78px; }
+    .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(42px, 7.4vw, 86px); line-height: 1.12; margin: 0 0 30px; max-width: 13em; }
+    .hero h1 em { font-style: normal; color: var(--jade); }
+    .lead { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.8; color: #39414c; max-width: 41em; margin: 0 0 32px; }
+    .lead strong { color: var(--ink); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); background: transparent; }
+    .btn:hover { background: rgba(255, 255, 255, .5); }
+    .btn-solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .btn-solid:hover { background: #262c36; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; }
+    .hero-stats div { padding: 22px 22px 20px 0; }
+    .hero-stats div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+    .hero-stats dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .hero-stats dd { margin: 6px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); line-height: 1; }
+    .hero-stats .stat-note { display: block; font-family: var(--sans); font-weight: 400; font-size: 12.5px; color: var(--faint); margin-top: 8px; line-height: 1.4; }
+    @media (max-width: 720px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-stats div:nth-child(3) { border-left: 0; padding-left: 0; } .hero { padding: 62px 0 52px; } }
+
+    /* ---------- five piece ---------- */
+    .pieces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .piece { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px; display: flex; flex-direction: column; min-height: 246px; }
+    .piece.is-gap { border-color: rgba(151, 89, 15, .45); background: linear-gradient(180deg, rgba(151, 89, 15, .07), rgba(255, 255, 255, .6)); }
+    .piece .num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--faint); }
+    .piece h3 { font-family: var(--serif); font-size: 25px; font-weight: 700; margin: 12px 0 0; line-height: 1.2; }
+    .piece .en { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 4px 0 14px; }
+    .piece p { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0 0 18px; flex: 1; }
+    .piece .fill { border-top: 1px dashed var(--line-strong); padding-top: 12px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); }
+    .piece.is-gap .fill { color: var(--amber); }
+    @media (max-width: 1080px) { .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .piece { min-height: 0; } }
+
+    /* ---------- catalog ---------- */
+    .catalog-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 22px; }
+    .search-box { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; height: 42px; }
+    .search-box input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 14.5px; width: 100%; color: var(--ink); }
+    .search-box input::placeholder { color: var(--faint); }
+    .kind-select { height: 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font: inherit; font-size: 14px; padding: 0 14px; color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13.5px; cursor: pointer; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+    .chip b { font-family: var(--mono); font-weight: 600; font-size: 12px; }
+    .chip:hover { background: rgba(255, 255, 255, .5); }
+    .chip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .catalog-count { font-family: var(--mono); font-size: 12px; color: var(--faint); margin: 0 0 18px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 980px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; } }
+    .unit-card { text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 16px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+    .unit-card:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: 0 16px 40px rgba(20, 24, 30, .08); }
+    .unit-card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+    .unit-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .unit-kind { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+    .unit-status { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+    .unit-status.is-self-validated { background: var(--jade-bg); color: var(--jade); border-color: rgba(11, 127, 116, .25); }
+    .unit-status.is-verified { background: var(--cobalt-bg); color: var(--cobalt); border-color: rgba(31, 72, 196, .22); }
+    .unit-status.is-unverified { background: var(--amber-bg); color: var(--amber); border-color: rgba(151, 89, 15, .25); }
+    .unit-name { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.35; margin: 2px 0 0; }
+    .unit-summary { font-size: 13.5px; line-height: 1.7; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .unit-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .tag { font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
+    .unit-more { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+    .catalog-empty { padding: 40px 0; color: var(--muted); font-size: 14px; }
+
+    /* ---------- dialog ---------- */
+    dialog#unit-dialog { border: 0; padding: 0; width: min(780px, calc(100vw - 32px)); max-height: min(88vh, 900px); border-radius: 22px; background: #fbf9f3; color: var(--ink); box-shadow: 0 40px 120px rgba(10, 14, 20, .35); }
+    dialog#unit-dialog::backdrop { background: rgba(16, 19, 24, .56); }
+    .dlg-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 14px 26px; background: rgba(251, 249, 243, .94); border-bottom: 1px solid var(--line); border-radius: 22px 22px 0 0; }
+    .dlg-head .mono { font-size: 11px; color: var(--faint); }
+    .dlg-close { border: 1px solid var(--line); background: transparent; border-radius: 999px; width: 34px; height: 34px; font-size: 18px; line-height: 1; cursor: pointer; color: var(--ink); }
+    .dlg-body { padding: 26px 26px 30px; overflow-y: auto; max-height: calc(88vh - 64px); }
+    .dlg-body h2 { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 36px); line-height: 1.25; margin: 6px 0 10px; }
+    .dlg-kindline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+    .dlg-summary { font-size: 15.5px; line-height: 1.8; margin: 0 0 8px; color: #2c333c; }
+    .dlg-block { border-top: 1px solid var(--line); padding: 18px 0 4px; margin-top: 20px; }
+    .dlg-block h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 2px; }
+    .dlg-block .en { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+    .kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; font-size: 13.5px; line-height: 1.65; padding: 3px 0; }
+    .kv .k { font-family: var(--mono); font-size: 11.5px; color: var(--faint); padding-top: 2px; }
+    .kv .v { color: #2c333c; overflow-wrap: anywhere; }
+    .kv .v.empty { color: var(--faint); font-style: italic; }
+    .dlg-body ol, .dlg-body ul { margin: 0; padding-left: 20px; }
+    @media (max-width: 560px) { .kv { grid-template-columns: 88px minmax(0, 1fr); } .dlg-body { padding: 20px 18px 24px; } .dlg-head { padding-left: 18px; } }
+
+    /* ---------- status ---------- */
+    .truth { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .truth-col { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 26px 26px 22px; }
+    .truth-col h3 { margin: 0 0 16px; font-size: 15px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .truth-col.yes h3 { color: var(--jade); }
+    .truth-col.no h3 { color: var(--amber); }
+    .truth-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+    .truth-col li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.65; color: #2c333c; }
+    .truth-col li::before { position: absolute; left: 0; top: 0; font-family: var(--mono); font-weight: 600; }
+    .truth-col.yes li::before { content: "+"; color: var(--jade); }
+    .truth-col.no li::before { content: "×"; color: var(--amber); }
+    .truth-note { font-size: 12.5px; color: var(--faint); margin: 18px 0 0; }
+    @media (max-width: 760px) { .truth { grid-template-columns: 1fr; } }
+
+    /* ---------- docs ---------- */
+    .doc-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .doc-link { text-decoration: none; border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; background: var(--card); display: flex; flex-direction: column; gap: 4px; }
+    .doc-link:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .78); }
+    .doc-link .t { font-weight: 600; font-size: 15px; }
+    .doc-link .d { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .doc-link .f { font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-top: 6px; }
+    @media (max-width: 860px) { .doc-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .doc-links { grid-template-columns: 1fr; } }
+
+    /* ---------- footer ---------- */
+    .site-foot { border-top: 1px solid var(--line); padding: 34px 0 44px; }
+    .site-foot .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+    .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+    .foot-brand img { width: 22px; height: 22px; border-radius: 6px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+    .foot-links a { text-decoration: none; }
+    .foot-links a:hover { color: var(--ink); }
+    .foot-note { width: 100%; font-size: 12px; color: var(--faint); }
   </style>
-  <link rel="stylesheet" href="./assets/typography.css" />
-  <link rel="stylesheet" href="./assets/experience-refresh.css" />
 </head>
 <body>
   <canvas id="network-canvas" aria-hidden="true"></canvas>
 
-  <script type="module">
-    import { startNetworkCanvas } from "./assets/network-canvas.js";
-    startNetworkCanvas(document.getElementById("network-canvas"));
-  </script>
-
-  <header class="nav">
-    <div class="nav-inner flex flex-wrap items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3" aria-label="AI Knowledge Bank home">
-        <img class="brand-mark" src="./assets/brand/akb-love-logo.svg" alt="AI Knowledge Bank logo" />
-        <span class="brand-name font-extrabold text-lg sm:text-xl">AI Knowledge Bank</span>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <img src="./assets/brand/akb-love-logo.svg" alt="" />
+        <span>AI Knowledge Bank</span>
       </a>
-      <nav class="nav-links nav-primary flex items-center gap-2 text-sm font-semibold" aria-label="Primary navigation">
-        <a class="nav-link nav-link-main" href="./knowledge.html" data-i18n="navKnowledge">知识库</a>
-        <a class="nav-link nav-link-main" href="./tools.html" data-i18n="navTools">工具库</a>
-        <a class="nav-link nav-link-main" href="./cases.html" data-i18n="navCases">案例库</a>
-        <a class="nav-link nav-link-main" href="./community.html" data-i18n="navCommunity">社区</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#unit">五件套</a>
+        <a href="#catalog">目录</a>
+        <a href="#status">现状</a>
+        <a class="nav-docs" href="#docs">文档</a>
+        <a class="nav-cta" href="./portfolio.html">个人作品</a>
       </nav>
-      <div class="nav-actions text-sm">
-        <button id="search-trigger" class="command-btn" type="button" aria-label="Search">
-          <span class="font-mono">⌘</span>
-          <span data-i18n="searchLabel">搜索</span>
-          <span class="kbd">⌘K</span>
-        </button>
-        <a class="start-btn" href="#method-finder">
-          <span data-i18n="startLearning">找方法</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <button id="language-toggle" class="language-btn" type="button" aria-label="Switch language">EN</button>
-        <details class="more-menu">
-          <summary class="more-summary"><span data-i18n="navMore">更多</span></summary>
-          <div class="more-panel text-sm font-semibold">
-            <a href="#method-finder" data-i18n="moreMethod">找可用方法</a>
-            <a href="#live-vaults" data-i18n="moreVaults">查看真实条目</a>
-            <a href="#dispatch" data-i18n="moreDispatch">开始跨库查找</a>
-            <a href="#demo" data-i18n="moreValidation">验证演示</a>
-            <a href="https://github.com/Greatbeing/AI-Knowledge-Bank" target="_blank" rel="noreferrer" data-i18n="moreGithub">GitHub 仓库</a>
-          </div>
-        </details>
-      </div>
     </div>
   </header>
 
-  <div id="search-overlay" class="search-overlay" aria-hidden="true">
-    <div class="search-panel">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <div class="font-mono text-xs font-bold uppercase text-slate-500" data-i18n="searchPanelLabel">Search AI Knowledge Bank</div>
-          <div id="api-status" class="api-status mt-3" data-state="checking" data-i18n="apiChecking">后端连接检查中</div>
-        </div>
-        <button id="search-close" class="btn btn-secondary min-h-0 px-3 py-2 text-sm" type="button" data-i18n="searchClose">关闭</button>
-      </div>
-      <input id="site-search" class="search-input mt-4" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="搜索知识库、工具库、案例库或社区内容" />
-      <div class="mt-4 grid gap-2" id="search-results">
-        <a class="search-result" href="./knowledge.html">
-          <div class="font-bold" data-i18n="searchKnowledgeTitle">知识库</div>
-          <div class="mt-1 text-sm text-slate-500" data-i18n="searchKnowledgeCopy">认知模型、原理解释和判断框架</div>
-        </a>
-        <a class="search-result" href="./tools.html">
-          <div class="font-bold" data-i18n="searchToolTitle">工具库</div>
-          <div class="mt-1 text-sm text-slate-500" data-i18n="searchToolCopy">Agent、Prompt、自动化流程和沙盒</div>
-        </a>
-        <a class="search-result" href="./cases.html">
-          <div class="font-bold" data-i18n="searchCaseTitle">案例库</div>
-          <div class="mt-1 text-sm text-slate-500" data-i18n="searchCaseCopy">Before/After、SOP 复盘和验证证据</div>
-        </a>
-        <a class="search-result" href="./community.html">
-          <div class="font-bold" data-i18n="searchCommunityTitle">社区</div>
-          <div class="mt-1 text-sm text-slate-500" data-i18n="searchCommunityCopy">验证、分叉、合并和演化信号</div>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <main id="top">
-    <section id="vision" class="hero">
-      <div class="shell home-hero-shell">
-        <div class="home-hero-intro">
-          <img class="hero-mark reveal" src="./assets/brand/akb-love-logo.svg" alt="AI Knowledge Bank logo" />
-          <div class="pill mb-7 inline-flex items-center gap-3 px-4 py-2 text-sm text-slate-700 reveal">
-            <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-            <span data-i18n="eyebrow">经真实使用不断验证的 AI 方法</span>
-          </div>
-
-          <h1 class="hero-title reveal" data-i18n="heroTitle">把有效的 AI 实践，沉淀为可验证、可复用的公共能力。</h1>
-
-          <p class="home-hero-copy reveal" data-i18n="heroCopy">
-            从原理、执行路径和真实案例中找到方法，并查看每条方法的验证状态。
-          </p>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">AI 智能的沉淀形态 · read-only snapshot</p>
+        <h1>AI 的智能，<br />应该沉淀成<em>什么</em>？</h1>
+        <p class="lead">人类把智慧沉淀成可教的东西。AI 把智能沉淀成<strong>可调用、可组合、可检验、可淘汰</strong>的东西——我们把它叫作<strong>能力单元</strong>。</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#unit">看五件套 ↓</a>
+          <a class="btn" href="#catalog">浏览能力单元目录 →</a>
         </div>
-
-        <aside class="home-hero-panel liquid reveal" aria-labelledby="hero-quick-title">
-          <div class="panel-kicker text-xs text-emerald-800" data-i18n="heroQuickKicker">从一个真实问题开始</div>
-          <h2 id="hero-quick-title" class="mt-3 text-2xl text-slate-950" data-i18n="heroQuickTitle">先定义问题，再组合方法</h2>
-          <p class="mt-3 text-sm leading-7 text-slate-600" data-i18n="heroQuickCopy">输入目标，系统将关联解释框架、执行路径与真实案例。</p>
-
-          <div class="hero-quick" role="search" aria-label="Fast AI method finder">
-            <label class="sr-only" for="hero-problem" data-i18n="heroQuickLabel">你想用 AI 解决什么问题？</label>
-            <input id="hero-problem" class="hero-quick-input" type="text" autocomplete="off" data-i18n-placeholder="heroQuickPlaceholder" placeholder="例如：用 AI 提高客服回复效率" />
-            <button id="hero-quick-run" class="hero-quick-run" type="button" data-i18n="heroQuickRun">预览三层方法</button>
-          </div>
-          <div class="hero-quick-hint" data-i18n="heroQuickHint">先看原理，再执行验证；结果可追溯，经验可复用。</div>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary px-5" href="#method-finder" data-i18n="primaryCta">查找可用方法</a>
-            <a class="btn btn-secondary px-5" href="./community.html" data-i18n="secondaryCta">查看等待验证的方法</a>
-          </div>
-        </aside>
-
-        <div class="home-metrics reveal" aria-label="Live vault statistics">
-          <div class="metric liquid text-left">
-            <div id="metric-nodes-value" class="metric-value text-slate-950">—</div>
-            <div class="mt-2 text-sm font-semibold text-slate-500" data-i18n="metricNodes">知识条目</div>
-          </div>
-          <div class="metric liquid text-left">
-            <div id="metric-routes-value" class="metric-value text-slate-950">—</div>
-            <div class="mt-2 text-sm font-semibold text-slate-500" data-i18n="metricForks">工具方法</div>
-          </div>
-          <div class="metric liquid text-left">
-            <div id="metric-signals-value" class="metric-value text-slate-950">—</div>
-            <div class="mt-2 text-sm font-semibold text-slate-500" data-i18n="metricValidations">案例条目</div>
-          </div>
-        </div>
-        <p class="metrics-note" data-i18n="metricsNote">仅统计已发布的真实数据；演示内容不计入统计。</p>
+        <dl class="hero-stats">
+          <div><dt>能力单元</dt><dd id="stat-total">—</dd><span class="stat-note">单一数据源的能力目录</span></div>
+          <div><dt>作者自验</dt><dd id="stat-self">—</dd><span class="stat-note">self-validated · 只有作者跑过</span></div>
+          <div><dt>策划复核</dt><dd id="stat-verified">—</dd><span class="stat-note">verified · compute-recycling review-only</span></div>
+          <div><dt>未验证</dt><dd id="stat-unverified">—</dd><span class="stat-note">unverified · 只是候选</span></div>
+        </dl>
       </div>
     </section>
 
-    <section id="method-finder" class="section section-band">
-      <div class="shell">
-        <div class="mb-10 grid items-end gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div class="reveal">
-            <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs text-slate-600" data-i18n="methodKicker">方法预览</div>
-            <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="methodTitle">从一个问题，看到方法的完整结构。</h2>
+    <section class="section" id="unit">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-id">01 / 沉淀的原子</span>
+            <h2>一个能力单元，五件套。</h2>
           </div>
-          <p class="reveal text-lg leading-8 text-slate-600" data-i18n="methodCopy">
-            这是一个引导式预览：知识层解释为什么，工具层给出执行路径，案例层说明它曾在哪些条件下有效。
-          </p>
+          <p>缺哪一件，就不是资产，只是候选。缺失的字段在目录里如实为空（null / []），不生成填充值。</p>
         </div>
-
-        <div id="method-workbench" class="method-workbench reveal">
-          <div class="method-query-panel">
-            <div class="font-mono text-xs font-bold uppercase text-slate-500" data-i18n="methodInputLabel">Your AI task</div>
-            <label class="sr-only" for="method-query" data-i18n="methodInputLabel">Your AI task</label>
-            <textarea id="method-query" class="method-input mt-4" data-i18n-placeholder="methodPlaceholder" placeholder="例如：我想用 AI 把团队的客户反馈整理成可复用 SOP"></textarea>
-
-            <div class="mt-5 text-sm font-extrabold text-slate-700" data-i18n="methodScenarioLabel">选择一个常见场景</div>
-            <div class="method-chip-row" aria-label="Example AI scenarios">
-              <button class="method-chip is-active" type="button" data-method-scenario="marketing" data-i18n="methodScenarioMarketing">跨境营销 SOP</button>
-              <button class="method-chip" type="button" data-method-scenario="education" data-i18n="methodScenarioEducation">教师 AI 助教工作流</button>
-              <button class="method-chip" type="button" data-method-scenario="support" data-i18n="methodScenarioSupport">客服 FAQ 自动化</button>
-            </div>
-
-            <div class="mt-auto pt-6">
-              <button id="method-run" class="btn btn-primary w-full px-5" type="button" data-i18n="methodRun">预览三层方法</button>
-              <div id="method-status" class="method-status mt-4" data-i18n="methodStatusReady">选择场景或输入问题，查看三层方法。</div>
-            </div>
-          </div>
-
-          <div class="method-results-panel">
-            <div class="relative z-10 mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-              <div>
-                <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="methodOutputLabel">Three-layer answer</div>
-                <p id="method-synthesis" class="mt-3 max-w-2xl text-sm font-semibold leading-6 text-white/68"></p>
-                <p id="method-demo-note" class="mt-2 text-xs font-semibold text-white/45" data-i18n="methodDemoNote">演示用示意权重，不是实测可信度。</p>
-              </div>
-              <div class="method-header-actions">
-                <button id="method-copy-all" class="method-copy-all" type="button" data-i18n="methodCopyAll">复制完整方案</button>
-                <div id="method-useful-count" class="pill border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-white">0</div>
-              </div>
-            </div>
-
-            <div class="method-result-grid">
-              <article class="method-result is-hot" data-layer="knowledge">
-                <div>
-                  <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="methodKnowledgeLabel">知识层</div>
-                  <h3 id="method-knowledge-title" class="mt-4 text-xl font-extrabold leading-snug"></h3>
-                  <p id="method-knowledge-copy" class="mt-3 text-sm leading-6"></p>
-                </div>
-                <div>
-                  <div id="method-knowledge-reason" class="method-reason"></div>
-                  <div class="mt-3 method-trust"><span id="method-knowledge-trust"></span></div>
-                  <div class="method-actions">
-                    <button class="method-action" type="button" data-method-action="copy" data-layer="knowledge" data-i18n="methodCopyAction">复制</button>
-                    <button class="method-action" type="button" data-method-action="improve" data-layer="knowledge" data-i18n="methodImproveAction">改进</button>
-                    <button class="method-action" type="button" data-method-action="useful" data-layer="knowledge" data-i18n="methodUsefulAction">有用</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="method-result" data-layer="tool">
-                <div>
-                  <div class="font-mono text-xs font-bold uppercase text-violet-300" data-i18n="methodToolLabel">工具层</div>
-                  <h3 id="method-tool-title" class="mt-4 text-xl font-extrabold leading-snug"></h3>
-                  <p id="method-tool-copy" class="mt-3 text-sm leading-6"></p>
-                </div>
-                <div>
-                  <div id="method-tool-reason" class="method-reason"></div>
-                  <div class="mt-3 method-trust"><span id="method-tool-trust"></span></div>
-                  <div class="method-actions">
-                    <button class="method-action" type="button" data-method-action="copy" data-layer="tool" data-i18n="methodCopyAction">复制</button>
-                    <button class="method-action" type="button" data-method-action="improve" data-layer="tool" data-i18n="methodImproveAction">改进</button>
-                    <button class="method-action" type="button" data-method-action="useful" data-layer="tool" data-i18n="methodUsefulAction">有用</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="method-result" data-layer="case">
-                <div>
-                  <div class="font-mono text-xs font-bold uppercase text-amber-200" data-i18n="methodCaseLabel">案例层</div>
-                  <h3 id="method-case-title" class="mt-4 text-xl font-extrabold leading-snug"></h3>
-                  <p id="method-case-copy" class="mt-3 text-sm leading-6"></p>
-                </div>
-                <div>
-                  <div id="method-case-reason" class="method-reason"></div>
-                  <div class="mt-3 method-trust"><span id="method-case-trust"></span></div>
-                  <div class="method-actions">
-                    <button class="method-action" type="button" data-method-action="copy" data-layer="case" data-i18n="methodCopyAction">复制</button>
-                    <button class="method-action" type="button" data-method-action="improve" data-layer="case" data-i18n="methodImproveAction">改进</button>
-                    <button class="method-action" type="button" data-method-action="useful" data-layer="case" data-i18n="methodUsefulAction">有用</button>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="vaults" class="section section-band">
-      <div class="shell">
-        <div class="mx-auto max-w-3xl text-center reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="vaultsKicker">THREE VAULTS</div>
-          <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="vaultsTitle">三库不是分类，而是一条完整判断链。</h2>
-          <p class="mt-6 text-lg leading-8 text-slate-600" data-i18n="vaultsCopy">
-            知识库回答为什么，工具库说明如何执行，案例库提供可以核对的结果。三者一起，才是一条值得采用的方法。
-          </p>
-        </div>
-
-        <div class="mt-12 grid gap-4 lg:grid-cols-3">
-          <article id="knowledge-vault" class="vault-card card card-hover reveal" data-vault="knowledge">
-            <div class="flex items-start justify-between gap-4">
-              <div class="vault-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 5.8C5 4.8 5.8 4 6.8 4H19v14.2H6.8A1.8 1.8 0 0 0 5 20V5.8Z" stroke="currentColor" stroke-width="1.8" />
-                  <path d="M8 8h8M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                </svg>
-              </div>
-              <span class="font-mono text-xs font-bold text-emerald-700">01</span>
-            </div>
-            <h3 class="mt-6 text-2xl font-extrabold text-slate-950" data-i18n="vaultKnowledgeTitle">知识库</h3>
-            <p class="mt-4 leading-7 text-slate-600" data-i18n="vaultKnowledgeCopy">沉淀认知模型、原理解释、判断框架和边界条件，回答“为什么这样做”。</p>
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="vault-token" data-i18n="vaultKnowledgeTagA">原理</span>
-              <span class="vault-token" data-i18n="vaultKnowledgeTagB">框架</span>
-              <span class="vault-token" data-i18n="vaultKnowledgeTagC">解释器</span>
-            </div>
-            <a class="card-link mt-7" href="./knowledge.html" data-i18n="vaultExploreKnowledge">进入知识库</a>
+        <div class="pieces">
+          <article class="piece">
+            <span class="num">01</span>
+            <h3>工件</h3>
+            <div class="en">artifact</div>
+            <p>可执行的 skill、prompt、工具、工作流，或一条判断标准。</p>
+            <div class="fill" id="fill-artifact">— / — 有工件</div>
           </article>
-
-          <article id="tool-vault" class="vault-card card card-hover reveal" data-vault="tool">
-            <div class="flex items-start justify-between gap-4">
-              <div class="vault-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M7 8.5 12 5l5 3.5v7L12 19l-5-3.5v-7Z" stroke="currentColor" stroke-width="1.8" />
-                  <path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                </svg>
-              </div>
-              <span class="font-mono text-xs font-bold text-violet-700">02</span>
-            </div>
-            <h3 class="mt-6 text-2xl font-extrabold text-slate-950" data-i18n="vaultToolTitle">工具库</h3>
-            <p class="mt-4 leading-7 text-slate-600" data-i18n="vaultToolCopy">组织 Agent、Prompt、自动化流程和工具组合，回答“用什么路径完成”。</p>
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="vault-token" data-i18n="vaultToolTagA">Agent</span>
-              <span class="vault-token" data-i18n="vaultToolTagB">Workflow</span>
-              <span class="vault-token" data-i18n="vaultToolTagC">Sandbox</span>
-            </div>
-            <a class="card-link mt-7" href="./tools.html" data-i18n="vaultExploreTools">进入工具库</a>
+          <article class="piece is-gap">
+            <span class="num">02</span>
+            <h3>契约</h3>
+            <div class="en">contract</div>
+            <p>输入、输出、前置条件、成本、权限、失败模式——什么情况下能用、什么情况下会坏。</p>
+            <div class="fill" id="fill-contract">— / — 有契约</div>
           </article>
-
-          <article id="case-vault" class="vault-card card card-hover reveal" data-vault="case">
-            <div class="flex items-start justify-between gap-4">
-              <div class="vault-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5v-9Z" stroke="currentColor" stroke-width="1.8" />
-                  <path d="m8.5 12 2.1 2.1 4.9-5.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <span class="font-mono text-xs font-bold text-orange-700">03</span>
-            </div>
-            <h3 class="mt-6 text-2xl font-extrabold text-slate-950" data-i18n="vaultCaseTitle">案例库</h3>
-            <p class="mt-4 leading-7 text-slate-600" data-i18n="vaultCaseCopy">保存 Before/After、SOP 复盘和真实验证记录，回答“在哪些场景有效”。</p>
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="vault-token" data-i18n="vaultCaseTagA">SOP</span>
-              <span class="vault-token" data-i18n="vaultCaseTagB">Before/After</span>
-              <span class="vault-token" data-i18n="vaultCaseTagC">证据链</span>
-            </div>
-            <a class="card-link mt-7" href="./cases.html" data-i18n="vaultExploreCases">进入案例库</a>
+          <article class="piece">
+            <span class="num">03</span>
+            <h3>证据</h3>
+            <div class="en">evidence</div>
+            <p>测试、评测、真实使用结果——不是自评，不是投票。</p>
+            <div class="fill" id="fill-evidence">—</div>
+          </article>
+          <article class="piece">
+            <span class="num">04</span>
+            <h3>谱系</h3>
+            <div class="en">lineage</div>
+            <p>从哪来、依赖谁、和谁组合、被谁取代。</p>
+            <div class="fill" id="fill-lineage">— / — 有谱系</div>
+          </article>
+          <article class="piece">
+            <span class="num">05</span>
+            <h3>生命状态</h3>
+            <div class="en">lifecycle</div>
+            <p>candidate → validated → deprecated → retired。会死，才有选择。</p>
+            <div class="fill" id="fill-lifecycle">— / — 有版本</div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="co-create" class="section section-band">
-      <div class="shell">
-        <div class="grid items-end gap-6 lg:grid-cols-[0.82fr_1.18fr]">
-          <div class="reveal">
-            <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="cocreateKicker">EVIDENCE LOOP</div>
-            <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="cocreateTitle">当前是只读目录：每条方法都标注了它被验证到什么程度。</h2>
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-id">02 / 目录</span>
+            <h2>35 条能力单元，<br />一份只读快照。</h2>
           </div>
-          <p class="reveal text-lg leading-8 text-slate-600" data-i18n="cocreateCopy">
-            这里只展示已沉淀的方法与它们的验证状态。贡献、验证、分叉与合并属于后续阶段，需要先接入可写入的存储。
-          </p>
+          <p>每条都标着它被验证到哪一步。点开任意一条，看它的五件套：什么已填写，什么还是空的。</p>
         </div>
-
-        <div class="flow-grid mt-12">
-          <article class="flow-step card-hover reveal">
-            <div class="flow-index">01</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowContributeTitle">沉淀实践</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowContributeCopy">把真实问题、过程、工具和结果结构化记录下来。</p>
-          </article>
-          <article class="flow-step card-hover reveal">
-            <div class="flow-index">02</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowStructureTitle">结构化入库</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowStructureCopy">归入知识、工具或案例，并补齐标签和来源。</p>
-          </article>
-          <article class="flow-step card-hover reveal">
-            <div class="flow-index">03</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowValidateTitle">标注验证状态</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowValidateCopy">如实说明是作者自验，还是经过外部复跑。</p>
-          </article>
-          <article class="flow-step card-hover reveal">
-            <div class="flow-index">04</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowForkTitle">分叉改进</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowForkCopy">面向不同角色、行业和语境生成适配版本。</p>
-          </article>
-          <article class="flow-step card-hover reveal">
-            <div class="flow-index">05</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-950" data-i18n="flowMergeTitle">合并标准</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="flowMergeCopy">被反复验证的分支回流为新的公共标准。</p>
-          </article>
+        <div class="catalog-bar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="catalog-search" type="search" placeholder="搜索名称、摘要、标签…" aria-label="搜索能力单元" autocomplete="off" />
+          </label>
+          <select id="catalog-kind" class="kind-select" aria-label="按类型筛选">
+            <option value="all">全部类型</option>
+            <option value="knowledge">知识 knowledge</option>
+            <option value="tool">工具 tool</option>
+            <option value="primitive">原子 primitive</option>
+            <option value="case">案例 case</option>
+          </select>
         </div>
-
-        <div class="mt-10 text-center reveal">
-          <a class="btn btn-primary px-6" href="./community.html" data-i18n="cocreateCta">查看等待验证的方法</a>
+        <div class="chips" role="group" aria-label="按验证状态筛选">
+          <button type="button" class="chip is-on" data-status-chip="all">全部 <b id="chip-all">—</b></button>
+          <button type="button" class="chip" data-status-chip="self-validated">作者自验 <b id="chip-self">—</b></button>
+          <button type="button" class="chip" data-status-chip="verified">已验证 <b id="chip-verified">—</b></button>
+          <button type="button" class="chip" data-status-chip="unverified">未验证 <b id="chip-unverified">—</b></button>
         </div>
+        <p class="catalog-count" id="catalog-count">目录加载中…</p>
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <p class="catalog-empty" id="catalog-empty" hidden>没有匹配的能力单元。</p>
       </div>
     </section>
 
-    <section id="live-vaults" class="section">
-      <div class="shell">
-        <div class="grid items-end gap-6 lg:grid-cols-[0.82fr_1.18fr]">
-          <div class="reveal">
-            <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="liveVaultsKicker">LIVE VAULTS</div>
-            <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="liveVaultsTitle">先看真实条目，再决定是否采用。</h2>
+    <section class="section" id="status">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-id">03 / 现状</span>
+            <h2>此刻，什么是真的。</h2>
           </div>
-          <p class="reveal text-lg leading-8 text-slate-600" data-i18n="liveVaultsCopy">
-            这里直接读取已发布的知识、工具和案例条目，并保留来源、可信度与适用场景。
-          </p>
+          <p>不把“会进化的系统”当作已经拥有的能力。以下逐条可核。</p>
         </div>
-
-        <div id="live-vault-grid" class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
-          <div class="live-vault-empty card" data-i18n="liveVaultsLoading">正在读取实时三库内容...</div>
+        <div class="truth">
+          <div class="truth-col yes">
+            <h3>已成立</h3>
+            <ul>
+              <li>35 条能力单元同源于 <code>data/catalog.local.json</code>（由 <code>data/db.json</code> 与 compute-recycling 可见层确定性生成）。</li>
+              <li>五件套结构已写进每条能力单元；缺的字段为 <code>null</code> / <code>[]</code>。</li>
+              <li>结构化检索在 35 条上 MRR 0.9583 / P@1 0.9167 / Recall@3 1.0。</li>
+              <li>只读 API：health / vaults / search / catalog / reuse-events。</li>
+              <li>编造的「可信度 %」已移除，改为三档验证状态：作者自验 · 已验证 · 未验证。</li>
+            </ul>
+          </div>
+          <div class="truth-col no">
+            <h3>还没成立</h3>
+            <ul>
+              <li><strong>契约</strong> inputs / outputs / requirements：0 / 35。</li>
+              <li><strong>复用事件</strong> 0 条：<code>REUSE_EVENTS</code> KV 未绑定，<code>/api/reuse-events</code> 返回 503，不假装写入。</li>
+              <li>没有外部独立复跑：verified 只是 compute-recycling 的策划复核（review-only）。</li>
+              <li><strong>关系</strong> relationships 0 / 35；组合增益、资产半衰期只有定义。</li>
+            </ul>
+          </div>
         </div>
+        <p class="truth-note">数字来自 <code>npm run units:audit</code> 与线上 API 实测（2026-12-17）。每次改动目录后请重跑审计。</p>
       </div>
     </section>
 
-    <section id="dispatch" class="section">
-      <div class="shell grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr]">
-        <div class="reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="dispatchKicker">CROSS-VAULT RAG</div>
-          <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="dispatchTitle">一次查询，同时得到解释、路径和证据。</h2>
-          <p class="mt-6 text-lg leading-8 text-slate-600" data-i18n="dispatchCopy">
-            跨库查找不只匹配关键词。它会取回判断框架、执行步骤和真实案例，再组合成一条可核对的建议。
-          </p>
-          <div class="mt-8 grid gap-3">
-            <button class="scenario-btn is-active px-4 text-left" type="button" data-scenario="marketing" data-i18n="scenarioMarketing">跨境营销团队要用 AI 重做本地化 SOP</button>
-            <button class="scenario-btn px-4 text-left" type="button" data-scenario="education" data-i18n="scenarioEducation">培训机构要为老师建立 AI 助教工作流</button>
-            <button class="scenario-btn px-4 text-left" type="button" data-scenario="support" data-i18n="scenarioSupport">客服团队要把高频问题变成自动化案例库</button>
+    <section class="section" id="docs">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-id">04 / 依据</span>
+            <h2>每一句判断，<br />都有一页依据。</h2>
           </div>
+          <p>文档随仓库演进。口径只有一套：能力单元五件套。</p>
         </div>
-
-        <div id="dispatch-console" class="dispatch-console p-5 sm:p-7 reveal">
-          <div class="relative z-10">
-            <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-start">
-              <div>
-                <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="dispatchConsoleLabel">AI Dispatch Console</div>
-                <h3 id="dispatch-query" class="mt-2 text-2xl font-extrabold">跨境营销团队要用 AI 重做本地化 SOP</h3>
-              </div>
-              <button id="dispatch-run" class="btn bg-white px-4 text-sm text-slate-950 hover:bg-amber-50" type="button" data-i18n="dispatchRun">开始查找</button>
-            </div>
-
-            <div class="mt-5 flex flex-wrap gap-2">
-              <span class="dispatch-chip is-active" data-route="knowledge" data-i18n="routeKnowledge">Knowledge Vault</span>
-              <span class="dispatch-chip" data-route="tool" data-i18n="routeTool">Tools Vault</span>
-              <span class="dispatch-chip" data-route="case" data-i18n="routeCase">Cases Vault</span>
-            </div>
-
-            <div class="mt-5 rounded-lg border border-white/10 bg-white/8 p-4">
-              <div class="font-mono text-xs font-bold uppercase text-white/45" data-i18n="dispatchSynthesisLabel">Synthesis</div>
-              <p id="dispatch-synthesis" class="mt-3 min-h-16 text-sm leading-7 text-white/72">
-                先用本地化决策框架确定市场变量，再选择翻译评审 Agent 和素材复用工作流，最后参考拉美市场 SOP 的验证记录。
-              </p>
-            </div>
-
-            <div class="mt-5 grid gap-3 lg:grid-cols-3">
-              <article class="result-card is-hot" data-result="knowledge">
-                <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="resultKnowledgeLabel">Knowledge</div>
-                <h4 id="result-knowledge-title" class="mt-3 font-extrabold">本地化判断框架</h4>
-                <p id="result-knowledge-copy" class="mt-3 text-sm leading-6 text-white/60">拆分语言、文化、渠道和合规四类变量。</p>
-                <div class="confidence-track mt-4">
-                  <div id="result-knowledge-confidence" class="confidence-fill" style="width: 91%"></div>
-                </div>
-              </article>
-              <article class="result-card" data-result="tool">
-                <div class="font-mono text-xs font-bold uppercase text-violet-300" data-i18n="resultToolLabel">Tool</div>
-                <h4 id="result-tool-title" class="mt-3 font-extrabold">翻译评审 Agent 链</h4>
-                <p id="result-tool-copy" class="mt-3 text-sm leading-6 text-white/60">生成、校验、风格统一、风险标注四步联动。</p>
-                <div class="confidence-track mt-4">
-                  <div id="result-tool-confidence" class="confidence-fill" style="width: 86%"></div>
-                </div>
-              </article>
-              <article class="result-card" data-result="case">
-                <div class="font-mono text-xs font-bold uppercase text-amber-200" data-i18n="resultCaseLabel">Case</div>
-                <h4 id="result-case-title" class="mt-3 font-extrabold">拉美素材复用案例</h4>
-                <p id="result-case-copy" class="mt-3 text-sm leading-6 text-white/60">复用 37 条广告素材，验证点击率提升。</p>
-                <div class="confidence-track mt-4">
-                  <div id="result-case-confidence" class="confidence-fill" style="width: 83%"></div>
-                </div>
-              </article>
-            </div>
-
-            <p class="mt-3 text-xs font-semibold text-white/45" data-i18n="dispatchDemoNote">演示用示意条，不是实测可信度。</p>
-
-            <div id="dispatch-status" class="mt-5 min-h-6 text-center text-sm font-semibold text-white/56" data-i18n="dispatchIdle">等待调度信号</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="evolution" class="section section-band">
-      <div class="shell">
-        <div class="mx-auto max-w-3xl text-center reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="evolutionKicker">PLANNED MECHANISM</div>
-          <h2 class="text-4xl text-slate-950 sm:text-5xl" data-i18n="evolutionTitle">以下机制属于后续阶段，当前站点尚未实现。</h2>
-          <p class="mt-5 text-lg leading-8 text-slate-600" data-i18n="evolutionCopy">验证、分叉、合并、争议和衰减需要一个可写入的存储与身份体系。当前版本是只读目录，因此这些信号不会产生任何数据。</p>
-        </div>
-
-        <div class="evolution-loop mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          <article class="signal-card card card-hover reveal">
-            <div class="font-mono text-xs font-bold text-emerald-700">VALIDATE</div>
-            <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalValidateTitle">真实验证</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalValidateCopy">把结果、场景和置信度变成可追踪证据。（未实现）</p>
-            <div class="signal-track mt-5"><div class="signal-fill" style="width: 88%"></div></div>
-          </article>
-          <article class="signal-card card card-hover reveal">
-            <div class="font-mono text-xs font-bold text-blue-700">FORK</div>
-            <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalForkTitle">场景分叉</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalForkCopy">让不同职业和行业产生自己的适配版本。（未实现）</p>
-            <div class="signal-track mt-5"><div class="signal-fill" style="width: 74%"></div></div>
-          </article>
-          <article class="signal-card card card-hover reveal">
-            <div class="font-mono text-xs font-bold text-violet-700">REPUTATION</div>
-            <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalReputationTitle">信誉加权</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalReputationCopy">高质量贡献者的验证会获得更高权重。（未实现）</p>
-            <div class="signal-track mt-5"><div class="signal-fill" style="width: 81%"></div></div>
-          </article>
-          <article class="signal-card card card-hover reveal">
-            <div class="font-mono text-xs font-bold text-orange-700">DECAY</div>
-            <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalDecayTitle">衰减校准</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalDecayCopy">过时实践会自然降权，避免旧经验占据推荐位。（未实现）</p>
-            <div class="signal-track mt-5"><div class="signal-fill" style="width: 63%"></div></div>
-          </article>
-          <article class="signal-card card card-hover is-gold reveal">
-            <div class="font-mono text-xs font-bold text-amber-700">MERGE</div>
-            <h3 class="mt-4 text-lg font-extrabold text-slate-950" data-i18n="signalMergeTitle">涌现合并</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="signalMergeCopy">当分支超过阈值，它会成为新的公共标准。（未实现）</p>
-            <div class="signal-track mt-5"><div class="signal-fill" style="width: 96%"></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="demo" class="section section-band">
-      <div class="shell grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-        <div class="reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="demoKicker">UI PROTOTYPE</div>
-          <h2 class="text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="demoTitle">这是界面示意，不会产生任何数据。</h2>
-          <p class="mt-6 text-lg leading-8 text-slate-600" data-i18n="demoCopy">
-            当前站点是只读的：这个演示只在浏览器里播放一段动画，不提交信号、不写数据库，也不代表任何真实结果。
-          </p>
-          <div class="mt-8 grid gap-3 sm:grid-cols-2">
-            <div class="card p-5">
-              <div class="font-mono text-sm font-bold text-emerald-700">+25.5</div>
-              <div class="mt-2 text-sm font-semibold text-slate-600" data-i18n="demoSignal">示例信号增量</div>
-            </div>
-            <div class="card p-5">
-              <div class="font-mono text-sm font-bold text-blue-700">100</div>
-              <div class="mt-2 text-sm font-semibold text-slate-600" data-i18n="demoThreshold">示例阈值</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="demo-workbench" class="workbench p-5 sm:p-7 reveal">
-          <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
-            <div>
-              <div class="font-mono text-xs font-bold uppercase text-emerald-300" data-i18n="consoleLabel">Active Node</div>
-              <h3 class="mt-2 text-2xl font-extrabold" data-i18n="consoleTitle">跨境营销 SOP</h3>
-            </div>
-            <div class="pill border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-white" data-i18n="consoleStatus">Mock-up</div>
-          </div>
-
-          <div class="mt-7 grid gap-4 sm:grid-cols-[0.9fr_1.1fr]">
-            <div id="weight-panel" class="console-row p-5">
-              <div class="text-sm font-semibold text-white/62" data-i18n="currentWeight">当前权重</div>
-              <div class="mt-3 font-mono text-5xl font-bold text-white"><span id="weight-value">72.0</span></div>
-              <div class="progress-track mt-5">
-                <div id="weight-fill" class="progress-fill"></div>
-              </div>
-              <div class="mt-3 text-xs font-semibold text-white/52" data-i18n="weightHint">示例阈值 100</div>
-            </div>
-
-            <div class="grid gap-3">
-              <div class="console-row p-4">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <div class="font-bold" data-i18n="trunkTitle">V1.0 主干</div>
-                    <div class="mt-1 text-sm text-white/55" data-i18n="trunkCopy">基础翻译 Prompt</div>
-                  </div>
-                  <div class="font-mono text-xs font-bold text-emerald-300">stable</div>
-                </div>
-              </div>
-              <div id="branch-row" class="console-row p-4 transition">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <div id="branch-title" class="font-bold" data-i18n="branchTitle">V1.1 拉美分支（示意）</div>
-                    <div id="branch-copy" class="mt-1 text-sm text-white/55" data-i18n="branchCopy">示意数据，未提交</div>
-                  </div>
-                  <div id="branch-state" class="font-mono text-xs font-bold text-amber-200">pending</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button id="validate-btn" type="button" class="btn mt-5 w-full bg-white px-6 text-slate-950 hover:bg-emerald-50">
-            <span data-i18n="validateButton">播放示意动画</span>
-          </button>
-          <div id="demo-status" class="mt-4 min-h-6 text-center text-sm font-semibold text-white/62" data-i18n="statusIdle">示意动画待播放</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="join" class="section section-band">
-      <div class="shell">
-        <div class="cta-panel reveal">
-          <div class="pill mb-5 inline-flex px-3 py-1.5 text-xs font-bold text-slate-600" data-i18n="finalCtaKicker">JOIN THE BANK</div>
-          <h2 class="mx-auto max-w-4xl text-4xl leading-tight text-slate-950 sm:text-5xl" data-i18n="finalCtaTitle">找到一个方法，先看它的验证状态。</h2>
-          <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600" data-i18n="finalCtaCopy">
-            当前站点是只读目录。每条方法都标注了验证状态，方便你判断证据强度后再决定是否采用。
-          </p>
-          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a class="btn btn-primary w-full px-6 sm:w-auto" href="#method-finder" data-i18n="finalCtaPrimary">查找可用方法</a>
-            <a class="btn btn-secondary w-full px-6 sm:w-auto" href="./community.html" data-i18n="finalCtaSecondary">查看等待验证的方法</a>
-          </div>
+        <div class="doc-links">
+          <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/SEDIMENTATION.md">
+            <span class="t">沉淀形态 · Sedimentation</span>
+            <span class="d">AI 智能为何沉淀为能力单元；五件套定义与现状对照。</span>
+            <span class="f">docs/SEDIMENTATION.md</span>
+          </a>
+          <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/POSITIONING.md">
+            <span class="t">定位 · Positioning</span>
+            <span class="d">是什么、不是什么；与 compute-recycling 的分工与数据流。</span>
+            <span class="f">docs/POSITIONING.md</span>
+          </a>
+          <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/REVIEW-2026-12-17.md">
+            <span class="t">评审与重构</span>
+            <span class="d">全面评审：事实基线、问题清单、重构决策、验证与未决项。</span>
+            <span class="f">docs/REVIEW-2026-12-17.md</span>
+          </a>
+          <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/RETRIEVAL_BENCHMARK.md">
+            <span class="t">检索基准</span>
+            <span class="d">literal 0 → structured MRR 0.9583；9/35 条下结果一致。</span>
+            <span class="f">docs/RETRIEVAL_BENCHMARK.md</span>
+          </a>
+          <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/ASSET-STANDARD.md">
+            <span class="t">资产标准</span>
+            <span class="d">capability-manifest 1.1 字段收敛与分层导入规则。</span>
+            <span class="f">docs/ASSET-STANDARD.md</span>
+          </a>
+          <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank">
+            <span class="t">仓库 · GitHub</span>
+            <span class="d">代码、测试、数据与完整文档。</span>
+            <span class="f">Greatbeing/AI-Knowledge-Bank</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-900/10 py-10">
-    <div class="shell flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-      <div>
-        <div class="flex items-center gap-3">
-          <img class="brand-mark" src="./assets/brand/akb-love-logo.svg" alt="AI Knowledge Bank logo" />
-          <span class="font-extrabold">AI Knowledge Bank</span>
-        </div>
-        <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500" data-i18n="footerCopy">AI 时代的公共知识银行 · 当前为只读目录。</p>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-brand">
+        <img src="./assets/brand/akb-love-logo.svg" alt="" />
+        <span>AI Knowledge Bank</span>
       </div>
-      <div class="flex gap-4 text-sm font-bold text-slate-600">
-        <a class="nav-link" href="./portfolio.html">个人作品</a>
-        <a class="nav-link" href="https://greatbeing.github.io/AI-Knowledge-Bank/">GitHub Pages</a>
-        <a class="nav-link" href="https://aiknowledgebank.pages.dev">Cloudflare</a>
-        <a class="nav-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank">GitHub</a>
-      </div>
+      <nav class="foot-links" aria-label="页脚链接">
+        <a href="./portfolio.html">个人作品</a>
+        <a href="https://github.com/Greatbeing/AI-Knowledge-Bank">GitHub</a>
+        <a href="https://aiknowledgebank.pages.dev/api/health">API health</a>
+      </nav>
+      <p class="foot-note">只读快照 · 能力单元目录 · 缺失的字段如实为空 · MIT</p>
     </div>
   </footer>
 
-  <script>
-    const translations = {
-      zh: {
-        pageTitle: 'AI Knowledge Bank｜可验证、可复用的 AI 能力网络',
-        pageDescription: '发现经过实践验证的 AI 方法、执行工作流与真实案例，并查看每条方法的验证状态。',
-        navKnowledge: '知识库',
-        navTools: '工具库',
-        navCases: '案例库',
-        navCommunity: '社区',
-        navMore: '更多',
-        searchLabel: '搜索',
-        startLearning: '找方法',
-        searchPanelLabel: 'Search AI Knowledge Bank',
-        searchClose: '关闭',
-        apiChecking: '后端连接检查中',
-        apiConnected: '后端已连接',
-        apiDemoMode: '演示数据模式',
-        apiOffline: '后端暂不可用',
-        searchPlaceholder: '搜索知识库、工具库、案例库或社区内容',
-        searchEmpty: '没有找到匹配结果',
-        searchSourceFallback: '示例',
-        searchKnowledgeTitle: '知识库',
-        searchKnowledgeCopy: '认知模型、原理解释和判断框架',
-        searchToolTitle: '工具库',
-        searchToolCopy: 'Agent、Prompt、自动化流程和沙盒',
-        searchCaseTitle: '案例库',
-        searchCaseCopy: 'Before/After、SOP 复盘和验证证据',
-        searchCommunityTitle: '社区',
-        searchCommunityCopy: '等待更多证据的方法',
-        moreMethod: '找可用方法',
-        moreVaults: '查看真实条目',
-        moreDispatch: '开始跨库查找',
-        moreValidation: '验证演示',
-        moreGithub: 'GitHub 仓库',
-        eyebrow: '经真实使用不断验证的 AI 方法',
-        heroTitle: '把有效的 AI 实践，沉淀为可验证、可复用的公共能力。',
-        heroCopy: '从原理、执行路径和真实案例中找到方法，并查看每条方法的验证状态。',
-        heroQuickKicker: '从一个真实问题开始',
-        heroQuickTitle: '先定义问题，再组合方法',
-        heroQuickCopy: '输入目标，系统将关联解释框架、执行路径与真实案例。',
-        heroQuickLabel: '你想用 AI 解决什么问题？',
-        heroQuickPlaceholder: '例如：用 AI 提高客服回复效率',
-        heroQuickRun: '预览三层方法',
-        heroQuickHint: '先看原理，再执行验证；结果可追溯，经验可复用。',
-        primaryCta: '查找可用方法',
-        secondaryCta: '查看等待验证的方法',
-        metricNodes: '知识条目',
-        metricForks: '工具方法',
-        metricValidations: '案例条目',
-        metricsNote: '仅统计已发布的真实数据；演示内容不计入统计。',
-        methodKicker: '方法预览',
-        methodTitle: '从一个问题，看到方法的完整结构。',
-        methodCopy: '这是一个引导式预览：知识层解释为什么，工具层给出执行路径，案例层说明它曾在哪些条件下有效。',
-        methodInputLabel: '你的 AI 任务',
-        methodPlaceholder: '例如：我想用 AI 把团队的客户反馈整理成可复用 SOP',
-        methodScenarioLabel: '选择一个常见场景',
-        methodScenarioMarketing: '跨境营销 SOP',
-        methodScenarioEducation: '教师 AI 助教工作流',
-        methodScenarioSupport: '客服 FAQ 自动化',
-        methodRun: '预览三层方法',
-        methodStatusReady: '选择场景或输入问题，查看三层方法。',
-        methodStatusRunning: '正在组合知识、工具和案例...',
-        methodStatusGenerated: '三层方法已就绪：先理解，再执行，最后用案例校验。',
-        methodStatusCopied: '已复制，可直接拿去改写或执行。',
-        methodStatusImproved: '已改进为更具体的版本。',
-        methodStatusUseful: '已记录为有用反馈，会进入社区演化信号。',
-        methodOutputLabel: 'Three-layer answer',
-        methodKnowledgeLabel: '知识层',
-        methodToolLabel: '工具层',
-        methodCaseLabel: '案例层',
-        methodCopyAction: '复制',
-        methodCopyAll: '复制完整方案',
-        methodImproveAction: '改进',
-        methodUsefulAction: '有用',
-        methodTrust: '演示权重',
-        methodDemoNote: '这里的百分比是演示用的示意权重，不是实测可信度。',
-        methodUsefulCount: '有用反馈',
-        methodCustomPrefix: '针对你输入的问题，建议先把目标、边界和可验证结果写清楚，再调用三库组合出可执行路径：',
-        methodCustomKnowledgeTitle: '目标与边界判断框架',
-        methodCustomKnowledgeCopy: '先把任务拆成目标、输入、约束、成功标准四项，避免 AI 只生成看似完整但无法落地的答案。',
-        methodCustomKnowledgeReason: '知识层负责把问题说清楚，让后续工具路径有明确判断标准。',
-        methodCustomKnowledgeImproved: '为这个问题写出目标用户、输入来源、不可触碰边界、验收指标和人工复核点，再交给 AI 执行。',
-        methodCustomToolTitle: '三步执行工作流',
-        methodCustomToolCopy: '用“信息整理 -> 方案生成 -> 人工复核”的工作流，把输入转成可复制、可修改、可追踪的结果。',
-        methodCustomToolReason: '工具层负责把想法变成可重复执行的流程，而不是一次性的 Prompt。',
-        methodCustomToolImproved: '建立一个固定模板：收集原始材料，生成结构化初稿，输出检查清单，最后沉淀为团队 SOP。',
-        methodCustomCaseTitle: '小范围验证案例',
-        methodCustomCaseCopy: '先选择一个真实场景试运行，记录节省时间、返工次数和结果采用率，再决定是否扩大使用。',
-        methodCustomCaseReason: '案例层用真实反馈判断方法是否值得复用。',
-        methodCustomCaseImproved: '用 3 到 5 个真实样本做 A/B 验证，比较人工处理和 AI 辅助后的时间、质量和复用率。',
-        vaultsKicker: 'THREE VAULTS',
-        vaultsTitle: '三库不是分类，而是一条完整判断链。',
-        vaultsCopy: '知识库回答为什么，工具库说明如何执行，案例库提供可以核对的结果。三者一起，才是一条值得采用的方法。',
-        vaultKnowledgeTitle: '知识库',
-        vaultKnowledgeCopy: '沉淀认知模型、原理解释、判断框架和边界条件，回答“为什么这样做”。',
-        vaultKnowledgeTagA: '原理',
-        vaultKnowledgeTagB: '框架',
-        vaultKnowledgeTagC: '解释器',
-        vaultExploreKnowledge: '进入知识库',
-        vaultToolTitle: '工具库',
-        vaultToolCopy: '组织 Agent、Prompt、自动化流程和工具组合，回答“用什么路径完成”。',
-        vaultToolTagA: 'Agent',
-        vaultToolTagB: 'Workflow',
-        vaultToolTagC: 'Sandbox',
-        vaultExploreTools: '进入工具库',
-        vaultCaseTitle: '案例库',
-        vaultCaseCopy: '保存 Before/After、SOP 复盘和真实验证记录，回答“在哪些场景有效”。',
-        vaultCaseTagA: 'SOP',
-        vaultCaseTagB: 'Before/After',
-        vaultCaseTagC: '证据链',
-        vaultExploreCases: '进入案例库',
-        cocreateKicker: 'EVIDENCE LOOP',
-        cocreateTitle: '当前是只读目录：每条方法都标注了它被验证到什么程度。',
-        cocreateCopy: '这里只展示已沉淀的方法与它们的验证状态。贡献、验证、分叉与合并属于后续阶段，需要先接入可写入的存储。',
-        flowContributeTitle: '沉淀实践',
-        flowContributeCopy: '把真实问题、过程、工具和结果结构化记录下来。',
-        flowStructureTitle: '结构化入库',
-        flowStructureCopy: '归入知识、工具或案例，并补齐标签和来源。',
-        flowValidateTitle: '标注验证状态',
-        flowValidateCopy: '如实说明是作者自验，还是经过外部复跑。',
-        flowForkTitle: '分叉改进',
-        flowForkCopy: '面向不同角色、行业和语境生成适配版本。',
-        flowMergeTitle: '合并标准',
-        flowMergeCopy: '被反复验证的分支回流为新的公共标准。',
-        cocreateCta: '查看等待验证的方法',
-        liveVaultsKicker: 'LIVE VAULTS',
-        liveVaultsTitle: '先看真实条目，再决定是否采用。',
-        liveVaultsCopy: '这里直接读取已发布的知识、工具和案例条目，并保留来源、验证状态与适用场景。',
-        liveVaultsLoading: '正在读取实时三库内容...',
-        liveVaultsEmpty: '暂时没有可展示的实时条目',
-        liveVaultsSource: '实时数据',
-        liveVaultsTrust: '可信度',
-        liveVaultsKnowledge: '知识库',
-        liveVaultsTool: '工具库',
-        liveVaultsCase: '案例库',
-        dispatchKicker: '跨库查找',
-        dispatchTitle: '一次查询，同时得到解释、路径和证据。',
-        dispatchCopy: '跨库查找不只匹配关键词。它会取回判断框架、执行步骤和真实案例，再组合成一条可核对的建议。',
-        scenarioMarketing: '跨境营销团队要用 AI 重做本地化 SOP',
-        scenarioEducation: '培训机构要为老师建立 AI 助教工作流',
-        scenarioSupport: '客服团队要把高频问题变成自动化案例库',
-        dispatchConsoleLabel: 'AI Dispatch Console',
-        dispatchRun: '开始查找',
-        routeKnowledge: 'Knowledge Vault',
-        routeTool: 'Tools Vault',
-        routeCase: 'Cases Vault',
-        dispatchSynthesisLabel: 'Synthesis',
-        resultKnowledgeLabel: 'Knowledge',
-        resultToolLabel: 'Tool',
-        resultCaseLabel: 'Case',
-        dispatchIdle: '等待调度信号',
-        dispatchDemoNote: '结果卡中的条形为演示示意，不是实测可信度；接口返回真实分数时才会替换。',
-        dispatchRunning: '正在跨三库检索与重排...',
-        dispatchComplete: '调度完成：已组合知识、工具和案例证据',
-        evolutionKicker: 'PLANNED MECHANISM',
-        evolutionTitle: '以下机制属于后续阶段，当前站点尚未实现。',
-        evolutionCopy: '验证、分叉、合并、争议和衰减需要一个可写入的存储与身份体系。当前版本是只读目录，因此这些信号不会产生任何数据。',
-        signalValidateTitle: '真实验证',
-        signalValidateCopy: '把结果、场景和置信度变成可追踪证据。（未实现）',
-        signalForkTitle: '场景分叉',
-        signalForkCopy: '让不同职业和行业产生自己的适配版本。（未实现）',
-        signalReputationTitle: '信誉加权',
-        signalReputationCopy: '高质量贡献者的验证会获得更高权重。（未实现）',
-        signalDecayTitle: '衰减校准',
-        signalDecayCopy: '过时实践会自然降权，避免旧经验占据推荐位。（未实现）',
-        signalMergeTitle: '涌现合并',
-        signalMergeCopy: '当分支超过阈值，它会成为新的公共标准。（未实现）',
-        demoKicker: 'UI PROTOTYPE',
-        demoTitle: '这是界面示意，不会产生任何数据。',
-        demoCopy: '当前站点是只读的：这个演示只在浏览器里播放一段动画，不提交信号、不写数据库，也不代表任何真实结果。',
-        demoSignal: '示例信号增量',
-        demoThreshold: '示例阈值',
-        consoleLabel: 'Active Node',
-        consoleTitle: '跨境营销 SOP',
-        consoleStatus: 'Mock-up',
-        currentWeight: '当前权重',
-        weightHint: '示例阈值 100',
-        trunkTitle: 'V1.0 主干',
-        trunkCopy: '基础翻译 Prompt',
-        branchTitle: 'V1.1 拉美分支（示意）',
-        branchCopy: '示意数据，未提交',
-        validateButton: '播放示意动画',
-        statusIdle: '示意动画待播放',
-        statusRunning: '正在播放示意动画...',
-        statusMerged: '动画结束：未提交任何数据',
-        validateComplete: '动画已完成',
-        branchMerged: 'V2.0 新主干（示意）',
-        branchMergedCopy: '仅界面示意',
-        branchStateMerged: 'demo',
-        finalCtaKicker: 'JOIN THE BANK',
-        finalCtaTitle: '找到一个方法，先看它的验证状态。',
-        finalCtaCopy: '当前站点是只读目录。每条方法都标注了验证状态，方便你判断证据强度后再决定是否采用。',
-        finalCtaPrimary: '查找可用方法',
-        finalCtaSecondary: '查看等待验证的方法',
-        footerCopy: 'AI 时代的公共知识银行 · 当前为只读目录。',
-        toggle: 'EN'
-      },
-      en: {
-        pageTitle: 'AI Knowledge Bank | Verified AI capabilities, workflows & evidence',
-        pageDescription: 'Discover verified AI methods, reusable workflows, and real-world evidence, and check the validation status of each method.',
-        navKnowledge: 'Knowledge',
-        navTools: 'Tools',
-        navCases: 'Cases',
-        navCommunity: 'Community',
-        navMore: 'More',
-        searchLabel: 'Search',
-        startLearning: 'Find',
-        searchPanelLabel: 'Search AI Knowledge Bank',
-        searchClose: 'Close',
-        apiChecking: 'Checking backend connection',
-        apiConnected: 'Backend connected',
-        apiDemoMode: 'Demo data mode',
-        apiOffline: 'Backend unavailable',
-        searchPlaceholder: 'Search knowledge, tools, cases, or community signals',
-        searchEmpty: 'No matching result yet',
-        searchSourceFallback: '示例',
-        searchKnowledgeTitle: 'Knowledge Vault',
-        searchKnowledgeCopy: 'Cognitive models, principles, and decision frames',
-        searchToolTitle: 'Tools Vault',
-        searchToolCopy: 'Agents, prompts, automation workflows, and sandbox routes',
-        searchCaseTitle: 'Cases Vault',
-        searchCaseCopy: 'Before/After records, SOP reviews, and validation evidence',
-        searchCommunityTitle: 'Community',
-        searchCommunityCopy: 'Methods awaiting more evidence',
-        moreMethod: 'Find a tested method',
-        moreVaults: 'View live entries',
-        moreDispatch: 'Start a cross-vault search',
-        moreValidation: 'Validation Demo',
-        moreGithub: 'GitHub Repository',
-        eyebrow: 'AI methods improved through real use',
-        heroTitle: 'Turn effective AI practice into verified, reusable capabilities.',
-        heroCopy: 'Discover the reasoning, workflows, and real-world evidence behind a method, and check its validation status.',
-        heroQuickKicker: 'Start with a real problem',
-        heroQuickTitle: 'Start with the problem, not the tool.',
-        heroQuickCopy: 'Describe your goal to connect the right principles, execution paths, and real-world cases.',
-        heroQuickLabel: 'What do you want AI to solve?',
-        heroQuickPlaceholder: 'Example: use AI to improve support replies',
-        heroQuickRun: 'Preview three layers',
-        heroQuickHint: 'Understand the reasoning. Follow the workflow. Validate with evidence.',
-        primaryCta: 'Explore methods',
-        secondaryCta: 'See methods awaiting evidence',
-        metricNodes: 'Knowledge entries',
-        metricForks: 'Tool methods',
-        metricValidations: 'Case entries',
-        metricsNote: 'Counts include published live records only; demo entries are excluded.',
-        methodKicker: 'Method preview',
-        methodTitle: 'See the full structure of a method from one problem.',
-        methodCopy: 'This guided preview explains why through knowledge, shows how through tools, and grounds the route in case evidence.',
-        methodInputLabel: 'Your AI task',
-        methodPlaceholder: 'Example: I want AI to turn customer feedback into reusable team SOPs',
-        methodScenarioLabel: 'Choose a common scenario',
-        methodScenarioMarketing: 'Cross-border marketing SOP',
-        methodScenarioEducation: 'Teacher AI assistant workflow',
-        methodScenarioSupport: 'Support FAQ automation',
-        methodRun: 'Preview three layers',
-        methodStatusReady: 'Choose a scenario or enter a problem to view the three layers.',
-        methodStatusRunning: 'Combining knowledge, tools, and cases...',
-        methodStatusGenerated: 'Three layers ready: understand first, execute next, validate with cases.',
-        methodStatusCopied: 'Copied. You can adapt or run it directly.',
-        methodStatusImproved: 'Improved into a more specific version.',
-        methodStatusUseful: 'Useful feedback recorded as a community evolution signal.',
-        methodOutputLabel: 'Three-layer answer',
-        methodKnowledgeLabel: 'Knowledge layer',
-        methodToolLabel: 'Tool layer',
-        methodCaseLabel: 'Case layer',
-        methodCopyAction: 'Copy',
-        methodCopyAll: 'Copy full method',
-        methodImproveAction: 'Improve',
-        methodUsefulAction: 'Useful',
-        methodTrust: 'Demo weight',
-        methodDemoNote: 'These percentages are illustrative demo weights, not measured confidence.',
-        methodUsefulCount: 'useful',
-        methodCustomPrefix: 'For your question, first define the goal, boundaries, and proof of success, then combine the three vaults into an executable path:',
-        methodCustomKnowledgeTitle: 'Goal and Boundary Frame',
-        methodCustomKnowledgeCopy: 'Break the task into goal, input, constraints, and success criteria so AI does not produce polished but unusable output.',
-        methodCustomKnowledgeReason: 'The knowledge layer clarifies the problem before any workflow is executed.',
-        methodCustomKnowledgeImproved: 'Write the target user, input source, hard boundaries, acceptance metrics, and human review points before sending the task to AI.',
-        methodCustomToolTitle: 'Three-Step Execution Workflow',
-        methodCustomToolCopy: 'Use an intake -> generation -> review workflow to turn input into output that can be copied, edited, and tracked.',
-        methodCustomToolReason: 'The tool layer turns the idea into a repeatable process, not a one-off prompt.',
-        methodCustomToolImproved: 'Create a fixed template: collect source material, generate a structured draft, output a review checklist, then save it as team SOP.',
-        methodCustomCaseTitle: 'Small-Scope Validation Case',
-        methodCustomCaseCopy: 'Run it in one real scenario first, then track time saved, rework, and adoption before expanding.',
-        methodCustomCaseReason: 'The case layer uses real feedback to decide whether the method is reusable.',
-        methodCustomCaseImproved: 'Test 3 to 5 real samples and compare manual versus AI-assisted time, quality, and reuse rate.',
-        vaultsKicker: 'THREE VAULTS',
-        vaultsTitle: 'The three vaults form one complete chain of judgment.',
-        vaultsCopy: 'Knowledge explains why, tools show how to execute, and cases provide outcomes that can be checked. Together, they make a method worth considering.',
-        vaultKnowledgeTitle: 'Knowledge Vault',
-        vaultKnowledgeCopy: 'Cognitive models, principles, decision frames, and boundary conditions that answer why it works.',
-        vaultKnowledgeTagA: 'Principles',
-        vaultKnowledgeTagB: 'Frameworks',
-        vaultKnowledgeTagC: 'Explainers',
-        vaultExploreKnowledge: 'Open Knowledge',
-        vaultToolTitle: 'Tools Vault',
-        vaultToolCopy: 'Agents, prompts, automation flows, and tool combinations that answer how to execute.',
-        vaultToolTagA: 'Agent',
-        vaultToolTagB: 'Workflow',
-        vaultToolTagC: 'Sandbox',
-        vaultExploreTools: 'Open Tools',
-        vaultCaseTitle: 'Cases Vault',
-        vaultCaseCopy: 'Before/After records, SOP reviews, and validation evidence that answer where it works.',
-        vaultCaseTagA: 'SOP',
-        vaultCaseTagB: 'Before/After',
-        vaultCaseTagC: 'Evidence',
-        vaultExploreCases: 'Open Cases',
-        cocreateKicker: 'EVIDENCE LOOP',
-        cocreateTitle: 'This is a read-only catalog: every method states how far it has been validated.',
-        cocreateCopy: 'This shows the methods already recorded and their validation status. Contributing, validating, forking, and merging are later stages that require a writable store first.',
-        flowContributeTitle: 'Record practice',
-        flowContributeCopy: 'Structure real problems, processes, tools, and outcomes into a record.',
-        flowStructureTitle: 'Structure into vaults',
-        flowStructureCopy: 'Map it to knowledge, tools, or cases with tags and sources.',
-        flowValidateTitle: 'State the validation status',
-        flowValidateCopy: 'Say honestly whether it is self-validated or externally re-run.',
-        flowForkTitle: 'Fork improvements',
-        flowForkCopy: 'Adapt versions for different roles, industries, and contexts.',
-        flowMergeTitle: 'Merge standards',
-        flowMergeCopy: 'Repeatedly validated branches return as shared standards.',
-        cocreateCta: 'See methods awaiting evidence',
-        liveVaultsKicker: 'LIVE VAULTS',
-        liveVaultsTitle: 'Read real entries before deciding what to use.',
-        liveVaultsCopy: 'This view reads published knowledge, tool, and case entries directly, preserving source, validation status, and applicable context.',
-        liveVaultsLoading: 'Loading live vault content...',
-        liveVaultsEmpty: 'No live vault entries are available yet',
-        liveVaultsSource: 'Live data',
-        liveVaultsTrust: 'Trust',
-        liveVaultsKnowledge: 'Knowledge',
-        liveVaultsTool: 'Tool',
-        liveVaultsCase: 'Case',
-        dispatchKicker: 'CROSS-VAULT RAG',
-        dispatchTitle: 'One query returns explanation, route, and evidence.',
-        dispatchCopy: 'Cross-vault search goes beyond keyword matching. It retrieves a decision frame, execution steps, and real cases, then assembles guidance that can be checked.',
-        scenarioMarketing: 'A cross-border marketing team rebuilds localization SOPs with AI',
-        scenarioEducation: 'A training company builds AI teaching-assistant workflows',
-        scenarioSupport: 'A support team turns FAQs into an automation case library',
-        dispatchConsoleLabel: 'AI Dispatch Console',
-        dispatchRun: 'Find across vaults',
-        routeKnowledge: 'Knowledge Vault',
-        routeTool: 'Tools Vault',
-        routeCase: 'Cases Vault',
-        dispatchSynthesisLabel: 'Synthesis',
-        resultKnowledgeLabel: 'Knowledge',
-        resultToolLabel: 'Tool',
-        resultCaseLabel: 'Case',
-        dispatchIdle: 'Waiting for dispatch signal',
-        dispatchDemoNote: 'The bars in the result cards are illustrative, not measured confidence; they are replaced only when the API returns a real score.',
-        dispatchRunning: 'Searching and reranking across the three vaults...',
-        dispatchComplete: 'Dispatch complete: knowledge, tools, and case evidence assembled',
-        evolutionKicker: 'PLANNED MECHANISM',
-        evolutionTitle: 'The following mechanisms are planned and not implemented on this site.',
-        evolutionCopy: 'Validation, forks, merges, disputes, and decay need a writable store and an identity layer. This version is a read-only catalog, so these signals produce no data.',
-        signalValidateTitle: 'Field validation',
-        signalValidateCopy: 'Turn results, contexts, and confidence into traceable evidence. (not implemented)',
-        signalForkTitle: 'Scenario forks',
-        signalForkCopy: 'Let different roles and industries create adapted versions. (not implemented)',
-        signalReputationTitle: 'Reputation weight',
-        signalReputationCopy: 'High-quality validators carry stronger signal weight. (not implemented)',
-        signalDecayTitle: 'Decay calibration',
-        signalDecayCopy: 'Outdated practices lose weight before they dominate recommendations. (not implemented)',
-        signalMergeTitle: 'Emergent merge',
-        signalMergeCopy: 'When a branch crosses the threshold, it becomes the new standard. (not implemented)',
-        demoKicker: 'UI PROTOTYPE',
-        demoTitle: 'This is a UI mock-up. It produces no data.',
-        demoCopy: 'This site is read-only: the demo only plays an animation in the browser. It submits no signal, writes no database, and represents no real outcome.',
-        demoSignal: 'Example signal delta',
-        demoThreshold: 'Example threshold',
-        consoleLabel: 'Active Node',
-        consoleTitle: 'Cross-border Marketing SOP',
-        consoleStatus: 'Mock-up',
-        currentWeight: 'Current weight',
-        weightHint: 'Example threshold: 100',
-        trunkTitle: 'V1.0 Mainline',
-        trunkCopy: 'Base translation prompt',
-        branchTitle: 'V1.1 LatAm Branch (mock-up)',
-        branchCopy: 'Mock-up data, not submitted',
-        validateButton: 'Play mock-up animation',
-        statusIdle: 'Mock-up animation ready',
-        statusRunning: 'Playing mock-up animation...',
-        statusMerged: 'Animation finished: no data was submitted',
-        validateComplete: 'Animation complete',
-        branchMerged: 'V2.0 New Mainline (mock-up)',
-        branchMergedCopy: 'UI mock-up only',
-        branchStateMerged: 'demo',
-        finalCtaKicker: 'JOIN THE BANK',
-        finalCtaTitle: 'Find a method and check its validation status first.',
-        finalCtaCopy: 'This site is a read-only catalog. Every method states its validation status so you can judge the strength of the evidence before adopting it.',
-        finalCtaPrimary: 'Explore methods',
-        finalCtaSecondary: 'See methods awaiting evidence',
-        footerCopy: 'Where AI experience grows together. Currently a read-only catalog.',
-        toggle: '中'
-      }
-    };
+  <dialog id="unit-dialog" aria-labelledby="unit-dialog-title">
+    <div class="dlg-head">
+      <span class="mono">能力单元 · Capability Unit</span>
+      <button type="button" class="dlg-close" id="unit-dialog-close" aria-label="关闭">×</button>
+    </div>
+    <div class="dlg-body" id="unit-dialog-body"></div>
+  </dialog>
 
-    const methodCatalog = {
-      zh: {
-        marketing: {
-          query: '跨境营销团队要用 AI 重做本地化 SOP',
-          synthesis: '先把本地化拆成语言、文化、渠道和合规四类判断，再用 Agent 链完成翻译评审和素材复用，最后拿真实广告结果校验。',
-          scenarioSynthesis: '先用本地化决策框架确定市场变量，再选择翻译评审 Agent 和素材复用工作流，最后参考拉美市场 SOP 的验证记录。',
-          knowledge: {
-            title: '本地化判断框架',
-            copy: '把“翻译得对不对”升级为“用户是否理解、是否信任、是否愿意行动”。',
-            scenarioCopy: '拆分语言、文化、渠道和合规四类变量。',
-            reason: '适合先统一团队判断标准，避免每个市场各做各的。',
-            improved: '先建立语言、文化、渠道、合规四象限，每个素材上线前都要标注风险、受众和预期动作。',
-            confidence: 91
-          },
-          tool: {
-            title: '翻译评审 Agent 链',
-            copy: '用生成、校验、风格统一、风险标注四步完成本地化初稿。',
-            scenarioCopy: '生成、校验、风格统一、风险标注四步联动。',
-            reason: '工具层负责把判断框架变成可以每天执行的工作流。',
-            improved: '把 Agent 链拆成 Brief 解析、初稿生成、本地语气校准、禁用词检查、A/B 版本输出五个节点。',
-            confidence: 86
-          },
-          case: {
-            title: '拉美素材复用案例',
-            copy: '复用 37 条广告素材，按地区重新校准表达并追踪点击率变化。',
-            scenarioCopy: '复用 37 条广告素材，验证点击率提升。',
-            reason: '案例层提供“这种方法在哪些市场有效”的证据。',
-            improved: '优先选择已有转化数据的素材，记录改写前后 CTR、CPA 和评论语义变化，形成下一轮 SOP。',
-            confidence: 83
-          }
-        },
-        education: {
-          query: '培训机构要为老师建立 AI 助教工作流',
-          synthesis: '先界定老师和 AI 的边界，再把备课、课堂问答、作业反馈分成三个可控流程，最后用小班课程数据验证效果。',
-          scenarioSynthesis: '先确定教学目标和教师角色边界，再调度课前备课、课堂问答、课后反馈三个工具链，并参考小班课提效案例。',
-          knowledge: {
-            title: 'AI 助教边界模型',
-            copy: '把解释、练习、反馈、评估拆开，明确哪些交给 AI，哪些必须由老师判断。',
-            scenarioCopy: '区分解释、练习、反馈和评估四类教学任务。',
-            reason: '教育场景最怕泛化，先定义边界能降低误用风险。',
-            improved: '为每类教学任务写出“AI 可做、老师复核、禁止自动化”三列规则，并随课程持续更新。',
-            confidence: 88
-          },
-          tool: {
-            title: '备课到反馈工作流',
-            copy: '串联课程大纲、例题生成、学生画像、反馈摘要四个节点。',
-            scenarioCopy: '课程大纲、例题生成、学生画像和反馈摘要串联。',
-            reason: '让老师每天真正省时间，而不是多维护一个系统。',
-            improved: '把课前材料生成、课堂高频问题聚类、课后个性化反馈做成三个模板，老师只改关键判断。',
-            confidence: 84
-          },
-          case: {
-            title: '小班课助教复盘',
-            copy: '老师批改时间减少，学生问题被更快聚类，复习材料更贴近薄弱点。',
-            scenarioCopy: '教师批改时间减少，学生问题被更快聚类。',
-            reason: '用真实课堂结果证明工作流是否值得扩散。',
-            improved: '记录每节课的提问数量、反馈耗时、二次答疑率，连续四周后再决定是否合并为标准流程。',
-            confidence: 79
-          }
-        },
-        support: {
-          query: '客服团队要把高频问题变成自动化案例库',
-          synthesis: '先做意图分类和升级边界，再用 FAQ 聚类生成回复流程，最后用真实工单验证自动化覆盖率。',
-          scenarioSynthesis: '先识别问题意图和升级边界，再用 FAQ 聚类工具生成回复流程，最后用真实工单验证自动化覆盖率。',
-          knowledge: {
-            title: '客服意图分类框架',
-            copy: '把问题分为查询、操作、异常、投诉和升级，避免 AI 把敏感问题自动答错。',
-            scenarioCopy: '把问题分为查询、操作、异常、投诉和升级。',
-            reason: '分类越清晰，自动化越容易被团队信任。',
-            improved: '为每类意图绑定风险等级、必要字段和升级条件，让 AI 只处理可控范围。',
-            confidence: 89
-          },
-          tool: {
-            title: 'FAQ 聚类与回复 Agent',
-            copy: '自动归并同义问题，生成可审核的回复草案和知识库条目。',
-            scenarioCopy: '自动归并同义问题，生成可审核的回复草案。',
-            reason: '把聊天记录转成可维护的工具流，减少重复劳动。',
-            improved: '每天自动聚类新工单，输出待审核 FAQ、标准回复、升级建议和需要人工补充的缺口。',
-            confidence: 82
-          },
-          case: {
-            title: '工单自动化覆盖案例',
-            copy: '高频问题自动命中率提升，人工升级路径更清楚。',
-            scenarioCopy: '高频问题自动命中率提升，人工升级更清晰。',
-            reason: '用覆盖率和满意度判断是否进入主干知识库。',
-            improved: '用命中率、人工改写率、客户追问率三个指标评估，每周合并表现稳定的回答版本。',
-            confidence: 80
-          }
-        }
-      },
-      en: {
-        marketing: {
-          query: 'A cross-border marketing team rebuilds localization SOPs with AI',
-          synthesis: 'Split localization into language, culture, channel, and compliance decisions, run a translation-review agent chain, then validate with campaign outcomes.',
-          scenarioSynthesis: 'Start with a localization decision frame, route into translation-review agents and content reuse workflows, then cite validated LatAm campaign evidence.',
-          knowledge: {
-            title: 'Localization Decision Frame',
-            copy: 'Move from “is the translation correct” to “will users understand, trust, and act on it”.',
-            scenarioCopy: 'Separate language, culture, channel, and compliance variables.',
-            reason: 'Useful when teams need one shared standard across markets.',
-            improved: 'Create a four-quadrant review for language, culture, channel, and compliance, with risk, audience, and intended action labeled before launch.',
-            confidence: 91
-          },
-          tool: {
-            title: 'Translation Review Agent Chain',
-            copy: 'Draft, check, align tone, and label risk in a repeatable route.',
-            scenarioCopy: 'Drafting, checking, tone alignment, and risk labeling in one route.',
-            reason: 'The tool layer turns the decision frame into daily execution.',
-            improved: 'Break the route into brief parsing, first draft, local tone check, restricted-term review, and A/B variant output.',
-            confidence: 86
-          },
-          case: {
-            title: 'LatAm Content Reuse Case',
-            copy: 'Reuse 37 ad assets with localized expression and tracked click-through changes.',
-            scenarioCopy: '37 ad assets reused with validated click-through lift.',
-            reason: 'The case layer shows where this method has evidence.',
-            improved: 'Start with assets that already have conversion data, then record CTR, CPA, and comment semantics before and after localization.',
-            confidence: 83
-          }
-        },
-        education: {
-          query: 'A training company builds AI teaching-assistant workflows',
-          synthesis: 'Define teacher and AI boundaries first, split prep, classroom Q&A, and assignment feedback into controlled flows, then validate with small-class data.',
-          scenarioSynthesis: 'Define teaching goals and role boundaries, route into prep, Q&A, and feedback toolchains, then compare with small-class efficiency cases.',
-          knowledge: {
-            title: 'AI Teaching Boundary Model',
-            copy: 'Separate explanation, practice, feedback, and assessment, then decide what AI can do and what teachers must judge.',
-            scenarioCopy: 'Separate explanation, practice, feedback, and assessment tasks.',
-            reason: 'Education needs boundaries before automation.',
-            improved: 'For each teaching task, write three rules: AI may handle, teacher must review, and never automate.',
-            confidence: 88
-          },
-          tool: {
-            title: 'Prep-to-Feedback Workflow',
-            copy: 'Connect syllabus, example generation, learner profiles, and feedback summaries.',
-            scenarioCopy: 'Connect syllabus, examples, learner profiles, and feedback summaries.',
-            reason: 'The workflow must save teacher time instead of adding system upkeep.',
-            improved: 'Create three templates for lesson prep, question clustering, and personalized feedback, with teachers editing only key judgments.',
-            confidence: 84
-          },
-          case: {
-            title: 'Small-Class Assistant Review',
-            copy: 'Teacher grading time dropped, student questions clustered faster, and review material matched weak points.',
-            scenarioCopy: 'Teacher grading time reduced and student questions clustered faster.',
-            reason: 'Classroom outcomes decide whether the workflow should spread.',
-            improved: 'Track questions, feedback time, and follow-up rate for four weeks before merging the process into a standard SOP.',
-            confidence: 79
-          }
-        },
-        support: {
-          query: 'A support team turns FAQs into an automation case library',
-          synthesis: 'Classify intent and escalation boundaries, use FAQ clustering to generate reply flows, then validate automation coverage with real tickets.',
-          scenarioSynthesis: 'Classify intent and escalation boundaries, use FAQ clustering to create reply flows, then validate coverage with real tickets.',
-          knowledge: {
-            title: 'Support Intent Taxonomy',
-            copy: 'Group issues into query, operation, exception, complaint, and escalation so AI does not answer sensitive cases blindly.',
-            scenarioCopy: 'Group issues into query, operation, exception, complaint, and escalation.',
-            reason: 'Clear taxonomy makes automation easier to trust.',
-            improved: 'Attach risk level, required fields, and escalation rules to each intent so AI stays inside controllable work.',
-            confidence: 89
-          },
-          tool: {
-            title: 'FAQ Clustering Reply Agent',
-            copy: 'Merge equivalent questions and create reviewable reply drafts and knowledge entries.',
-            scenarioCopy: 'Merge equivalent issues and create reviewable reply drafts.',
-            reason: 'Turns scattered chat history into maintainable workflow.',
-            improved: 'Cluster new tickets daily and output pending FAQs, standard replies, escalation suggestions, and missing knowledge gaps.',
-            confidence: 82
-          },
-          case: {
-            title: 'Ticket Automation Case',
-            copy: 'Higher hit rate on frequent issues and clearer human escalation.',
-            scenarioCopy: 'Higher hit rate on frequent issues and clearer human escalation.',
-            reason: 'Coverage and satisfaction show whether it belongs in the main vault.',
-            improved: 'Evaluate hit rate, human rewrite rate, and customer follow-up rate, then merge stable answers every week.',
-            confidence: 80
-          }
-        }
-      }
-    };
+  <script type="module">
+    import { startNetworkCanvas } from "./assets/network-canvas.js";
+    startNetworkCanvas(document.getElementById("network-canvas"));
 
+    const STATUS_LABEL = { "self-validated": "作者自验", verified: "已验证", unverified: "未验证" };
+    const KIND_LABEL = { knowledge: "知识 · knowledge", tool: "工具 · tool", primitive: "原子 · primitive", case: "案例 · case" };
+    const KIND_TAG = { knowledge: "knowledge", tool: "tool", primitive: "primitive", case: "case" };
+    const FORM_LABEL = { "method-note": "方法笔记", procedure: "可执行步骤" };
 
-    const languageToggle = document.getElementById('language-toggle');
-    let currentLanguage = ['zh', 'en'].includes(localStorage.getItem('language'))
-      ? localStorage.getItem('language')
-      : 'zh';
-    let activeMethodScenario = 'marketing';
-    let methodImproved = false;
-    let methodUsefulCount = 0;
-    let methodGenerationTimers = [];
-    let activeScenario = 'marketing';
-    let dispatchTimers = [];
-    let searchDebounce = null;
-    let searchRequestId = 0;
-    let latestVaultData = null;
+    const state = { units: [], status: "all", kind: "all", query: "" };
+    const grid = document.getElementById("catalog-grid");
+    const emptyEl = document.getElementById("catalog-empty");
+    const countEl = document.getElementById("catalog-count");
+    const dialog = document.getElementById("unit-dialog");
+    const dialogBody = document.getElementById("unit-dialog-body");
 
-    const apiBase = resolveApiBase();
-    const apiStatus = document.getElementById('api-status');
-    const metricNodesValue = document.getElementById('metric-nodes-value');
-    const metricRoutesValue = document.getElementById('metric-routes-value');
-    const metricSignalsValue = document.getElementById('metric-signals-value');
-    const liveVaultGrid = document.getElementById('live-vault-grid');
-    const heroProblem = document.getElementById('hero-problem');
-    const heroQuickRun = document.getElementById('hero-quick-run');
-    const methodWorkbench = document.getElementById('method-workbench');
-    const methodQuery = document.getElementById('method-query');
-    const methodRun = document.getElementById('method-run');
-    const methodCopyAll = document.getElementById('method-copy-all');
-    const methodStatus = document.getElementById('method-status');
-    const methodSynthesis = document.getElementById('method-synthesis');
-    const methodUsefulCountBadge = document.getElementById('method-useful-count');
+    const statusOf = (unit) => unit.evidence?.verification?.status || "unverified";
 
-    function resolveApiBase() {
-      if (window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:') {
-        return 'https://aiknowledgebank.pages.dev/api';
-      }
-
-      return `${window.location.origin}/api`;
+    function h(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
     }
 
-    function setApiStatus(state, key) {
-      if (!apiStatus) return;
-      apiStatus.dataset.state = state;
-      apiStatus.dataset.i18n = key;
-      apiStatus.textContent = translations[currentLanguage][key];
+    function applyStats() {
+      const units = state.units;
+      const count = (status) => units.filter((unit) => statusOf(unit) === status).length;
+      const total = units.length;
+      const self = count("self-validated");
+      const verified = count("verified");
+      const unverified = count("unverified");
+
+      document.getElementById("stat-total").textContent = total || "—";
+      document.getElementById("stat-self").textContent = self;
+      document.getElementById("stat-verified").textContent = verified;
+      document.getElementById("stat-unverified").textContent = unverified;
+      document.getElementById("chip-all").textContent = total;
+      document.getElementById("chip-self").textContent = self;
+      document.getElementById("chip-verified").textContent = verified;
+      document.getElementById("chip-unverified").textContent = unverified;
+
+      const hasSteps = units.filter((unit) => unit.artifact?.execution?.steps?.length > 0 || unit.artifact?.content_hash).length;
+      const hasContract = units.filter((unit) => unit.contract?.inputs?.length || unit.contract?.outputs?.length || unit.contract?.requirements != null).length;
+      const hasLineage = units.filter((unit) => unit.lineage?.source || unit.lineage?.source_refs?.length).length;
+      const hasVersion = units.filter((unit) => unit.lifecycle?.version).length;
+      document.getElementById("fill-artifact").textContent = hasSteps + " / " + total + " 有工件";
+      document.getElementById("fill-contract").textContent = hasContract + " / " + total + " 有契约";
+      document.getElementById("fill-evidence").textContent = self + " 自验 · " + verified + " 复核 · " + unverified + " 未验";
+      document.getElementById("fill-lineage").textContent = hasLineage + " / " + total + " 有谱系";
+      document.getElementById("fill-lifecycle").textContent = hasVersion + " / " + total + " 有版本";
     }
 
-    async function fetchApi(path, options = {}) {
-      const headers = { ...(options.headers || {}) };
-      if (options.body) headers['Content-Type'] = 'application/json';
-
-      const response = await fetch(`${apiBase}${path}`, {
-        ...options,
-        headers
-      });
-
-      if (!response.ok) {
-        throw new Error(`API request failed with ${response.status}`);
+    function matches(unit) {
+      if (state.status !== "all" && statusOf(unit) !== state.status) return false;
+      if (state.kind !== "all" && unit.kind !== state.kind) return false;
+      if (state.query) {
+        const hay = [unit.name, unit.summary, unit.description, unit.id, ...(unit.tags || [])].join(" ").toLowerCase();
+        if (!hay.includes(state.query)) return false;
       }
-
-      return response.json();
+      return true;
     }
 
-    async function checkApiHealth() {
-      try {
-        const data = await fetchApi('/health');
-        setApiStatus(data.ok ? 'fallback' : 'offline', data.ok ? 'apiDemoMode' : 'apiOffline');
-      } catch {
-        setApiStatus('fallback', 'apiOffline');
-      }
+    function tagChip(text) {
+      return h("span", "tag", text);
     }
 
-    async function loadVaultStats() {
-      try {
-        const data = await fetchApi(`/vaults?locale=${currentLanguage}`);
-        latestVaultData = data;
-        renderLiveVaults(data);
-        if (!data.ok) return;
+    function cardFor(unit) {
+      const card = h("button", "unit-card");
+      card.type = "button";
+      card.dataset.id = unit.id;
 
-        metricNodesValue.textContent = Number(data.stats?.knowledge || 0).toLocaleString();
-        metricRoutesValue.textContent = Number(data.stats?.tools || 0).toLocaleString();
-        metricSignalsValue.textContent = Number(data.stats?.cases || 0).toLocaleString();
-      } catch {
-        renderLiveVaults(null);
-        // Neutral placeholders remain visible when real statistics are unavailable.
-      }
+      const top = h("div", "unit-top");
+      top.append(h("span", "unit-kind", KIND_TAG[unit.kind] || unit.kind || "unit"));
+      top.append(h("span", "unit-status is-" + statusOf(unit), STATUS_LABEL[statusOf(unit)] || statusOf(unit)));
+
+      card.append(top);
+      card.append(h("h3", "unit-name", unit.name));
+      card.append(h("p", "unit-summary", unit.summary));
+
+      const tags = h("div", "unit-tags");
+      const shown = (unit.tags || []).filter((tag) => !/^origin:/.test(tag)).slice(0, 3);
+      shown.forEach((tag) => tags.append(tagChip(tag.replace(/^family:/, ""))));
+      card.append(tags);
+      card.append(h("span", "unit-more", "查看五件套 →"));
+      return card;
     }
 
-    function renderLiveVaults(data) {
-      if (!liveVaultGrid) return;
-      const dict = translations[currentLanguage];
+    function renderCatalog() {
+      const list = state.units.filter(matches);
+      grid.replaceChildren(...list.map(cardFor));
+      emptyEl.hidden = list.length > 0;
+      countEl.textContent = list.length === state.units.length
+        ? "共 " + state.units.length + " 条能力单元 · 来源：只读快照 data/catalog.local.json"
+        : "显示 " + list.length + " / " + state.units.length + " 条";
+    }
 
-      if (!data?.ok) {
-        const empty = document.createElement('div');
-        empty.className = 'live-vault-empty card';
-        empty.textContent = dict.liveVaultsEmpty;
-        liveVaultGrid.replaceChildren(empty);
-        return;
+    // ---------- dialog: 五件套 ----------
+    function kv(label, value, isMissing) {
+      const row = h("div", "kv");
+      row.append(h("span", "k", label));
+      const v = h("span", "v" + (isMissing ? " empty" : ""), value);
+      row.append(v);
+      return row;
+    }
+
+    function missing(value) {
+      if (value === null || value === undefined || value === "") return "未填写";
+      if (Array.isArray(value) && value.length === 0) return "未填写（空）";
+      return null;
+    }
+
+    function listValue(value) {
+      if (!Array.isArray(value)) return missing(value) || String(value);
+      if (value.length === 0) return "未填写（空）";
+      return value.map((item) => (typeof item === "string" ? item : JSON.stringify(item))).join("、");
+    }
+
+    function block(title, en, rows) {
+      const wrap = h("section", "dlg-block");
+      wrap.append(h("h3", null, title), h("div", "en", en));
+      rows.forEach((row) => wrap.append(row));
+      return wrap;
+    }
+
+    function openUnit(unit) {
+      dialogBody.replaceChildren();
+
+      const kindline = h("div", "dlg-kindline");
+      kindline.append(h("span", "unit-kind", KIND_LABEL[unit.kind] || unit.kind || "unit"));
+      kindline.append(h("span", "unit-status is-" + statusOf(unit), STATUS_LABEL[statusOf(unit)] || statusOf(unit)));
+      dialogBody.append(kindline);
+
+      const title = h("h2", null, unit.name);
+      title.id = "unit-dialog-title";
+      dialogBody.append(title);
+      dialogBody.append(h("p", "dlg-summary", unit.summary || unit.description || "（无摘要）"));
+      if (unit.description && unit.description !== unit.summary) {
+        dialogBody.append(h("p", "dlg-summary", unit.description));
       }
 
-      const groups = [
-        { type: 'knowledge', items: data.vaults?.knowledge || [] },
-        { type: 'tool', items: data.vaults?.tools || [] },
-        { type: 'case', items: data.vaults?.cases || [] }
+      const artifact = unit.artifact || {};
+      const steps = artifact.execution?.steps;
+      const artifactRows = [
+        kv("形式 form", FORM_LABEL[artifact.form] || artifact.form || "未填写", !artifact.form),
+        kv("内容哈希", artifact.content_hash ? artifact.content_hash.slice(0, 16) + "…" : "未填写", !artifact.content_hash)
       ];
-
-      const cards = groups.flatMap((group) => group.items.slice(0, 2).map((item) => ({
-        ...item,
-        vault_type: group.type
-      })));
-
-      if (!cards.length) {
-        const empty = document.createElement('div');
-        empty.className = 'live-vault-empty card';
-        empty.textContent = dict.liveVaultsEmpty;
-        liveVaultGrid.replaceChildren(empty);
-        return;
-      }
-
-      liveVaultGrid.replaceChildren(...cards.map((item) => createLiveVaultCard(item, data.source)));
-    }
-
-    function createLiveVaultCard(item, source) {
-      const dict = translations[currentLanguage];
-      const article = document.createElement('article');
-      article.className = 'live-vault-card';
-      article.dataset.vault = item.vault_type;
-
-      const header = document.createElement('div');
-      header.className = 'flex items-start justify-between gap-4';
-
-      const label = document.createElement('div');
-      label.className = 'font-mono text-xs font-bold uppercase text-slate-500';
-      label.textContent = liveVaultLabel(item.vault_type);
-
-      const score = document.createElement('div');
-      score.className = 'live-vault-score';
-      // 诚实性：无真实分数来源时显示验证状态，不显示编造的百分比
-      score.textContent = item.confidence != null
-        ? `${dict.liveVaultsTrust} ${Math.max(0, Number(item.confidence))}%`
-        : (item.validation_status === 'self-validated' ? '作者自验' : (currentLanguage === 'en' ? 'Self-validated' : '作者自验'));
-
-      header.append(label, score);
-
-      const title = document.createElement('h3');
-      title.className = 'mt-5 text-xl font-extrabold leading-snug text-slate-950';
-      title.textContent = item.title || liveVaultLabel(item.vault_type);
-
-      const summary = document.createElement('p');
-      summary.className = 'live-vault-summary mt-4 leading-7 text-slate-600';
-      summary.textContent = item.summary || item.recommendation_reason || '';
-
-      const reason = document.createElement('p');
-      reason.className = 'mt-4 text-sm font-semibold leading-6 text-slate-500';
-      reason.textContent = item.recommendation_reason || '';
-
-      const meta = document.createElement('div');
-      meta.className = 'live-vault-meta';
-      meta.append(createMetaToken(`${dict.liveVaultsSource}: ${source === 'local' ? '本地库' : 'Demo'}`));
-      (item.scenario_tags || []).slice(0, 2).forEach((tag) => meta.append(createMetaToken(tag)));
-
-      article.append(header, title, summary);
-      if (reason.textContent && reason.textContent !== summary.textContent) article.append(reason);
-      article.append(meta);
-      return article;
-    }
-
-    function liveVaultLabel(vaultType) {
-      if (vaultType === 'tool') return translations[currentLanguage].liveVaultsTool;
-      if (vaultType === 'case') return translations[currentLanguage].liveVaultsCase;
-      return translations[currentLanguage].liveVaultsKnowledge;
-    }
-
-    function clearMethodTimers() {
-      methodGenerationTimers.forEach((timer) => window.clearTimeout(timer));
-      methodGenerationTimers = [];
-    }
-
-    function getMethodPayload() {
-      const base = methodCatalog[currentLanguage][activeMethodScenario] || methodCatalog[currentLanguage].marketing;
-      const query = methodQuery.value.trim();
-      if (!query) return base;
-
-      const dict = translations[currentLanguage];
-      return {
-        ...base,
-        query,
-        synthesis: `${dict.methodCustomPrefix} ${query}`,
-        knowledge: {
-          title: dict.methodCustomKnowledgeTitle,
-          copy: dict.methodCustomKnowledgeCopy,
-          reason: dict.methodCustomKnowledgeReason,
-          improved: dict.methodCustomKnowledgeImproved,
-          confidence: Math.max(82, base.knowledge.confidence - 3)
-        },
-        tool: {
-          title: dict.methodCustomToolTitle,
-          copy: dict.methodCustomToolCopy,
-          reason: dict.methodCustomToolReason,
-          improved: dict.methodCustomToolImproved,
-          confidence: Math.max(78, base.tool.confidence - 2)
-        },
-        case: {
-          title: dict.methodCustomCaseTitle,
-          copy: dict.methodCustomCaseCopy,
-          reason: dict.methodCustomCaseReason,
-          improved: dict.methodCustomCaseImproved,
-          confidence: Math.max(74, base.case.confidence - 1)
-        }
-      };
-    }
-
-    function renderMethodResults(options = {}) {
-      if (!methodWorkbench) return;
-      const { keepStatus = false } = options;
-      const dict = translations[currentLanguage];
-      const data = getMethodPayload();
-
-      document.querySelectorAll('.method-chip').forEach((button) => {
-        button.classList.toggle('is-active', button.dataset.methodScenario === activeMethodScenario);
-      });
-
-      methodSynthesis.textContent = data.synthesis;
-      methodUsefulCountBadge.textContent = `${methodUsefulCount} ${dict.methodUsefulCount}`;
-
-      ['knowledge', 'tool', 'case'].forEach((layer) => {
-        const item = data[layer];
-        document.getElementById(`method-${layer}-title`).textContent = item.title;
-        document.getElementById(`method-${layer}-copy`).textContent = methodImproved ? item.improved : item.copy;
-        document.getElementById(`method-${layer}-reason`).textContent = item.reason;
-        document.getElementById(`method-${layer}-trust`).textContent = `${dict.methodTrust} ${item.confidence}%`;
-      });
-
-      if (!keepStatus) {
-        methodStatus.textContent = dict.methodStatusReady;
-        methodStatus.classList.remove('is-hot');
-      }
-    }
-
-    function runMethodFinder() {
-      if (!methodWorkbench) return;
-      clearMethodTimers();
-      methodImproved = false;
-      renderMethodResults({ keepStatus: true });
-      methodRun.disabled = true;
-      methodStatus.textContent = translations[currentLanguage].methodStatusRunning;
-      methodStatus.classList.add('is-hot');
-      methodWorkbench.classList.remove('is-generated');
-      document.querySelectorAll('.method-result').forEach((card) => card.classList.remove('is-hot'));
-
-      window.requestAnimationFrame(() => methodWorkbench.classList.add('is-generated'));
-
-      ['knowledge', 'tool', 'case'].forEach((layer, index) => {
-        const timer = window.setTimeout(() => {
-          document.querySelectorAll('.method-result').forEach((card) => {
-            card.classList.toggle('is-hot', card.dataset.layer === layer);
-          });
-        }, index * 320);
-        methodGenerationTimers.push(timer);
-      });
-
-      methodGenerationTimers.push(window.setTimeout(() => {
-        document.querySelectorAll('.method-result').forEach((card) => card.classList.add('is-hot'));
-        methodStatus.textContent = translations[currentLanguage].methodStatusGenerated;
-        methodRun.disabled = false;
-      }, 1180));
-    }
-
-    function methodLayerText(layer) {
-      const data = getMethodPayload();
-      const item = data[layer];
-      const layerNames = {
-        knowledge: translations[currentLanguage].methodKnowledgeLabel,
-        tool: translations[currentLanguage].methodToolLabel,
-        case: translations[currentLanguage].methodCaseLabel
-      };
-
-      return [
-        `AI Knowledge Bank`,
-        `${translations[currentLanguage].methodInputLabel}: ${data.query}`,
-        `${translations[currentLanguage].methodOutputLabel}: ${data.synthesis}`,
-        `${layerNames[layer]}: ${item.title}`,
-        methodImproved ? item.improved : item.copy,
-        `${translations[currentLanguage].methodTrust}: ${item.confidence}%`
-      ].join('\n');
-    }
-
-    function methodFullText() {
-      const data = getMethodPayload();
-      const layerNames = {
-        knowledge: translations[currentLanguage].methodKnowledgeLabel,
-        tool: translations[currentLanguage].methodToolLabel,
-        case: translations[currentLanguage].methodCaseLabel
-      };
-
-      const sections = ['knowledge', 'tool', 'case'].map((layer) => {
-        const item = data[layer];
-        return [
-          `【${layerNames[layer]}】${item.title}`,
-          methodImproved ? item.improved : item.copy,
-          `${translations[currentLanguage].methodTrust}: ${item.confidence}%`
-        ].join('\n');
-      });
-
-      return [
-        `AI Knowledge Bank`,
-        `${translations[currentLanguage].methodInputLabel}: ${data.query}`,
-        `${translations[currentLanguage].methodOutputLabel}: ${data.synthesis}`,
-        '',
-        ...sections
-      ].join('\n\n');
-    }
-
-    async function copyTextToClipboard(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const helper = document.createElement('textarea');
-        helper.value = text;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'fixed';
-        helper.style.opacity = '0';
-        document.body.append(helper);
-        helper.select();
-        document.execCommand('copy');
-        helper.remove();
-      }
-    }
-
-    async function copyMethodLayer(layer) {
-      await copyTextToClipboard(methodLayerText(layer));
-      methodStatus.textContent = translations[currentLanguage].methodStatusCopied;
-      methodStatus.classList.add('is-hot');
-    }
-
-    async function copyFullMethod() {
-      await copyTextToClipboard(methodFullText());
-      methodStatus.textContent = translations[currentLanguage].methodStatusCopied;
-      methodStatus.classList.add('is-hot');
-      methodWorkbench.classList.remove('is-generated');
-      window.requestAnimationFrame(() => methodWorkbench.classList.add('is-generated'));
-    }
-
-    function runHeroQuickSearch() {
-      const query = heroProblem.value.trim();
-      if (query) methodQuery.value = query;
-      document.getElementById('method-finder').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.setTimeout(runMethodFinder, 420);
-    }
-
-    function improveMethodLayer(layer) {
-      methodImproved = true;
-      renderMethodResults({ keepStatus: true });
-      const card = document.querySelector(`.method-result[data-layer="${layer}"]`);
-      if (card) {
-        card.classList.add('is-hot');
-        card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
-      methodStatus.textContent = translations[currentLanguage].methodStatusImproved;
-      methodStatus.classList.add('is-hot');
-    }
-
-    function markMethodUseful(layer) {
-      methodUsefulCount += 1;
-      methodUsefulCountBadge.textContent = `${methodUsefulCount} ${translations[currentLanguage].methodUsefulCount}`;
-      const card = document.querySelector(`.method-result[data-layer="${layer}"]`);
-      if (card) card.classList.add('is-hot');
-      methodStatus.textContent = translations[currentLanguage].methodStatusUseful;
-      methodStatus.classList.add('is-hot');
-    }
-
-    function applyLanguage(lang) {
-      const previousLanguage = currentLanguage;
-      const previousMethodQuery = methodQuery.value.trim();
-      const previousScenarioQuery = methodCatalog[previousLanguage]?.[activeMethodScenario]?.query || '';
-      currentLanguage = lang;
-      localStorage.setItem('language', lang);
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      const dict = translations[lang];
-      document.title = dict.pageTitle;
-      document.querySelector('meta[name="description"]')?.setAttribute('content', dict.pageDescription);
-
-      document.querySelectorAll('[data-i18n]').forEach((element) => {
-        const key = element.getAttribute('data-i18n');
-        if (dict[key]) element.textContent = dict[key];
-      });
-
-      document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
-        const key = element.getAttribute('data-i18n-placeholder');
-        if (dict[key]) element.setAttribute('placeholder', dict[key]);
-      });
-
-      languageToggle.textContent = dict.toggle;
-      if (previousMethodQuery && previousMethodQuery === previousScenarioQuery) {
-        methodQuery.value = methodCatalog[lang][activeMethodScenario].query;
-      }
-      renderMethodResults({ keepStatus: true });
-      renderScenario(activeScenario, false);
-      if (latestVaultData) renderLiveVaults(latestVaultData);
-      if (searchOverlay.classList.contains('is-open')) {
-        scheduleSearch(siteSearch.value);
-      }
-
-      if (demoState.merged) {
-        document.getElementById('branch-title').textContent = dict.branchMerged;
-        document.getElementById('branch-copy').textContent = dict.branchMergedCopy;
-        document.getElementById('branch-state').textContent = dict.branchStateMerged;
-        document.getElementById('demo-status').textContent = dict.statusMerged;
-        validateButton.querySelector('span').textContent = dict.validateComplete;
-      }
-    }
-
-    function clearDispatchTimers() {
-      dispatchTimers.forEach((timer) => window.clearTimeout(timer));
-      dispatchTimers = [];
-    }
-
-    function renderScenario(key, animate) {
-      activeScenario = key;
-      const scenario = methodCatalog[currentLanguage][key];
-      if (!scenario) return;
-
-      document.querySelectorAll('.scenario-btn').forEach((button) => {
-        button.classList.toggle('is-active', button.dataset.scenario === key);
-      });
-
-      document.getElementById('dispatch-query').textContent = scenario.query;
-      document.getElementById('dispatch-synthesis').textContent = scenario.scenarioSynthesis;
-
-      ['knowledge', 'tool', 'case'].forEach((type) => {
-        document.getElementById(`result-${type}-title`).textContent = scenario[type].title;
-        document.getElementById(`result-${type}-copy`).textContent = scenario[type].scenarioCopy;
-        document.getElementById(`result-${type}-confidence`).style.width = `${scenario[type].confidence}%`;
-      });
-
-      if (animate) {
-        runDispatch();
+      if (Array.isArray(steps) && steps.length) {
+        const row = h("div", "kv");
+        row.append(h("span", "k", "步骤 steps"));
+        const v = h("span", "v");
+        const ol = document.createElement("ol");
+        steps.forEach((step) => ol.append(h("li", null, step)));
+        v.append(ol);
+        row.append(v);
+        artifactRows.push(row);
       } else {
-        document.getElementById('dispatch-status').textContent = translations[currentLanguage].dispatchIdle;
-        document.querySelectorAll('.dispatch-chip').forEach((chip) => {
-          chip.classList.toggle('is-active', chip.dataset.route === 'knowledge');
-        });
-        document.querySelectorAll('.result-card').forEach((card) => {
-          card.classList.toggle('is-hot', card.dataset.result === 'knowledge');
-        });
+        artifactRows.push(kv("步骤 steps", "未填写", true));
       }
+      dialogBody.append(block("工件", "artifact", artifactRows));
 
-      syncDispatchResults(scenario.query);
+      dialogBody.append(block("契约", "contract", [
+        kv("输入 inputs", listValue(unit.contract?.inputs), typeof listValue(unit.contract?.inputs) === "string" && listValue(unit.contract?.inputs).startsWith("未填写")),
+        kv("输出 outputs", listValue(unit.contract?.outputs), typeof listValue(unit.contract?.outputs) === "string" && listValue(unit.contract?.outputs).startsWith("未填写")),
+        kv("前置条件 requirements", missing(unit.contract?.requirements) || JSON.stringify(unit.contract?.requirements), missing(unit.contract?.requirements) !== null)
+      ]));
+
+      const ev = unit.evidence?.verification || {};
+      const evRows = [
+        kv("状态 status", (STATUS_LABEL[ev.status] || ev.status || "未验证") + "（" + (ev.status || "unverified") + "）"),
+        kv("方式 method", ev.method || "未填写", !ev.method)
+      ];
+      if (ev.reviewed) {
+        const reviewed = ev.reviewed;
+        const text = [reviewed.kind, reviewed.by, reviewed.note].filter(Boolean).join(" · ");
+        evRows.push(kv("复核 reviewed", text || JSON.stringify(reviewed)));
+      }
+      const quality = unit.evidence?.quality;
+      if (quality && typeof quality === "object") {
+        evRows.push(kv("质量 quality", Object.entries(quality).map(([k, v]) => k + ": " + (v === null ? "null" : JSON.stringify(v))).join(" · ")));
+      } else {
+        evRows.push(kv("质量 quality", "未填写", true));
+      }
+      dialogBody.append(block("证据", "evidence", evRows));
+
+      const source = unit.lineage?.source;
+      const linRows = [
+        kv("来源 source", source ? [source.repo || source.repository, source.path, source.license].filter(Boolean).join(" / ") : "未填写", !source),
+        kv("引用 source_refs", listValue(unit.lineage?.source_refs), (unit.lineage?.source_refs || []).length === 0),
+        kv("关系 relationships", listValue(unit.lineage?.relationships), (unit.lineage?.relationships || []).length === 0)
+      ];
+      if (source && (source.commit || source.commit_sha)) linRows.push(kv("commit", source.commit || source.commit_sha));
+      if (unit.lineage?.lineage && Object.keys(unit.lineage.lineage).length) linRows.push(kv("lineage", JSON.stringify(unit.lineage.lineage)));
+      dialogBody.append(block("谱系", "lineage", linRows));
+
+      dialogBody.append(block("生命状态", "lifecycle", [
+        kv("状态 state", unit.lifecycle?.state || "未填写", !unit.lifecycle?.state),
+        kv("版本 version", unit.lifecycle?.version || "未填写", !unit.lifecycle?.version),
+        kv("日期 created_at", unit.lifecycle?.created_at || "未填写", !unit.lifecycle?.created_at),
+        kv("分层 import_layer", unit.lifecycle?.import_layer || "未填写", !unit.lifecycle?.import_layer)
+      ]));
+
+      dialogBody.append(h("p", "truth-note", "缺失的字段如实为空；这不是能力缺陷的断言，而是当前证据的边界。"));
+
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
     }
 
-    let dispatchRequestId = 0;
+    grid.addEventListener("click", (event) => {
+      const card = event.target instanceof Element ? event.target.closest(".unit-card") : null;
+      if (!card) return;
+      const unit = state.units.find((candidate) => candidate.id === card.dataset.id);
+      if (unit) openUnit(unit);
+    });
 
-    function applyDispatchResult(type, item) {
-      const card = document.querySelector(`.result-card[data-result="${type}"]`);
-      const title = document.getElementById(`result-${type}-title`);
-      const copy = document.getElementById(`result-${type}-copy`);
-      const bar = document.getElementById(`result-${type}-confidence`);
+    document.getElementById("unit-dialog-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 
-      if (!item) {
-        // 无命中时隐藏该层卡片，不保留上一轮的旧内容。
-        if (card) card.hidden = true;
-        return;
-      }
+    document.getElementById("catalog-search").addEventListener("input", (event) => {
+      state.query = event.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+    document.getElementById("catalog-kind").addEventListener("change", (event) => {
+      state.kind = event.target.value;
+      renderCatalog();
+    });
+    document.querySelectorAll("[data-status-chip]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.status = chip.dataset.statusChip;
+        document.querySelectorAll("[data-status-chip]").forEach((other) => other.classList.toggle("is-on", other === chip));
+        renderCatalog();
+      });
+    });
 
-      if (card) card.hidden = false;
-      if (title) title.textContent = item.title;
-      if (copy) copy.textContent = item.summary;
-
-      // 诚实性：API 未提供真实可信度时不画进度条。
-      // 旧实现用 62 作为进度下限，会把 null 渲染成 62%。
-      const hasConfidence = typeof item.confidence === 'number' && Number.isFinite(item.confidence);
-      if (bar) {
-        if (bar.parentElement) bar.parentElement.hidden = !hasConfidence;
-        if (hasConfidence) bar.style.width = `${Math.max(0, Math.min(100, item.confidence))}%`;
-      }
-    }
-
-    function firstDispatchItem(data, layer) {
-      const nested = data?.results?.[layer];
-      const topLevel = data?.[layer];
-      const list = Array.isArray(nested) ? nested : (Array.isArray(topLevel) ? topLevel : []);
-      return list[0];
-    }
-
-    async function syncDispatchResults(query) {
-      const requestId = dispatchRequestId + 1;
-      dispatchRequestId = requestId;
-
+    async function loadCatalog() {
+      const API_BASE = /(^|\.)aiknowledgebank\.pages\.dev$/.test(location.hostname) || location.hostname === "localhost" || location.hostname === "127.0.0.1"
+        ? ""
+        : "https://aiknowledgebank.pages.dev";
       try {
-        const data = await fetchApi(`/search?q=${encodeURIComponent(query)}&locale=${currentLanguage}&limit=1`);
-        if (requestId !== dispatchRequestId || !data?.ok) return;
-
-        applyDispatchResult('knowledge', firstDispatchItem(data, 'knowledge'));
-        applyDispatchResult('tool', firstDispatchItem(data, 'tool'));
-        applyDispatchResult('case', firstDispatchItem(data, 'case'));
-
-        const synthesis = data.synthesis || '';
-        if (synthesis) document.getElementById('dispatch-synthesis').textContent = synthesis;
-        setApiStatus(data.source === 'local' ? 'connected' : 'fallback', data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
-      } catch {
-        // Keep the local scenario copy when the backend is unavailable.
+        const response = await fetch(API_BASE + "/api/catalog?limit=50");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const payload = await response.json();
+        state.units = Array.isArray(payload.items) ? payload.items : [];
+        if (!state.units.length) throw new Error("目录为空");
+        applyStats();
+        renderCatalog();
+      } catch (error) {
+        countEl.textContent = "目录加载失败：" + (error && error.message ? error.message : "未知错误") + "。请通过 Cloudflare Pages 访问，或稍后重试。";
+        emptyEl.hidden = false;
+        emptyEl.textContent = "暂时无法读取能力目录。";
       }
     }
 
-    function runDispatch() {
-      clearDispatchTimers();
-      const dict = translations[currentLanguage];
-      const consolePanel = document.getElementById('dispatch-console');
-      const status = document.getElementById('dispatch-status');
-      const routes = ['knowledge', 'tool', 'case'];
-
-      consolePanel.classList.remove('is-routing');
-      window.requestAnimationFrame(() => consolePanel.classList.add('is-routing'));
-      status.textContent = dict.dispatchRunning;
-
-      routes.forEach((route, index) => {
-        const timer = window.setTimeout(() => {
-          document.querySelectorAll('.dispatch-chip').forEach((chip) => {
-            chip.classList.toggle('is-active', chip.dataset.route === route);
-          });
-          document.querySelectorAll('.result-card').forEach((card) => {
-            card.classList.toggle('is-hot', card.dataset.result === route);
-          });
-        }, index * 420);
-        dispatchTimers.push(timer);
-      });
-
-      dispatchTimers.push(window.setTimeout(() => {
-        document.querySelectorAll('.dispatch-chip').forEach((chip) => {
-          chip.classList.add('is-active');
-        });
-        document.querySelectorAll('.result-card').forEach((card) => {
-          card.classList.add('is-hot');
-        });
-        status.textContent = dict.dispatchComplete;
-      }, 1420));
-
-      dispatchTimers.push(window.setTimeout(() => {
-        consolePanel.classList.remove('is-routing');
-      }, 1800));
-    }
-
-    languageToggle.addEventListener('click', () => {
-      applyLanguage(currentLanguage === 'zh' ? 'en' : 'zh');
-      loadVaultStats();
-    });
-
-    const searchOverlay = document.getElementById('search-overlay');
-    const searchTrigger = document.getElementById('search-trigger');
-    const searchClose = document.getElementById('search-close');
-    const siteSearch = document.getElementById('site-search');
-    const searchResultsContainer = document.getElementById('search-results');
-    const fallbackSearchEntries = [
-      { href: './knowledge.html', titleKey: 'searchKnowledgeTitle', copyKey: 'searchKnowledgeCopy', vault_type: 'knowledge' },
-      { href: './tools.html', titleKey: 'searchToolTitle', copyKey: 'searchToolCopy', vault_type: 'tool' },
-      { href: './cases.html', titleKey: 'searchCaseTitle', copyKey: 'searchCaseCopy', vault_type: 'case' },
-      { href: './community.html', titleKey: 'searchCommunityTitle', copyKey: 'searchCommunityCopy', vault_type: 'community' }
-    ];
-
-    function openSearch() {
-      searchOverlay.classList.add('is-open');
-      searchOverlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      siteSearch.value = '';
-      renderFallbackSearchResults('');
-      window.setTimeout(() => siteSearch.focus(), 30);
-    }
-
-    function closeSearch() {
-      searchOverlay.classList.remove('is-open');
-      searchOverlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    function renderFallbackSearchResults(query) {
-      const normalized = query.trim().toLowerCase();
-      const entries = fallbackSearchEntries.filter((entry) => {
-        const text = `${translations[currentLanguage][entry.titleKey]} ${translations[currentLanguage][entry.copyKey]}`.toLowerCase();
-        return !normalized || text.includes(normalized);
-      });
-
-      renderSearchList(entries.map((entry) => ({
-        href: entry.href,
-        title: translations[currentLanguage][entry.titleKey],
-        summary: translations[currentLanguage][entry.copyKey],
-        vault_type: entry.vault_type,
-        source: 'local'
-      })), 'local');
-    }
-
-    function renderSearchList(items, source) {
-      searchResultsContainer.replaceChildren();
-
-      if (!items.length) {
-        const empty = document.createElement('div');
-        empty.className = 'search-empty';
-        empty.textContent = translations[currentLanguage].searchEmpty;
-        searchResultsContainer.append(empty);
-        return;
-      }
-
-      items.forEach((item) => {
-        const link = document.createElement('a');
-        link.className = 'search-result';
-        link.href = item.href || vaultHref(item.vault_type);
-        link.dataset.source = source === 'local' ? 'local' : 'fallback';
-
-        const title = document.createElement('div');
-        title.className = 'font-bold';
-        title.textContent = item.title;
-
-        const summary = document.createElement('div');
-        summary.className = 'mt-1 text-sm text-slate-500';
-        summary.textContent = item.summary;
-
-        const meta = document.createElement('div');
-        meta.className = 'search-result-meta';
-        meta.append(createMetaToken(vaultLabel(item.vault_type)));
-        if (item.confidence) meta.append(createMetaToken(`${item.confidence}%`));
-        if (item.source && item.source !== 'local') {
-          meta.append(createMetaToken(source === 'local' ? 'Local' : translations[currentLanguage].searchSourceFallback));
-        }
-
-        link.append(title, summary, meta);
-        searchResultsContainer.append(link);
-      });
-    }
-
-    function createMetaToken(text) {
-      const token = document.createElement('span');
-      token.textContent = text;
-      return token;
-    }
-
-    function vaultHref(vaultType) {
-      if (vaultType === 'tool') return './tools.html';
-      if (vaultType === 'case') return './cases.html';
-      if (vaultType === 'community') return './community.html';
-      return './knowledge.html';
-    }
-
-    function vaultLabel(vaultType) {
-      if (vaultType === 'tool') return translations[currentLanguage].searchToolTitle;
-      if (vaultType === 'case') return translations[currentLanguage].searchCaseTitle;
-      if (vaultType === 'community') return translations[currentLanguage].searchCommunityTitle;
-      return translations[currentLanguage].searchKnowledgeTitle;
-    }
-
-    function flattenSearchResults(data) {
-      return [
-        ...(data.results?.knowledge || []),
-        ...(data.results?.tools || []),
-        ...(data.results?.cases || [])
-      ].map((item) => ({
-        href: vaultHref(item.vault_type),
-        title: item.title,
-        summary: item.summary || item.recommendation_reason || '',
-        confidence: item.confidence,
-        vault_type: item.vault_type,
-        source: data.source
-      }));
-    }
-
-    async function updateSearchResults(query) {
-      const normalized = query.trim();
-      const requestId = searchRequestId + 1;
-      searchRequestId = requestId;
-
-      renderFallbackSearchResults(normalized);
-      if (normalized.length < 2) return;
-
-      try {
-        const data = await fetchApi(`/search?q=${encodeURIComponent(normalized)}&locale=${currentLanguage}&limit=4`);
-        if (requestId !== searchRequestId) return;
-        renderSearchList(flattenSearchResults(data), data.source);
-        setApiStatus(data.source === 'local' ? 'connected' : 'fallback', data.source === 'local' ? 'apiConnected' : 'apiDemoMode');
-      } catch {
-        if (requestId === searchRequestId) setApiStatus('fallback', 'apiOffline');
-      }
-    }
-
-    function scheduleSearch(query) {
-      window.clearTimeout(searchDebounce);
-      searchDebounce = window.setTimeout(() => updateSearchResults(query), 180);
-    }
-
-    searchTrigger.addEventListener('click', openSearch);
-    searchClose.addEventListener('click', closeSearch);
-    searchOverlay.addEventListener('click', (event) => {
-      if (event.target === searchOverlay) closeSearch();
-    });
-    siteSearch.addEventListener('input', () => scheduleSearch(siteSearch.value));
-    searchResultsContainer.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a')) closeSearch();
-    });
-
-    window.addEventListener('keydown', (event) => {
-      const isSearchShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-      if (isSearchShortcut) {
-        event.preventDefault();
-        openSearch();
-      }
-      if (event.key === 'Escape' && searchOverlay.classList.contains('is-open')) {
-        closeSearch();
-      }
-    });
-
-    document.querySelectorAll('.more-panel a').forEach((link) => {
-      link.addEventListener('click', () => {
-        const menu = link.closest('details');
-        if (menu) menu.removeAttribute('open');
-      });
-    });
-
-    heroQuickRun.addEventListener('click', runHeroQuickSearch);
-    heroProblem.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter') return;
-      event.preventDefault();
-      runHeroQuickSearch();
-    });
-
-    document.querySelectorAll('.method-chip').forEach((button) => {
-      button.addEventListener('click', () => {
-        activeMethodScenario = button.dataset.methodScenario || 'marketing';
-        methodImproved = false;
-        methodQuery.value = methodCatalog[currentLanguage][activeMethodScenario].query;
-        renderMethodResults();
-      });
-    });
-
-    methodRun.addEventListener('click', runMethodFinder);
-    methodCopyAll.addEventListener('click', copyFullMethod);
-
-    methodWorkbench.addEventListener('click', (event) => {
-      const button = event.target instanceof Element ? event.target.closest('[data-method-action]') : null;
-      if (!button) return;
-
-      const layer = button.dataset.layer || 'knowledge';
-      const action = button.dataset.methodAction;
-      if (action === 'copy') copyMethodLayer(layer);
-      if (action === 'improve') improveMethodLayer(layer);
-      if (action === 'useful') markMethodUseful(layer);
-    });
-
-    document.querySelectorAll('.scenario-btn').forEach((button) => {
-      button.addEventListener('click', () => {
-        renderScenario(button.dataset.scenario || 'marketing', true);
-      });
-    });
-
-    document.getElementById('dispatch-run').addEventListener('click', runDispatch);
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('in-view');
-      });
-    }, { threshold: 0.14 });
-
-    document.querySelectorAll('.reveal').forEach((element) => {
-      const rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        element.classList.add('in-view');
-      }
-      revealObserver.observe(element);
-    });
-
-
-    const demoState = { weight: 72, running: false, merged: false };
-    const weightValue = document.getElementById('weight-value');
-    const weightFill = document.getElementById('weight-fill');
-    const validateButton = document.getElementById('validate-btn');
-    const demoStatus = document.getElementById('demo-status');
-    const workbench = document.getElementById('demo-workbench');
-    const weightPanel = document.getElementById('weight-panel');
-    const branchRow = document.getElementById('branch-row');
-    const branchTitle = document.getElementById('branch-title');
-    const branchCopy = document.getElementById('branch-copy');
-    const branchState = document.getElementById('branch-state');
-
-    function updateWeight(value) {
-      demoState.weight = value;
-      weightValue.textContent = value.toFixed(1);
-      weightFill.style.width = `${Math.min(value, 112)}%`;
-    }
-
-    validateButton.addEventListener('click', () => {
-      if (demoState.running || demoState.merged) return;
-
-      demoState.running = true;
-      validateButton.disabled = true;
-      demoStatus.textContent = translations[currentLanguage].statusRunning;
-
-      const start = demoState.weight;
-      const target = start + 31.5;
-      const startedAt = performance.now();
-      const duration = 1300;
-
-      function animate(now) {
-        const progress = Math.min((now - startedAt) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        updateWeight(start + (target - start) * eased);
-
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-          return;
-        }
-
-        demoState.running = false;
-        demoState.merged = true;
-        workbench.classList.add('emergence-active');
-        weightPanel.classList.add('emergence-hot');
-        branchRow.classList.add('emergence-hot');
-        weightFill.classList.add('emergence-hot');
-        weightValue.classList.add('emergence-hot');
-        demoStatus.classList.add('emergence-hot');
-        validateButton.classList.add('emergence-complete');
-        branchTitle.textContent = translations[currentLanguage].branchMerged;
-        branchCopy.textContent = translations[currentLanguage].branchMergedCopy;
-        branchState.textContent = translations[currentLanguage].branchStateMerged;
-        branchState.className = 'font-mono text-xs font-bold text-emerald-300';
-        validateButton.querySelector('span').textContent = translations[currentLanguage].validateComplete;
-        demoStatus.textContent = translations[currentLanguage].statusMerged;
-      }
-
-      requestAnimationFrame(animate);
-    });
-
-    applyLanguage(currentLanguage);
-    checkApiHealth();
-    loadVaultStats();
-
-    window.addEventListener('beforeunload', () => {
-      if (animationFrame) cancelAnimationFrame(animationFrame);
-    });
+    loadCatalog();
   </script>
 </body>
 </html>

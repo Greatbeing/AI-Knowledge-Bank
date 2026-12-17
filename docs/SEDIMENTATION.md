@@ -1,0 +1,115 @@
+# AI 智能的沉淀形态（Sedimentation）
+
+> 结论先行：**人类把智慧沉淀成可教的东西，AI 把智能沉淀成可调用、可组合、可检验、可淘汰的东西。**
+>
+> 这份文档定义本仓库的原子——「能力单元（Capability Unit）」。目录、API、页面、评审都以它为准；
+> 不在这个形态里的东西，不是本仓库的资产。
+
+## 1. 为什么不是“知识条目”
+
+AI 的智能分两个沉积层：
+
+| 层 | 载体 | 由谁沉淀 | 本仓库能否改动 |
+|---|---|---|---|
+| 参数层 | 模型权重 | 训练 | 不能 |
+| 外部层 | 上下文、工具、证据 | 使用 | **能，本仓库只管这里** |
+
+公共事实已经被压进模型参数里——一个只存“文章与事实”的知识库，边际价值趋近零。
+值得沉淀的是模型没有的：**私有经验、环境约束、真实结果、判断标准**。
+
+所以稀缺度排序是：
+
+> **证据 > 判断标准 > 程序 > 事实**
+
+## 2. 原子：能力单元（五件套）
+
+一个可沉淀的 AI 能力 = 五个组件，缺一不可：
+
+| 组件 | 英文 | 内容 | 缺了它意味着什么 |
+|---|---|---|---|
+| 工件 | `artifact` | 可执行的 skill / prompt / 工具 / 工作流 / 判断标准 | 没有可复用的内容本体 |
+| 契约 | `contract` | 输入、输出、前置条件、成本、权限、失败模式 | 不知道何时能用、何时会坏 |
+| 证据 | `evidence` | 测试、评测、真实使用结果（**非自评**） | 无法判断是否可信 |
+| 谱系 | `lineage` | 来源、依赖、组合、被谁取代 | 无法追溯与组合 |
+| 生命状态 | `lifecycle` | `candidate → validated → deprecated → retired` | 无法选择与淘汰 |
+
+对应的 JSON 形状（`data/catalog.local.json` 的每条 record，字段完整定义见
+`lib/capability-unit.mjs`）：
+
+```jsonc
+{
+  "unit_version": "1.0",
+  "id": "we.acheng.a10",
+  "kind": "primitive",
+  "vault": "tools",
+  "name": "冷收",
+  "summary": "…",
+  "description": "…",
+  "tags": ["…"],
+  "language": "zh",
+  "artifact": { "form": "procedure", "content_hash": "…", "execution": { "steps": ["…"] } },
+  "contract": { "inputs": [], "outputs": [], "requirements": null },
+  "evidence": { "verification": { "status": "verified", "method": "curated review (compute-recycling)" }, "quality": { "…": "…" } },
+  "lineage": { "source": { "repo": "Greatbeing/compute-recycling", "path": "…" }, "source_refs": [], "relationships": [] },
+  "lifecycle": { "state": "verified", "version": "0.1.0", "created_at": null }
+}
+```
+
+规则：**缺什么就如实为空（`null` / `[]`），不生成填充值。**
+
+## 3. 传播、复用、演化
+
+- **传播像软件包，不像图书馆。** 版本化、依赖解析、锁文件，被 agent 直接加载而不是
+  “被人读到”。人类靠学校与同行评审建立信任，AI 需要的是评测集、来源谱系、
+  供应链安全（pin 版本、权限）和弃用机制。
+- **复用是“被调用、被组合”，不是“被阅读”。** 每次真实调用留一条复用事件：
+  任务、资产版本、结果、成本、耗时、调用方。这是全系统最贵的原子。
+- **演化是选择。** 晋升、降级、淘汰、再组合。关键是**“会死”**：没有淘汰，库只是堆积。
+  遗传 = 版本与谱系；变异 = 改写、适配、组合；选择 = 真实任务结果，不是点赞。
+
+## 4. 复杂性系统与自动涌现：成立的条件
+
+涌现是真实现象，但不能被直接设计；它是三个条件同时成立的**结果**：
+
+1. 足够多、足够异质的单元；
+2. 一个真实的适应度信号（真实任务的成功/失败，不是投票，不是自报）；
+3. 可复制、可淘汰的机制。
+
+真正可能涌现的是具体的：组合工作流（A+B 完成 C）、能力生态（变体在真实结果中竞争）、
+需求缺口（失败任务暴露的新能力需求）、失效知识（哪类任务在什么条件下会失败）。
+
+**警惕用复杂性科学的词汇给自己讲故事，把“会进化的系统”当作已经拥有的能力。**
+
+## 5. 对本仓库的约束（设计规则）
+
+1. 任何进入目录的对象都必须投影为能力单元；缺字段如实为空。
+2. 验证状态只能由证据产生：`self-validated` 仅作者自验，不能冒充外部验证；
+   `verified` 指 compute-recycling 的策划复核（review-only），也不是独立复跑。
+3. 复用 = 被真实调用/组合，不是阅读/点赞；复用事件只追加。
+4. 演化 = 基于真实结果的晋升/降级/淘汰。
+5. 度量：**复用率、组合增益、资产半衰期**，与 compute-recycling 的**回收率**成对。
+6. 目录的单一数据源是 `data/catalog.local.json`；它由 `data/db.json` 与
+   `data/compute-recycling.json` 确定性生成（`npm run catalog:build`）。
+
+## 6. 现状对照（2026-12-17，`npm run units:audit` 实测）
+
+35 条能力单元：9 条作者自验（`self-validated`）+ 22 条 compute-recycling 策划复核（`verified`）
++ 4 条通用原子未验证（`unverified`）。候选池 166 条不进入目录；已淘汰 4 条排除。
+
+| 五件套 | 填充情况 | 判断 |
+|---|---|---|
+| 工件 artifact | 26/35 有 `content_hash` 与执行步骤；9 条自有方法为文本体 | 基本成立 |
+| 契约 contract | **inputs 0/35，outputs 0/35，requirements 0/35** | 完全缺失 |
+| 证据 evidence | 22 条有 reviewed 记录；quality 26/35；无外部独立复跑 | 只有“策划复核/自验”档 |
+| 谱系 lineage | source 26/35；source_refs 6/35；relationships 0/35 | 有来源、无关系 |
+| 生命状态 lifecycle | 版本 26/35；日期 9/35；状态三档已标 | 骨架成立 |
+
+结论：**这是“能力单元的形状”，还不是“会进化的系统”。** 下一步按顺序：
+补契约 → 复用事件通电（KV）→ 真实复用数据 → 复用率/组合增益/半衰期。
+
+## 7. 相关
+
+- [POSITIONING.md](POSITIONING.md)：现在是什么、不是什么、与 compute-recycling 的分工
+- [ASSET-STANDARD.md](ASSET-STANDARD.md)：capability-manifest 1.1（外部资产的原始标准）
+- [REVIEW-2026-12-17.md](REVIEW-2026-12-17.md)：本次全面评审与重构记录
+- [ADR-0003-CAPABILITY-COMPRESSION.md](ADR-0003-CAPABILITY-COMPRESSION.md)：压缩表示与复用驱动的决策

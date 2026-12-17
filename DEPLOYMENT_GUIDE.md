@@ -8,7 +8,7 @@ API 只提供检索与读取，不写数据库、不需要登录，因此**无�
 ### 1. 检查文件完整性
 
 - ✅ `functions/api/[[path]].js` — 只读 API（健康检查、三库列表、节点详情、跨库检索）
-- ✅ `data/db.json` — 目录数据源；改动后运行 `node scripts/sync-fallback-nodes.mjs` 同步进 API
+- ✅ `data/db.json` — 目录数据源；改动后运行 `npm run catalog:build` 重新生成 `data/catalog.local.json`（API 数据源）
 - ✅ `assets/`、`index.html`、四个库页 — 前端
 - ✅ `.github/workflows/` — CI 与 GitHub Pages 部署
 
@@ -64,7 +64,7 @@ npm run check:dist
 5. **验证接口**
 
    - `https://aiknowledgebank.pages.dev/api/health` — 应返回 `"mode": "read-only"`
-   - `https://aiknowledgebank.pages.dev/api/vaults` — 应返回 `"source": "fallback"` 与三库分组
+   - `https://aiknowledgebank.pages.dev/api/vaults` — 应返回 `"source": "snapshot"` 与三库分组（knowledge 3 / tools 29 / cases 3）
    - 搜索示例：`https://aiknowledgebank.pages.dev/api/search?q=marketing&locale=zh`
    - 无命中查询必须返回空结果集（不要把「没有匹配」当成接口故障）
 
@@ -143,10 +143,10 @@ npm run check:dist
 当前版本只对**空查询**补足三库覆盖；带查询且无命中时返回空结果集。
 如果仍看到这个现象，说明部署的是旧代码。
 
-### Q: 首页显示「演示数据模式」
+### Q: 首页显示「只读快照」
 
-**A**: 正常。当前 API 服务的是固定快照（`source: fallback`），没有实时数据库。
-首页的连接状态指示器会如实显示数据来源，不应把它理解为故障。
+**A**: 正常。当前 API 服务的是只读快照（`source: snapshot`），没有实时数据库。
+首页的连接状态指示器会如实显示数据来源（只读快照），不应把它理解为故障。
 
 ---
 

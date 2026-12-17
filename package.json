@@ -5,10 +5,8 @@
   "type": "module",
   "description": "A Complex Adaptive System for human skill evolution in the AI era",
   "scripts": {
-    "dev": "npm run pages:generate && vite",
-    "dev:local": "node server/dev-server.mjs",
-    "pages:generate": "node scripts/build-vault-pages.mjs",
-    "build": "npm run pages:generate && tsc && vite build",
+    "dev": "vite",
+    "build": "tsc && vite build",
     "preview": "npm run build && wrangler dev",
     "lint": "eslint . --max-warnings 0",
     "check:text": "node scripts/check-text-health.mjs",
@@ -22,7 +20,8 @@
     "catalog:ingest": "node scripts/catalog-ingest.mjs",
     "catalog:check:phase1": "node scripts/phase1-import.mjs --check",
     "github:discover": "node scripts/github-capability-discovery.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "units:audit": "node scripts/audit-units.mjs"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.42.2",
