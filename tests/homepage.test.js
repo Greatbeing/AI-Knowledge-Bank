@@ -49,6 +49,14 @@ describe('concept-stage homepage: external-layer intelligence', () => {
     expect(homepage).toContain('不执行能力');
   });
 
+  it('turns the MVP result into a portable capability pack for agents', () => {
+    expect(homepage).toContain('id="mvp-copy"');
+    expect(homepage).toContain('复制能力包给 Agent');
+    expect(homepage).toContain('akb.capability-route/0.1');
+    expect(homepage).toContain('buildCapabilityPack');
+    expect(homepage).toContain('本包不包含执行权限');
+  });
+
   it('keeps the honest status note small but present', () => {
     expect(homepage).toContain('0/35');
     expect(homepage).toContain('REUSE_EVENTS');

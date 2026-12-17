@@ -164,6 +164,10 @@
     .mvp-card .mvp-reason { color: #303844; }
     .mvp-card .unit-more { display: inline-block; }
     .mvp-empty { font-size: 13px; color: var(--faint); margin: 14px 0 0; }
+    .mvp-copy-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+    .mvp-copy-row .btn { min-height: 42px; }
+    .copy-feedback { font-family: var(--mono); font-size: 12px; color: var(--jade); }
+    .copy-feedback.is-error { color: var(--amber); }
     @media (max-width: 860px) { .mvp-result { grid-template-columns: 1fr; } .mvp-form { flex-direction: column; } .mvp-form button { height: 48px; } }
 
     /* ---------- catalog ---------- */
@@ -437,7 +441,7 @@
             <span class="sec-id">05 / 一分钟体验 · MVP</span>
             <h2>丢给它一个任务，<br />看它给出什么。</h2>
           </div>
-          <p>这是现在的 MVP：在这份只读快照里检索、排序，给你一条可以照着走的能力路径。不是大模型生成，不调用模型，不执行能力，也不保存你的输入。</p>
+          <p>这是现在的 MVP：在这份只读快照里检索、排序，给你一条可以照着走的能力路径。你还可以把路径复制成“能力包”交给自己的 agent。不是大模型生成，不调用模型，不执行能力，也不保存你的输入。</p>
         </div>
         <form class="mvp-form" id="mvp-form">
           <input id="mvp-query" name="q" type="search" placeholder="例如：模型选型怎么评测" aria-label="描述你的任务" autocomplete="off" value="模型选型怎么评测" />
@@ -452,6 +456,10 @@
         </div>
         <p class="catalog-count" id="mvp-status">体验加载中…</p>
         <div class="mvp-result" id="mvp-result"></div>
+        <div class="mvp-copy-row">
+          <button type="button" class="btn" id="mvp-copy" disabled>复制能力包给 Agent →</button>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
       </div>
     </section>
 
@@ -570,7 +578,7 @@
       ["cases", "03 案例 · case", "真实结果与证据"]
     ];
 
-    const state = { units: [], status: "all", kind: "all", query: "" };
+    const state = { units: [], status: "all", kind: "all", query: "", mvp: { query: "", items: {} } };
     const grid = document.getElementById("catalog-grid");
     const emptyEl = document.getElementById("catalog-empty");
     const countEl = document.getElementById("catalog-count");
@@ -580,6 +588,8 @@
     const mvpQuery = document.getElementById("mvp-query");
     const mvpResult = document.getElementById("mvp-result");
     const mvpStatus = document.getElementById("mvp-status");
+    const mvpCopy = document.getElementById("mvp-copy");
+    const copyFeedback = document.getElementById("copy-feedback");
     const DEFAULT_QUERY = "模型选型怎么评测";
 
     const statusOf = (unit) => unit.evidence?.verification?.status || "unverified";
@@ -810,6 +820,7 @@
       mvpResult.replaceChildren();
       let found = 0;
       const results = payload.results || {};
+      state.mvp = { query, items: results };
       MVP_LAYERS.forEach(([key, label, hint]) => {
         const column = h("div", "mvp-layer");
         const step = h("div", "mvp-step");
@@ -837,6 +848,60 @@
       mvpStatus.textContent = found
         ? "为 “" + query + "” 找到 " + found + " 层候选 · 知识 → 工具 → 案例 · 点击卡片看五件套"
         : "没有匹配到能力单元。换一个说法，或浏览下面的目录。";
+      mvpCopy.disabled = found === 0;
+      copyFeedback.textContent = "";
+      copyFeedback.classList.remove("is-error");
+    }
+
+    function buildCapabilityPack() {
+      const route = MVP_LAYERS.map(([key, label], index) => {
+        const item = Array.isArray(state.mvp.items[key]) ? state.mvp.items[key][0] : null;
+        if (!item) return null;
+        const full = state.units.find((candidate) => candidate.id === item.id) || null;
+        return {
+          step: index + 1,
+          layer: key,
+          label: label.replace(/^\d+\s*/, ""),
+          asset_id: item.id,
+          name: item.title,
+          status: item.validation_status || "unverified",
+          summary: item.summary || "",
+          reason: item.recommendation_reason || "",
+          contract: full?.contract ?? null,
+          evidence: full?.evidence ?? null,
+          lineage: full?.lineage ?? null,
+          note: "候选路径，未执行；使用前请核对契约、证据与来源。"
+        };
+      }).filter(Boolean);
+      return JSON.stringify({
+        schema: "akb.capability-route/0.1",
+        created_at: new Date().toISOString(),
+        source: {
+          site: "AI Knowledge Bank",
+          endpoint: "/api/search",
+          snapshot: "data/catalog.local.json"
+        },
+        task: state.mvp.query,
+        route,
+        instruction: "请把本能力包当作候选路径：先逐条核对契约、证据与来源，再决定是否调用或组合；本包不包含执行权限。"
+      }, null, 2);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      textarea.remove();
+      if (!copied) throw new Error("复制失败");
     }
 
     async function runMvp(query) {
@@ -844,6 +909,9 @@
       if (!q) return;
       mvpStatus.textContent = "正在检索…";
       mvpResult.replaceChildren();
+      mvpCopy.disabled = true;
+      copyFeedback.textContent = "";
+      copyFeedback.classList.remove("is-error");
       try {
         const response = await fetch(apiBase() + "/api/search?q=" + encodeURIComponent(q) + "&locale=zh&limit=3");
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -866,6 +934,16 @@
     mvpResult.addEventListener("click", (event) => {
       const card = event.target instanceof Element ? event.target.closest("[data-unit-id]") : null;
       if (card) openById(card.dataset.unitId);
+    });
+    mvpCopy.addEventListener("click", async () => {
+      try {
+        await copyText(buildCapabilityPack());
+        copyFeedback.textContent = "已复制 · 可直接粘贴给 Agent";
+        copyFeedback.classList.remove("is-error");
+      } catch (error) {
+        copyFeedback.textContent = "复制失败：" + (error && error.message ? error.message : "浏览器不支持");
+        copyFeedback.classList.add("is-error");
+      }
     });
 
     async function loadCatalog() {
