@@ -1,10 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const requiredPages = [
-  'index.html',
-  'portfolio.html'
-];
+const requiredPages = ['index.html'];
 
 // Files referenced by absolute URL or by platform convention. Vite only
 // copies them into dist when they live under public/, so guard against

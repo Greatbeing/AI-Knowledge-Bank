@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import viteConfig from '../vite.config.js';
 import packageJson from '../package.json';
 
-const REQUIRED_ENTRIES = ['main', 'portfolio'];
+const REQUIRED_ENTRIES = ['main'];
 
 describe('Vite production pages', () => {
   it('builds every public page as a first-class entry', () => {
@@ -16,7 +16,7 @@ describe('Vite production pages', () => {
 
   it('no longer ships the old vault / community page entries', () => {
     const inputs = viteConfig.build.rollupOptions.input;
-    for (const retired of ['knowledge', 'tools', 'cases', 'community', 'dashboard']) {
+    for (const retired of ['portfolio', 'knowledge', 'tools', 'cases', 'community', 'dashboard']) {
       expect(inputs[retired], retired).toBeUndefined();
     }
   });
