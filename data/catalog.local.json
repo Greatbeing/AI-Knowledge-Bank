@@ -1,99 +1,214 @@
 {
-  "schema_version": "1.0",
-  "purpose": "Read-only capability catalog compressed from local knowledge nodes; safe to regenerate from data/db.json.",
+  "schema_version": "2.0",
+  "unit_version": "1.0",
+  "purpose": "Read-only capability units compressed from data/db.json and the compute-recycling visible layer. Missing evidence is null, never invented.",
   "record_count": 35,
   "records": [
     {
-      "asset_id": "case-alert-false-positive-fix",
+      "unit_version": "1.0",
+      "id": "case-alert-false-positive-fix",
       "kind": "case",
+      "vault": "cases",
       "name": "告警误报的回归修复记录",
-      "description": "一次真实误报的复盘，比十篇「如何做好告警」的理论更能说明问题。",
       "summary": "真实误报：一条新闻因含地名被命中不相关告警；修复把关键词平铺改为实体短语分层，并加向后兼容的回归用例。误报率下降，且不再误伤真阳性。",
+      "description": "一次真实误报的复盘，比十篇「如何做好告警」的理论更能说明问题。",
       "tags": [
         "告警",
         "回归",
         "案例"
       ],
-      "provenance": {
-        "vault": "case",
-        "status": "validated",
-        "source_refs": [
-          "AI-Knowledge-Bank/WORKFLOW_GUIDE.md"
-        ],
-        "language": "zh",
-        "created_at": "2026-11-16T05:00:00.000Z"
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
+        "source_refs": [],
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-16T05:00:00.000Z",
+        "updated_at": "2026-11-23T07:00:00.000Z"
       }
     },
     {
-      "asset_id": "case-blind-eval-writing-engine",
+      "unit_version": "1.0",
+      "id": "case-blind-eval-writing-engine",
       "kind": "case",
+      "vault": "cases",
       "name": "用盲评证明「写作引擎」有用",
-      "description": "写作是主观领域，没有对照就没有说服力；盲评是把「主张」变成「证据」的 cheapest 办法。",
       "summary": "同题四体盲排：裸模型 baseline + 三个写作引擎，同模型同温度、隐藏出处，让评分者盲排。产出的是「用了比不用好」的胜率与可分性结论，而不是自评「我觉得挺好」。",
+      "description": "写作是主观领域，没有对照就没有说服力；盲评是把「主张」变成「证据」的 cheapest 办法。",
       "tags": [
         "写作",
         "案例",
         "评测"
       ],
-      "provenance": {
-        "vault": "case",
-        "status": "validated",
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
         "source_refs": [
           "AI-Knowledge-Bank/README.md"
         ],
-        "language": "zh",
-        "created_at": "2026-11-15T03:00:00.000Z"
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-15T03:00:00.000Z",
+        "updated_at": "2026-11-24T06:00:00.000Z"
       }
     },
     {
-      "asset_id": "case-claimed-vs-measured",
+      "unit_version": "1.0",
+      "id": "case-claimed-vs-measured",
       "kind": "case",
+      "vault": "cases",
       "name": "「宣称可用」对不上「实测可用」",
-      "description": "这是「测出来的分数」相对「宣称」最直接的价值证明。",
       "summary": "某网关宣称近百个模型，默认路由却把响应几十秒的排在前、快的排在后面。一次实测就暴露「宣称」与「实测」的差距，据此改为按测出来的分数路由。",
+      "description": "这是「测出来的分数」相对「宣称」最直接的价值证明。",
       "tags": [
         "案例",
         "模型路由",
         "证据"
       ],
-      "provenance": {
-        "vault": "case",
-        "status": "validated",
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
         "source_refs": [
           "AI-Knowledge-Bank/README.md"
         ],
-        "language": "zh",
-        "created_at": "2026-11-14T02:00:00.000Z"
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-14T02:00:00.000Z",
+        "updated_at": "2026-11-21T09:00:00.000Z"
       }
     },
     {
-      "asset_id": "ce.general.claim_decomposition",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "ce.general.claim_decomposition",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "主张拆解",
-      "description": "把一段论述拆成可逐条检验的原子主张，区分事实、推断与价值判断。",
       "summary": "把一段论述拆成可逐条检验的原子主张，区分事实、推断与价值判断。",
+      "description": "把一段论述拆成可逐条检验的原子主张，区分事实、推断与价值判断。",
       "tags": [
         "family:主张拆解",
         "origin:compute-recycling",
         "origin:general",
         "verification"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "unverified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/cognitive-engine"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "1a082097cbd00f0bb18d04bda8c5a02b6118b1d53859ef114b95acf91d63424d",
+        "execution": {
+          "steps": [
+            "逐句找出断言",
+            "每条标注类型：事实／推断／价值判断",
+            "为推断写出它依赖的前提",
+            "合并重复主张，输出编号清单"
+          ],
+          "step_count": 4
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "unverified",
+          "method": "none"
+        },
+        "quality": {
+          "completeness": null,
+          "summary_quality": "real",
+          "examples": 0,
+          "failure_modes": 2
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "cognitive-engine",
+          "commit": "",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "discovered",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "ce.general.counterexample_search",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "ce.general.counterexample_search",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "反例挑战",
-      "description": "为宽泛、因果或全称主张寻找可信反例，并据此收窄主张范围。",
       "summary": "为宽泛、因果或全称主张寻找可信反例，并据此收窄主张范围。",
+      "description": "为宽泛、因果或全称主张寻找可信反例，并据此收窄主张范围。",
       "tags": [
         "adversarial",
         "family:反例挑战",
@@ -101,22 +216,65 @@
         "origin:general",
         "verification"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "unverified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/spec/COGNITIVE_PRIMITIVES_SPEC.md §7"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "bbe7c048ffa0002e2dcec97c4c92c6bfadad4fdd875659d78f520cfd612e1cb4",
+        "execution": {
+          "steps": [
+            "识别主张的范围与量词",
+            "推出主张成立的必要条件",
+            "搜索边界情形与反例",
+            "评估反例是否有效",
+            "改写主张的适用范围"
+          ],
+          "step_count": 5
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "unverified",
+          "method": "none"
+        },
+        "quality": {
+          "completeness": null,
+          "summary_quality": "real",
+          "examples": 0,
+          "failure_modes": 3
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "spec/COGNITIVE_PRIMITIVES_SPEC.md §7",
+          "commit": "",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "discovered",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "ce.general.evidence_grounding",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "ce.general.evidence_grounding",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "证据绑定",
-      "description": "把每条结论绑定到给定素材中的具体出处，找不到出处的标为无支撑。",
       "summary": "把每条结论绑定到给定素材中的具体出处，找不到出处的标为无支撑。",
+      "description": "把每条结论绑定到给定素材中的具体出处，找不到出处的标为无支撑。",
       "tags": [
         "family:证据绑定",
         "origin:compute-recycling",
@@ -124,22 +282,64 @@
         "provenance",
         "verification"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "unverified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/cognitive-engine"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "985befcdab13b03d705df76fa95d02092c9432a6ea526e45be1fbba4a460453b",
+        "execution": {
+          "steps": [
+            "对每条结论在素材中查找支持片段",
+            "记录出处编号",
+            "标注支持强度：直接／间接／无",
+            "删除或改写无支撑的陈述"
+          ],
+          "step_count": 4
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "unverified",
+          "method": "none"
+        },
+        "quality": {
+          "completeness": null,
+          "summary_quality": "real",
+          "examples": 0,
+          "failure_modes": 2
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "cognitive-engine",
+          "commit": "",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "discovered",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "ce.general.redline_audit",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "ce.general.redline_audit",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "红线审查",
-      "description": "按预先声明的硬约束逐条审查产出，每处违规给出位置和改法。",
       "summary": "按预先声明的硬约束逐条审查产出，每处违规给出位置和改法。",
+      "description": "按预先声明的硬约束逐条审查产出，每处违规给出位置和改法。",
       "tags": [
         "constraint",
         "family:红线审查",
@@ -147,148 +347,330 @@
         "origin:general",
         "verification"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "unverified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/writing-engines 红线审查机制的通用化"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "a5a701edc82ca1a0121c67b3b2810ac67bb979e157cea9f4c29f203e5cd4bc06",
+        "execution": {
+          "steps": [
+            "逐条读取红线",
+            "在草稿中定位所有违规处",
+            "为每处写出替换方案",
+            "复查修改后不引入新违规"
+          ],
+          "step_count": 4
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "unverified",
+          "method": "none"
+        },
+        "quality": {
+          "completeness": null,
+          "summary_quality": "real",
+          "examples": 0,
+          "failure_modes": 2
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "writing-engines 红线审查机制的通用化",
+          "commit": "",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "discovered",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "kb-cite-or-drop",
+      "unit_version": "1.0",
+      "id": "kb-cite-or-drop",
       "kind": "knowledge",
+      "vault": "knowledge",
       "name": "有出处才入库，核不过就丢掉",
-      "description": "把「知识库」和「模型幻觉」隔开的最小纪律；否则库越大越不可信。",
       "summary": "知识条目里的每条事实必须能指回可核的材料；引用的数字/年份要能在原文里找到。不通过就丢弃，而不是先写进去再补来源。没有出处的知识只是观点。",
+      "description": "把「知识库」和「模型幻觉」隔开的最小纪律；否则库越大越不可信。",
       "tags": [
         "原则",
         "反幻觉",
         "证据"
       ],
-      "provenance": {
-        "vault": "knowledge",
-        "status": "validated",
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
         "source_refs": [
           "AI-Knowledge-Bank/DEVELOPMENT.md"
         ],
-        "language": "zh",
-        "created_at": "2026-11-19T06:00:00.000Z"
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-19T06:00:00.000Z",
+        "updated_at": "2026-11-23T12:00:00.000Z"
       }
     },
     {
-      "asset_id": "kb-define-acceptance-first",
+      "unit_version": "1.0",
+      "id": "kb-define-acceptance-first",
       "kind": "knowledge",
+      "vault": "knowledge",
       "name": "先定验收标准，再选工具",
-      "description": "大多数 AI 项目失败在开工前没定义「对」，而不是工具不够强。",
       "summary": "拿到一个模糊的 AI 需求，先写清「怎样算做对了」——可核的验收指标、必须保留的人工确认点、出错时的兜底。验收没定义之前，不选模型、不写 Prompt。",
+      "description": "大多数 AI 项目失败在开工前没定义「对」，而不是工具不够强。",
       "tags": [
         "方法",
         "需求",
         "验收"
       ],
-      "provenance": {
-        "vault": "knowledge",
-        "status": "validated",
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
         "source_refs": [
           "AI-Knowledge-Bank/DEVELOPMENT.md"
         ],
-        "language": "zh",
-        "created_at": "2026-11-20T02:00:00.000Z"
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-20T02:00:00.000Z",
+        "updated_at": "2026-11-24T09:00:00.000Z"
       }
     },
     {
-      "asset_id": "kb-numbers-by-code-words-by-model",
+      "unit_version": "1.0",
+      "id": "kb-numbers-by-code-words-by-model",
       "kind": "knowledge",
+      "vault": "knowledge",
       "name": "数字由代码算，模型只写字",
-      "description": "让 LLM 直接算数是幻觉与错误的头号来源；分离后错误可定位、可复算。",
       "summary": "可核的数字（金额、涨跌、计数、比例）一律由确定性代码算好，大模型只负责把结论写成人话，不参与算数。生成与核对分离，避免一本正经地算错。",
+      "description": "让 LLM 直接算数是幻觉与错误的头号来源；分离后错误可定位、可复算。",
       "tags": [
         "LLM",
         "原则",
         "可靠性"
       ],
-      "provenance": {
-        "vault": "knowledge",
-        "status": "validated",
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
         "source_refs": [
           "AI-Knowledge-Bank/DEVELOPMENT.md"
         ],
-        "language": "zh",
-        "created_at": "2026-11-18T03:30:00.000Z"
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-18T03:30:00.000Z",
+        "updated_at": "2026-11-25T01:10:00.000Z"
       }
     },
     {
-      "asset_id": "tool-anti-hallucination-prompt",
+      "unit_version": "1.0",
+      "id": "tool-anti-hallucination-prompt",
       "kind": "tool",
+      "vault": "tools",
       "name": "反幻觉 Prompt 边界模板",
-      "description": "高风险场景（财务/医疗/对外发布）先把边界写进 Prompt，比事后审查便宜得多。",
       "summary": "一段可直接套用的 System 骨架：声明未知如何处理、事实必须带来源、把「生成」与「判断」拆成两步、关键决策保留人工复核、明确禁止猜测的范围。",
+      "description": "高风险场景（财务/医疗/对外发布）先把边界写进 Prompt，比事后审查便宜得多。",
       "tags": [
         "Prompt",
         "安全",
         "工具"
       ],
-      "provenance": {
-        "vault": "tool",
-        "status": "validated",
-        "source_refs": [
-          "AI-Knowledge-Bank/WORKFLOW_GUIDE.md"
-        ],
-        "language": "zh",
-        "created_at": "2026-11-21T02:00:00.000Z"
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
+        "source_refs": [],
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-21T02:00:00.000Z",
+        "updated_at": "2026-11-24T03:00:00.000Z"
       }
     },
     {
-      "asset_id": "tool-failure-review-template",
+      "unit_version": "1.0",
+      "id": "tool-failure-review-template",
       "kind": "tool",
+      "vault": "tools",
       "name": "失败复盘与回归用例模板",
-      "description": "把「踩过的坑」沉淀成可自动重放的用例，是团队不再重复踩坑的最省事办法。",
       "summary": "一次线上错误 → 记录触发条件、根因、修复、以及一条能复现它的回归用例。修复必须带用例，否则同样的错会再来一次。",
+      "description": "把「踩过的坑」沉淀成可自动重放的用例，是团队不再重复踩坑的最省事办法。",
       "tags": [
         "回归",
         "复盘",
         "工具"
       ],
-      "provenance": {
-        "vault": "tool",
-        "status": "validated",
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
         "source_refs": [
           "AI-Knowledge-Bank/DEVELOPMENT.md"
         ],
-        "language": "zh",
-        "created_at": "2026-11-17T08:00:00.000Z"
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-17T08:00:00.000Z",
+        "updated_at": "2026-11-22T08:00:00.000Z"
       }
     },
     {
-      "asset_id": "tool-model-probe-scoring",
+      "unit_version": "1.0",
+      "id": "tool-model-probe-scoring",
       "kind": "tool",
+      "vault": "tools",
       "name": "模型实测打分脚本",
-      "description": "「宣称可用」和「真能用」经常是两回事，选型要测出来的分数。",
       "summary": "对同一批请求实测每个模型的成功率、延迟与稳定性；成功率用置信下界、样本少打折，输出可排序的评分表，用来选型与路由，而不是看排行榜宣称。",
+      "description": "「宣称可用」和「真能用」经常是两回事，选型要测出来的分数。",
       "tags": [
         "工具",
         "模型路由",
         "评测"
       ],
-      "provenance": {
-        "vault": "tool",
-        "status": "validated",
-        "source_refs": [
-          "AI-Knowledge-Bank/WORKFLOW_GUIDE.md"
-        ],
-        "language": "zh",
-        "created_at": "2026-11-22T05:00:00.000Z"
+      "language": "zh",
+      "artifact": {
+        "form": "method-note",
+        "content_hash": null,
+        "execution": null
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "self-validated",
+          "method": "author"
+        },
+        "quality": null
+      },
+      "lineage": {
+        "source": null,
+        "source_refs": [],
+        "relationships": []
+      },
+      "lifecycle": {
+        "state": "validated",
+        "version": null,
+        "created_at": "2026-11-22T05:00:00.000Z",
+        "updated_at": "2026-11-25T02:00:00.000Z"
       }
     },
     {
-      "asset_id": "we.acheng.a10",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.acheng.a10",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "冷收",
-      "description": "冷收",
       "summary": "冷收",
+      "description": "冷收",
       "tags": [
         "acheng-writing",
         "family:不收的收尾",
@@ -296,22 +678,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/acheng-writing/references/atom-ops.md### 10. 冷收"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "3a11da9e7660abc2f60d5d9a8919116c7ad306f6c2902a1924676eaa0ab3260d",
+        "execution": {
+          "steps": [
+            "冷收"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "acheng-writing/references/atom-ops.md### 10. 冷收",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.acheng.a2",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.acheng.a2",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "吃相",
-      "description": "吃相",
       "summary": "吃相",
+      "description": "吃相",
       "tags": [
         "acheng-writing",
         "family:冷笔白描",
@@ -319,22 +745,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/acheng-writing/references/atom-ops.md### 2. 吃相"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "659f888d284e9e8ae628f647023e1a3de2213e7d8006b23e84e5003bff5ccbdc",
+        "execution": {
+          "steps": [
+            "吃相"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "acheng-writing/references/atom-ops.md### 2. 吃相",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.guanfang.a4",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.guanfang.a4",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "数据并举",
-      "description": "数据并举",
       "summary": "数据并举",
+      "description": "数据并举",
       "tags": [
         "family:数据压舱",
         "family:数据压舱",
@@ -342,22 +812,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/guanfang-writing/references/atom-ops.md### 4. 数据并举"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "0b309353791fd2792885082efabcf5e866cdc510ccc9017ac939f969093f2c0a",
+        "execution": {
+          "steps": [
+            "数据并举"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "guanfang-writing/references/atom-ops.md### 4. 数据并举",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.guanfang.a9",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.guanfang.a9",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "辩证回应",
-      "description": "辩证回应",
       "summary": "辩证回应",
+      "description": "辩证回应",
       "tags": [
         "family:预设驳论",
         "family:预设驳论",
@@ -365,22 +879,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/guanfang-writing/references/atom-ops.md### 9. 辩证回应"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "43f38cb1dd3f90e164f5693b62d87b5302d60a48750f82ba63e3c34fff52e359",
+        "execution": {
+          "steps": [
+            "辩证回应"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "guanfang-writing/references/atom-ops.md### 9. 辩证回应",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.jinyong.a5",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.jinyong.a5",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "反转揭底",
-      "description": "反转揭底",
       "summary": "反转揭底",
+      "description": "反转揭底",
       "tags": [
         "family:反转揭底",
         "family:反转揭底",
@@ -388,22 +946,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/jinyong-writing/references/atom-ops.md### 5. 反转揭底"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "c3c6da754c7565c39dc8ea0ed7d9532cb38f8c1d37f651f476ba7377f225ee7c",
+        "execution": {
+          "steps": [
+            "反转揭底"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "jinyong-writing/references/atom-ops.md### 5. 反转揭底",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.lijuan.a2",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.lijuan.a2",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "琐事铺满",
-      "description": "琐事铺满",
       "summary": "琐事铺满",
+      "description": "琐事铺满",
       "tags": [
         "family:冷笔白描",
         "family:冷笔白描",
@@ -411,22 +1013,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/lijuan-writing/references/atom-ops.md### 2. 琐事铺满"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "1bab9440e0e7e99cd3d3e1e331f85a71156759ce582b6b680a5ecb0e372c720d",
+        "execution": {
+          "steps": [
+            "琐事铺满"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "lijuan-writing/references/atom-ops.md### 2. 琐事铺满",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.luxun.a1",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.luxun.a1",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "小处切入",
-      "description": "小处切入",
       "summary": "小处切入",
+      "description": "小处切入",
       "tags": [
         "family:小处起笔",
         "family:小处起笔",
@@ -434,22 +1080,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 1. 小处切入"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "a5b566cea067ea96e9aa79b127d0fa101dc35721317ca3c36fa62d29866a97b7",
+        "execution": {
+          "steps": [
+            "小处切入"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only-with-source-evidence",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "luxun-writing/references/atom-ops.md### 1. 小处切入",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.luxun.a10",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.luxun.a10",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "不收的收尾",
-      "description": "不收的收尾",
       "summary": "不收的收尾",
+      "description": "不收的收尾",
       "tags": [
         "family:不收的收尾",
         "family:不收的收尾",
@@ -457,22 +1147,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 10. 不收的收尾"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "a9d042a498f135b89d542b7accb06035440ba5dcef0d76f2ca3683784f126f60",
+        "execution": {
+          "steps": [
+            "不收的收尾"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only-with-source-evidence",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "luxun-writing/references/atom-ops.md### 10. 不收的收尾",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.luxun.a3",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.luxun.a3",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "揭底一句",
-      "description": "揭底一句",
       "summary": "揭底一句",
+      "description": "揭底一句",
       "tags": [
         "family:金句断语",
         "family:金句断语",
@@ -480,22 +1214,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 3. 揭底一句"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "a729404bea963683235dab7603dbe6dbe6f304ae4ab403cfca0e84887ad4fc0e",
+        "execution": {
+          "steps": [
+            "揭底一句"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only-with-source-evidence",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "luxun-writing/references/atom-ops.md### 3. 揭底一句",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.luxun.a8",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.luxun.a8",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "自剖",
-      "description": "自剖",
       "summary": "自剖",
+      "description": "自剖",
       "tags": [
         "family:自嘲",
         "family:自嘲",
@@ -503,22 +1281,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/luxun-writing/references/atom-ops.md### 8. 自剖"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "e71ca5f456428db1ae31fc0678180e4b5fcda0399f8f8dae922dd52dddd0e36c",
+        "execution": {
+          "steps": [
+            "自剖"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only-with-source-evidence",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "luxun-writing/references/atom-ops.md### 8. 自剖",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.mao.a6",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.mao.a6",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "反面典型",
-      "description": "反面典型",
       "summary": "反面典型",
+      "description": "反面典型",
       "tags": [
         "family:典型画像",
         "family:典型画像",
@@ -526,22 +1348,66 @@
         "origin:compute-recycling",
         "origin:domain"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/mao-writing/references/atom-ops.md### 6. 反面典型"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "8af3ba75a90d97ef5330d156248483270e5832a5d03992d1c8de72e1457f123b",
+        "execution": {
+          "steps": [
+            "反面典型"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "mao-writing/references/atom-ops.md### 6. 反面典型",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.standup.a1",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.standup.a1",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "观察切口",
-      "description": "观察切口",
       "summary": "观察切口",
+      "description": "观察切口",
       "tags": [
         "family:小处起笔",
         "family:小处起笔",
@@ -549,22 +1415,66 @@
         "origin:domain",
         "standup-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/standup-writing/references/atom-ops.md### 1. 观察切口"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "9cd3740cef063c21db1420fcab04c98235c76357cae1f5cc3a90f926a990e503",
+        "execution": {
+          "steps": [
+            "观察切口"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "standup-writing/references/atom-ops.md### 1. 观察切口",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.standup.a2",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.standup.a2",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "铺垫-包袱",
-      "description": "铺垫-包袱",
       "summary": "铺垫-包袱",
+      "description": "铺垫-包袱",
       "tags": [
         "family:反转揭底",
         "family:反转揭底",
@@ -572,22 +1482,66 @@
         "origin:domain",
         "standup-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/standup-writing/references/atom-ops.md### 2. 铺垫-包袱"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "8082176b13088a4471b9645988f1a65a0bf182e2af90cc589951694d133a01ad",
+        "execution": {
+          "steps": [
+            "铺垫-包袱"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "standup-writing/references/atom-ops.md### 2. 铺垫-包袱",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.standup.a8",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.standup.a8",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "callback",
-      "description": "callback",
       "summary": "callback",
+      "description": "callback",
       "tags": [
         "family:回环呼应",
         "family:回环呼应",
@@ -595,22 +1549,66 @@
         "origin:domain",
         "standup-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/standup-writing/references/atom-ops.md### 8. callback"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "30bca3469f20e59025eae0f7d4a1785c772e2c3b7513337dd77caf757f59d498",
+        "execution": {
+          "steps": [
+            "callback"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "standup-writing/references/atom-ops.md### 8. callback",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.sushi.a4",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.sushi.a4",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "主客问答",
-      "description": "主客问答",
       "summary": "主客问答",
+      "description": "主客问答",
       "tags": [
         "family:预设驳论",
         "family:预设驳论",
@@ -618,22 +1616,66 @@
         "origin:domain",
         "sushi-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/sushi-writing/references/atom-ops.md### 4. 主客问答"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "d0ed7588bf8fb9fd4cb8c8ad6b87680b2409ee974b540b43b7e85e7e301c5360",
+        "execution": {
+          "steps": [
+            "主客问答"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "sushi-writing/references/atom-ops.md### 4. 主客问答",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.wangxiaobo.a1",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.wangxiaobo.a1",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "一本正经推演",
-      "description": "一本正经推演",
       "summary": "一本正经推演",
+      "description": "一本正经推演",
       "tags": [
         "family:正经夸张",
         "family:正经夸张",
@@ -641,22 +1683,66 @@
         "origin:domain",
         "wangxiaobo-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/wangxiaobo-writing/references/atom-ops.md### 1. 一本正经推演"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "94dfd4965ad3899c0690750823328c1b0362059dc376fbe4dbc63b043ced8da9",
+        "execution": {
+          "steps": [
+            "一本正经推演"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "wangxiaobo-writing/references/atom-ops.md### 1. 一本正经推演",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.wangzengqi.a4",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.wangzengqi.a4",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "几笔传神",
-      "description": "几笔传神",
       "summary": "几笔传神",
+      "description": "几笔传神",
       "tags": [
         "family:典型画像",
         "family:典型画像",
@@ -664,22 +1750,66 @@
         "origin:domain",
         "wangzengqi-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/wangzengqi-writing/references/atom-ops.md### 4. 几笔传神"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "d4f6b2931545577125b8b6287e9e7cc3094a071f77fb69338312187a632b8378",
+        "execution": {
+          "steps": [
+            "几笔传神"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "wangzengqi-writing/references/atom-ops.md### 4. 几笔传神",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.yuhua.a6",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.yuhua.a6",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "数字与账目",
-      "description": "数字与账目",
       "summary": "数字与账目",
+      "description": "数字与账目",
       "tags": [
         "family:数据压舱",
         "family:数据压舱",
@@ -687,22 +1817,66 @@
         "origin:domain",
         "yuhua-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/yuhua-writing/references/atom-ops.md### 6. 数字与账目"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "49f0f0df2719448f9ec28f61ca98f2b52d4cdd37d0be8c2964fa2990d955ca97",
+        "execution": {
+          "steps": [
+            "数字与账目"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "yuhua-writing/references/atom-ops.md### 6. 数字与账目",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.yuhua.a9",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.yuhua.a9",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "自嘲式幽默",
-      "description": "自嘲式幽默",
       "summary": "自嘲式幽默",
+      "description": "自嘲式幽默",
       "tags": [
         "family:自嘲",
         "family:自嘲",
@@ -710,22 +1884,66 @@
         "origin:domain",
         "yuhua-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/yuhua-writing/references/atom-ops.md### 9. 自嘲式幽默"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "3e1ee7afe5b756c68b5963d5c0042ac5e1be31a03e0cc6602b709d03c30986b0",
+        "execution": {
+          "steps": [
+            "自嘲式幽默"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "yuhua-writing/references/atom-ops.md### 9. 自嘲式幽默",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.zhangailing.a2",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.zhangailing.a2",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "刁钻比喻",
-      "description": "刁钻比喻",
       "summary": "刁钻比喻",
+      "description": "刁钻比喻",
       "tags": [
         "family:比喻",
         "family:比喻",
@@ -733,22 +1951,66 @@
         "origin:domain",
         "zhangailing-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/zhangailing-writing/references/atom-ops.md### 2. 刁钻比喻"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "9b5227875c502548c2656c5b9b397eaa8b3596a5eeb046f79a11818253cbce18",
+        "execution": {
+          "steps": [
+            "刁钻比喻"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "zhangailing-writing/references/atom-ops.md### 2. 刁钻比喻",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.zhexuan.a6",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.zhexuan.a6",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "升维 / 重新定义（Elevate & Redefine）",
-      "description": "升维 / 重新定义（Elevate & Redefine）",
       "summary": "升维 / 重新定义（Elevate & Redefine）",
+      "description": "升维 / 重新定义（Elevate & Redefine）",
       "tags": [
         "family:换层级",
         "family:换层级",
@@ -756,22 +2018,66 @@
         "origin:domain",
         "zhexuan-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/zhexuan-writing/references/atom-ops.md### 6. 升维 / 重新定义（Elevate & Redefine）"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "d59e67e396554765c8af2244b72730691ebda6fcd9ce2a1bbab6a14543bd1e41",
+        "execution": {
+          "steps": [
+            "升维 / 重新定义（Elevate & Redefine）"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "zhexuan-writing/references/atom-ops.md### 6. 升维 / 重新定义（Elevate & Redefine）",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     },
     {
-      "asset_id": "we.zhexuan.a8",
-      "kind": "tool",
+      "unit_version": "1.0",
+      "id": "we.zhexuan.a8",
+      "kind": "primitive",
+      "vault": "tools",
       "name": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
-      "description": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
       "summary": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
+      "description": "具体-抽象双层结构（Concrete-Abstract Sandwich）",
       "tags": [
         "family:换层级",
         "family:换层级",
@@ -779,14 +2085,56 @@
         "origin:domain",
         "zhexuan-writing"
       ],
-      "provenance": {
-        "vault": "tools",
-        "status": "verified",
-        "source_refs": [
-          "Greatbeing/compute-recycling/zhexuan-writing/references/atom-ops.md### 8. 具体-抽象双层结构（Concrete-Abstract Sandwich）"
-        ],
-        "language": "zh",
-        "created_at": null
+      "language": "zh",
+      "artifact": {
+        "form": "procedure",
+        "content_hash": "b34cde8d1797c7600d807c2d7b6b8e0747fcefc7d07581e65fa44bdca6139374",
+        "execution": {
+          "steps": [
+            "具体-抽象双层结构（Concrete-Abstract Sandwich）"
+          ],
+          "step_count": 1
+        }
+      },
+      "contract": {
+        "inputs": [],
+        "outputs": [],
+        "requirements": null
+      },
+      "evidence": {
+        "verification": {
+          "status": "verified",
+          "method": "curated review (compute-recycling)",
+          "reviewed": {
+            "kind": "review-only",
+            "by": "round12-audit",
+            "note": "passed curation bar; no experiment has selected it yet"
+          }
+        },
+        "quality": {
+          "completeness": 0,
+          "summary_quality": "placeholder",
+          "examples": 0,
+          "failure_modes": 0
+        }
+      },
+      "lineage": {
+        "source": {
+          "repo": "Greatbeing/compute-recycling",
+          "path": "zhexuan-writing/references/atom-ops.md### 8. 具体-抽象双层结构（Concrete-Abstract Sandwich）",
+          "commit": "17b0d53+index.2e1d0efa44b840d7",
+          "license": "MIT"
+        },
+        "source_refs": [],
+        "relationships": [],
+        "lineage": {}
+      },
+      "lifecycle": {
+        "state": "verified",
+        "version": "0.1.0",
+        "created_at": null,
+        "updated_at": null,
+        "import_layer": "A"
       }
     }
   ],

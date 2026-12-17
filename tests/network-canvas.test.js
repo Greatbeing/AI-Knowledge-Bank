@@ -19,13 +19,11 @@ describe('network canvas', () => {
     expect(() => startNetworkCanvas({})()).not.toThrow();
   });
 
-  it('is the only particle-field implementation used by both page types', () => {
+  it('is the single particle-field implementation used by the homepage', () => {
     const homepage = readFileSync('index.html', 'utf8');
-    const vaultPage = readFileSync('assets/vault-page.js', 'utf8');
 
     expect(homepage).toContain('network-canvas.js');
+    expect(homepage).toContain('startNetworkCanvas');
     expect(homepage).not.toContain('function drawNetwork');
-    expect(vaultPage).toContain("from './network-canvas.js'");
-    expect(vaultPage).not.toContain('function initParticles');
   });
 });

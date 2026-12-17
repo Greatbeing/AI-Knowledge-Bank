@@ -67,9 +67,7 @@
       "title": "反幻觉 Prompt 边界模板",
       "summary": "一段可直接套用的 System 骨架：声明未知如何处理、事实必须带来源、把「生成」与「判断」拆成两步、关键决策保留人工复核、明确禁止猜测的范围。",
       "recommendation_reason": "高风险场景（财务/医疗/对外发布）先把边界写进 Prompt，比事后审查便宜得多。",
-      "source_refs": [
-        "AI-Knowledge-Bank/WORKFLOW_GUIDE.md"
-      ],
+      "source_refs": [],
       "scenario_tags": [
         "工具",
         "Prompt",
@@ -86,9 +84,7 @@
       "title": "模型实测打分脚本",
       "summary": "对同一批请求实测每个模型的成功率、延迟与稳定性；成功率用置信下界、样本少打折，输出可排序的评分表，用来选型与路由，而不是看排行榜宣称。",
       "recommendation_reason": "「宣称可用」和「真能用」经常是两回事，选型要测出来的分数。",
-      "source_refs": [
-        "AI-Knowledge-Bank/WORKFLOW_GUIDE.md"
-      ],
+      "source_refs": [],
       "scenario_tags": [
         "工具",
         "评测",
@@ -143,9 +139,7 @@
       "title": "告警误报的回归修复记录",
       "summary": "真实误报：一条新闻因含地名被命中不相关告警；修复把关键词平铺改为实体短语分层，并加向后兼容的回归用例。误报率下降，且不再误伤真阳性。",
       "recommendation_reason": "一次真实误报的复盘，比十篇「如何做好告警」的理论更能说明问题。",
-      "source_refs": [
-        "AI-Knowledge-Bank/WORKFLOW_GUIDE.md"
-      ],
+      "source_refs": [],
       "scenario_tags": [
         "案例",
         "告警",
