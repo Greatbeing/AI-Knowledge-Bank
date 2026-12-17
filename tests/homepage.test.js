@@ -38,6 +38,8 @@ describe('concept-stage homepage: external-layer intelligence', () => {
     expect(homepage).toContain('不重复造轮子');
     expect(homepage).not.toContain('portfolio');
     expect(homepage).not.toContain('个人作品');
+    expect(homepage).not.toContain('作者自验');
+    expect(homepage).toContain('创建者自验');
   });
 
   it('offers an immediately usable MVP that calls the read-only search API', () => {
@@ -55,6 +57,15 @@ describe('concept-stage homepage: external-layer intelligence', () => {
     expect(homepage).toContain('akb.capability-route/0.1');
     expect(homepage).toContain('buildCapabilityPack');
     expect(homepage).toContain('本包不包含执行权限');
+    expect(homepage).toContain('contract_status');
+    expect(homepage).toContain('schemas/akb.capability-route.schema.json');
+  });
+
+  it('states the emergence threshold explicitly instead of claiming the system already evolves', () => {
+    expect(homepage).toContain('涌现门槛');
+    expect(homepage).toContain('0 条复用事件');
+    expect(homepage).toContain('0 条组合关系');
+    expect(homepage).toContain('这是骨架，不是会进化的系统');
   });
 
   it('keeps the honest status note small but present', () => {

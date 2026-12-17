@@ -7,6 +7,7 @@
 | 文档 | 用途 |
 |---|---|
 | [VISION.md](VISION.md) | 愿景与路线：两个沉积层（参数层 RSI ↔ 外部层）、目标、分工、路线图 |
+| [CAPABILITY-ROUTE.md](CAPABILITY-ROUTE.md) | 可移植能力包 `akb.capability-route/0.1` 的字段、诚实性约定与 schema |
 | [POSITIONING.md](POSITIONING.md) | 定位：是什么 / 不是什么 / 与 compute-recycling 的分工与数据流 |
 | [SEDIMENTATION.md](SEDIMENTATION.md) | 沉淀形态：能力单元五件套（工件/契约/证据/谱系/生命状态）与现状对照 |
 | [REVIEW-2026-12-17.md](REVIEW-2026-12-17.md) | 全面评审与系统重构：事实基线、问题清单、验证、未决项 |

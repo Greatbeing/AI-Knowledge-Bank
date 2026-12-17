@@ -102,6 +102,8 @@
     @media (max-width: 820px) { .layers { grid-template-columns: 1fr; } }
     .thesis { margin: 22px 0 46px; padding: 22px 26px; border-left: 3px solid var(--jade); background: rgba(255, 255, 255, .48); border-radius: 0 14px 14px 0; font-size: 16.5px; line-height: 1.85; color: #303844; }
     .thesis strong { color: var(--ink); }
+    .threshold-note { margin: -18px 0 46px; padding: 16px 22px; border: 1px dashed rgba(151, 89, 15, .45); border-radius: 14px; background: rgba(151, 89, 15, .06); font-size: 14px; line-height: 1.8; color: #4c4640; }
+    .threshold-note strong { color: var(--amber); }
 
     /* ---------- five piece ---------- */
     .pieces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
@@ -317,6 +319,7 @@
           真正值得沉淀的，不是模型已经知道的，而是<strong>模型没有的</strong>：<br />
           <strong>私有经验 · 环境约束 · 真实结果 · 判断标准。</strong>
         </blockquote>
+        <p class="threshold-note"><strong>涌现门槛：</strong>当前是 35 条能力单元 + 0 条复用事件 + 0 条组合关系——这是骨架，不是会进化的系统。涌现需要三件事同时成立：足够多且异质的单元、真实适应度信号（任务结果）、可复制可淘汰的机制。我们会先把这三件事一件件通电，而不是把“会进化”当成已有能力。</p>
         <div class="section-head">
           <div>
             <span class="sec-id">沉淀成什么</span>
@@ -459,6 +462,7 @@
         <div class="mvp-copy-row">
           <button type="button" class="btn" id="mvp-copy" disabled>复制能力包给 Agent →</button>
           <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+          <a class="link-inline" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/schemas/akb.capability-route.schema.json">能力包 schema ↗</a>
         </div>
       </div>
     </section>
@@ -487,7 +491,7 @@
         </div>
         <div class="chips" role="group" aria-label="按验证状态筛选">
           <button type="button" class="chip is-on" data-status-chip="all">全部 <b id="chip-all">—</b></button>
-          <button type="button" class="chip" data-status-chip="self-validated">作者自验 <b id="chip-self">—</b></button>
+          <button type="button" class="chip" data-status-chip="self-validated">创建者自验 <b id="chip-self">—</b></button>
           <button type="button" class="chip" data-status-chip="verified">已验证 <b id="chip-verified">—</b></button>
           <button type="button" class="chip" data-status-chip="unverified">未验证 <b id="chip-unverified">—</b></button>
         </div>
@@ -569,7 +573,7 @@
     import { startNetworkCanvas } from "./assets/network-canvas.js";
     startNetworkCanvas(document.getElementById("network-canvas"));
 
-    const STATUS_LABEL = { "self-validated": "作者自验", verified: "已验证", unverified: "未验证" };
+    const STATUS_LABEL = { "self-validated": "创建者自验", verified: "已验证", unverified: "未验证" };
     const KIND_LABEL = { knowledge: "知识 · knowledge", tool: "工具 · tool", primitive: "原子 · primitive", case: "案例 · case" };
     const FORM_LABEL = { "method-note": "方法笔记", procedure: "可执行步骤" };
     const MVP_LAYERS = [
@@ -616,7 +620,7 @@
       const unverified = count("unverified");
 
       const snap = document.getElementById("hero-snapshot");
-      if (snap) snap.textContent = "当前快照：" + total + " 条能力单元 · " + self + " 作者自验 · " + verified + " 策划复核 · " + unverified + " 未验证";
+      if (snap) snap.textContent = "当前快照：" + total + " 条能力单元 · " + self + " 创建者自验 · " + verified + " 策划复核 · " + unverified + " 未验证";
       document.getElementById("chip-all").textContent = total;
       const catalogTotal = document.getElementById("catalog-total");
       if (catalogTotal) catalogTotal.textContent = total;
@@ -858,6 +862,12 @@
         const item = Array.isArray(state.mvp.items[key]) ? state.mvp.items[key][0] : null;
         if (!item) return null;
         const full = state.units.find((candidate) => candidate.id === item.id) || null;
+        const contract = full?.contract ?? null;
+        const contractDeclared = Boolean(contract && (
+          Array.isArray(contract.inputs) && contract.inputs.length ||
+          Array.isArray(contract.outputs) && contract.outputs.length ||
+          contract.requirements != null
+        ));
         return {
           step: index + 1,
           layer: key,
@@ -867,10 +877,14 @@
           status: item.validation_status || "unverified",
           summary: item.summary || "",
           reason: item.recommendation_reason || "",
-          contract: full?.contract ?? null,
+          contract,
+          contract_status: contractDeclared ? "declared" : "unspecified",
+          requires_contract_review: !contractDeclared,
           evidence: full?.evidence ?? null,
           lineage: full?.lineage ?? null,
-          note: "候选路径，未执行；使用前请核对契约、证据与来源。"
+          note: contractDeclared
+            ? "候选路径，未执行；使用前请核对契约、证据与来源。"
+            : "候选路径，未执行；契约字段未声明，使用前必须自行确认输入、输出与前置条件。"
         };
       }).filter(Boolean);
       return JSON.stringify({
@@ -879,11 +893,12 @@
         source: {
           site: "AI Knowledge Bank",
           endpoint: "/api/search",
-          snapshot: "data/catalog.local.json"
+          snapshot: "data/catalog.local.json",
+          schema_url: "https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/schemas/akb.capability-route.schema.json"
         },
         task: state.mvp.query,
         route,
-        instruction: "请把本能力包当作候选路径：先逐条核对契约、证据与来源，再决定是否调用或组合；本包不包含执行权限。"
+        instruction: "请把本能力包当作候选路径：先逐条核对契约状态、证据与来源；contract_status=unspecified 时必须自行确认输入输出与前置条件。再决定是否调用或组合；本包不包含执行权限。"
       }, null, 2);
     }
 
