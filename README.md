@@ -30,6 +30,23 @@
 
 ---
 
+## Positioning / 定位
+
+**核心是智能复用：让智能资产基于复杂性系统自动进化。**
+存放与检索只是载体，进化才是目的。资产在这里被发现、组合、
+真实使用；使用信号（成功/失败、组合伙伴、成本）回流，驱动
+晋升、降级与淘汰。进化信号来自真实复用，不来自点赞。
+
+本仓库与 [算力回收 Compute Recycling](https://github.com/Greatbeing/compute-recycling)
+是同一系统的两半：算力回收管资产来源（提取 / 独立验证 /
+分级 / 回收率），本仓库管智能复用与进化（目录 / 检索 / 组合 /
+复用信号 / 进化度量）。仓库独立，数据层打通。
+
+完整定位（是什么/不是什么、分工与数据流、进化机制、度量、
+当前阶段与未实现部分）见 [docs/POSITIONING.md](docs/POSITIONING.md)。
+
+---
+
 ## Project Vision / 项目愿景
 
 **EN** | AI Knowledge Bank is a three-vault knowledge evolution system. It helps people turn scattered AI practices into reusable standards through personalized AI dispatch, branching, validation, discussion, voting, and emergence.

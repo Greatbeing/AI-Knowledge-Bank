@@ -1,0 +1,129 @@
+# Positioning / 定位
+
+> AI-Knowledge-Bank 的核心是**智能复用**：让智能资产基于复杂性
+> 系统自动进化。存放与检索只是载体，进化才是目的。
+>
+> The core of AI-Knowledge-Bank is **intelligence reuse**: letting
+> intelligence assets evolve automatically as a complex system.
+> Storage and retrieval are only the carrier; evolution is the point.
+
+## 是什么 / What it is
+
+一个智能资产的复用与进化系统。资产（知识、工具、案例、技能、
+工作流）在这里被发现、被组合、被真实使用；使用产生的信号
+（成功/失败、组合伙伴、成本）回流，驱动资产晋升、降级、淘汰
+与再组合。规则保持简单，靠规模与连接产生涌现——这是复杂性
+系统的进化方式，不是人工编目。
+
+An intelligence-reuse and evolution system. Assets (knowledge,
+tools, cases, skills, workflows) are discovered, composed, and
+actually used here; the signals from real use (success/failure,
+composition partners, cost) flow back and drive promotion,
+demotion, retirement, and recombination. Simple rules, scale and
+connection, emergence — evolution as a complex system, not manual
+cataloguing.
+
+## 不是什么 / What it is not
+
+- 不是静态知识库/课程站：条目数量不是目标，复用与进化才是。
+- 不是 Prompt 仓库或链接收藏夹：没有验证状态与使用信号的
+  条目只是候选，不是资产。
+- 不是社区投票站：进化信号来自真实复用（被调用、被组合、
+  结果如何），不来自点赞与讨论热度。
+- 不是资产的来源地：资产从哪里来、是否可信，由算力回收
+  （compute-recycling）负责，见下。
+
+## 与算力回收的分工 / Division of labor with Compute Recycling
+
+两个仓库是同一系统的两半，仓库保持独立，数据层打通：
+
+| | compute-recycling（算力回收） | AI-Knowledge-Bank（智能复用） |
+|---|---|---|
+| 职责 | 资产来源：提取 / 独立验证 / 分级 / 回收率度量 | 资产复用：目录 / 检索 / 组合 / 复用信号 / 进化度量 |
+| 回答的问题 | 历史算力沉淀里什么值得留下？凭什么可信？回收了多少？ | 资产被谁用了？和什么组合？效果如何？该晋升还是淘汰？ |
+| 核心度量 | 回收率（含负迁移率） | 复用率、组合增益、资产半衰期 |
+
+数据流：
+
+```
+历史项目 ──提取──▶ 候选资产 ──独立验证/分级──▶ 注册表
+                                                    │ 导入（分层）
+                                                    ▼
+                              目录（可见层/候选池）──检索/组合──▶ 真实使用
+                                                    ▲                    │
+                                                    └── 复用事件信号 ◀───┘
+                                                         （晋升/降级/淘汰，
+                                                          回流回收率度量）
+```
+
+- 资产标准已收敛为一套（capability-manifest schema 1.1，
+  IAS 的审查/质量/经济/血缘字段并入），见
+  [ASSET-STANDARD.md](ASSET-STANDARD.md)。
+- 导入是分层的：已验证资产进可见层，未验证的只进候选池
+  默认不露出，已淘汰的不导入。全量上架未验证条目是囤积，
+  不是回收，也会污染复用信号。
+- 复用事件（asset_id、组合伙伴、结果、成本、调用方）只追加
+  记录，回流 compute-recycling 的 measure 引擎——回收率的
+  分子第一次有了真实来源。
+
+## 进化机制如何工作 / How evolution works
+
+1. **复用信号**：资产每次被真实使用，记录一条复用事件。
+   没有使用信号，就没有进化——这是系统的生死项。
+2. **组合**：资产通过 relationships（composes / derived_from
+   等）记录组合与谱系；组合效果由复用事件的结果度量，
+   不是由声明度量。
+3. **反馈**：信号回流到资产状态。被反复成功复用的资产
+   晋升；长期无人使用或频繁失败的降级、淘汰；候选池资产
+   靠复用信号加补全字段晋升到可见层。
+4. **涌现**：规则只做上面三件事。资产规模与组合连接上去
+   之后，新的能力组合从使用中长出来，不靠中央规划。
+
+复用决策遵循 ADR-0002 的六路框架（reuse / compose / adapt /
+defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
+执行授权。
+
+## 度量 / Metrics
+
+- **复用率**：资产被真实使用的频率与覆盖面。
+- **组合增益**：组合使用相对单用的效果差。
+- **资产半衰期**：资产从晋升到降级/淘汰的存活时间，
+  衡量沉淀的保质期。
+- 与 compute-recycling 的**回收率**成对：回收率管入口
+  （多少历史算力被留下），复用度量管出口（留下的资产
+  是否真的在进化）。只报一边都是营销。
+
+## 当前阶段与下一步 / Current stage and next steps
+
+诚实标注（2026-12-17）：
+
+已成立：
+- 资产标准收敛（schema 1.1）与分层导入：目录 35 条
+  （A 可见层 26 = 22 已验证 + 4 通用资产；B 候选池 166
+  默认不露出；C 已淘汰 4 不导入），验证状态已填充。
+- 复用事件端点已实现（`POST/GET /api/reuse-events`，
+  只追加、带校验）。
+- Cloudflare Pages 自动部署 workflow 已上线。
+
+未成立（不要当作已有能力引用）：
+- 复用事件存储待 Cloudflare KV 绑定（`REUSE_EVENTS`），
+  未绑定时端点返回 503，不假装写入——信号回路还没真正
+  通电。
+- 自动部署待仓库 Secret 配置，配置前主站不随推送更新。
+- 组合机制只有 schema 与关系字段，组合记录与组合增益
+  度量未实现。
+- 进化度量（复用率/组合增益/半衰期）已定义，未有真实
+  数据。
+- 资产规模（可见层 26）远未到涌现门槛；当前是进化
+  机制的骨架，不是会进化的系统。
+
+下一步顺序：KV 绑定让信号回路通电 → 真实复用事件积累 →
+measure 侧读事件算回收率与复用度量 → 候选池靠信号晋升
+扩规模。
+
+## 相关仓库 / Related
+
+- 算力回收 Compute Recycling：
+  https://github.com/Greatbeing/compute-recycling
+- 资产标准：[ASSET-STANDARD.md](ASSET-STANDARD.md)
+- 复用决策：[ADR-0002-REUSE-BEFORE-BUILD.md](ADR-0002-REUSE-BEFORE-BUILD.md)
