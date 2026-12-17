@@ -1,13 +1,17 @@
 # AI Knowledge Bank
 
-**AI 智能的沉淀形态：可调用、可组合、可检验、可淘汰的能力单元。**
+**大模型在参数里进化。智能，也该在外部沉淀。**
+
+训练靠 RSI（递归自指迭代）在参数层让模型进化；AI Knowledge Bank 做外部层：让上下文、工具、证据在真实使用中沉淀为**能力单元**——可调用、可组合、可检验、可淘汰。
 
 <p>
   <a href="https://aiknowledgebank.pages.dev"><strong>Cloudflare Live</strong></a>
   | <a href="https://greatbeing.github.io/AI-Knowledge-Bank/">GitHub Pages</a>
+  | <a href="./docs/VISION.md">愿景与路线</a>
   | <a href="./docs/POSITIONING.md">定位</a>
   | <a href="./docs/SEDIMENTATION.md">沉淀形态</a>
   | <a href="./docs/REVIEW-2026-12-17.md">评审与重构</a>
+  | <a href="https://github.com/Greatbeing/compute-recycling">算力回收 ↗</a>
 </p>
 
 ## 定位 / Positioning
@@ -84,6 +88,7 @@ GitHub Pages 为静态镜像。
 
 ## 文档
 
+- [docs/VISION.md](docs/VISION.md)：愿景与路线——两个沉积层、目标、分工、路线图
 - [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md)：AI 智能的沉淀形态（能力单元五件套）
 - [docs/POSITIONING.md](docs/POSITIONING.md)：定位、分工与数据流
 - [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)：全面评审与系统重构

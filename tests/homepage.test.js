@@ -3,38 +3,62 @@ import { describe, expect, it } from 'vitest';
 
 const homepage = readFileSync('index.html', 'utf8');
 
-describe('capability-unit homepage (new positioning)', () => {
-  it('speaks the sedimentation language: 能力单元 and the five-piece standard', () => {
+describe('concept-stage homepage: external-layer intelligence', () => {
+  it('leads with the two-layer thesis and RSI', () => {
+    for (const term of ['参数层', '外部层', 'RSI', '递归自指迭代', '大模型在参数里进化']) {
+      expect(homepage, term).toContain(term);
+    }
+    for (const term of ['私有经验', '环境约束', '真实结果', '判断标准']) {
+      expect(homepage, term).toContain(term);
+    }
+  });
+
+  it('puts vision and roadmap before the catalog: concept first', () => {
+    const ids = ['concept', 'vision', 'partner', 'roadmap', 'try', 'catalog'];
+    const positions = ids.map((id) => homepage.indexOf(`id="${id}"`));
+    for (let i = 0; i < positions.length; i += 1) {
+      expect(positions[i], ids[i]).toBeGreaterThan(-1);
+      if (i > 0) expect(positions[i], `${ids[i]} after ${ids[i - 1]}`).toBeGreaterThan(positions[i - 1]);
+    }
+    expect(homepage).toContain('路线图');
+    expect(homepage).toContain('愿景');
+  });
+
+  it('presents the five-piece capability unit', () => {
     for (const term of ['能力单元', '工件', '契约', '证据', '谱系', '生命状态']) {
       expect(homepage, term).toContain(term);
     }
     for (const term of ['artifact', 'contract', 'evidence', 'lineage', 'lifecycle']) {
       expect(homepage, term).toContain(term);
     }
-    expect(homepage).toContain('AI 的智能');
   });
 
-  it('renders the catalog from the read-only /api/catalog snapshot (not hardcoded nodes)', () => {
+  it('links compute-recycling instead of re-building it and drops the personal portfolio', () => {
+    expect(homepage).toContain('https://github.com/Greatbeing/compute-recycling');
+    expect(homepage).toContain('不重复造轮子');
+    expect(homepage).not.toContain('portfolio');
+    expect(homepage).not.toContain('个人作品');
+  });
+
+  it('offers an immediately usable MVP that calls the read-only search API', () => {
+    expect(homepage).toContain('id="mvp-form"');
+    expect(homepage).toContain('id="mvp-query"');
+    expect(homepage).toContain('/api/search?q=');
+    expect(homepage).toContain('data-example=');
     expect(homepage).toContain('/api/catalog?limit=50');
-    expect(homepage).toContain('evidence?.verification?.status');
-    expect(homepage).toContain('unit-dialog');
-    expect(homepage).not.toContain('FALLBACK_NODES');
+    expect(homepage).toContain('不执行能力');
   });
 
-  it('keeps the honest status section: what is not yet true is stated', () => {
-    expect(homepage).toContain('还没成立');
-    expect(homepage).toContain('已成立');
-    expect(homepage).toContain('0 / 35');
+  it('keeps the honest status note small but present', () => {
+    expect(homepage).toContain('0/35');
     expect(homepage).toContain('REUSE_EVENTS');
+    expect(homepage).toContain('诚实标注');
   });
 
-  it('removes the superseded community / demo-era copy', () => {
-    for (const old of ['验证演示', '演示数据模式', '三库两引擎', '社区投票', 'fork', 'Fork']) {
+  it('removes the superseded community / demo-era copy and loads the approved assets', () => {
+    for (const old of ['验证演示', '演示数据模式', '三库两引擎', '社区投票', 'Fork']) {
       expect(homepage, old).not.toContain(old);
     }
-  });
-
-  it('loads the approved CJK font pair and the particle field', () => {
     expect(homepage).toMatch(/Noto\+Serif\+SC:wght@600;700/);
     expect(homepage).toMatch(/Noto\+Sans\+SC:wght@400;500;600;700/);
     expect(homepage).toMatch(/JetBrains\+Mono:wght@500;600/);

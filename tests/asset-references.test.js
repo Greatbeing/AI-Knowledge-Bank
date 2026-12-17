@@ -18,8 +18,9 @@ function resolveRef(ref) {
 }
 
 describe('page asset references', () => {
-  it('ships the capability catalog homepage and the personal portfolio page', () => {
-    expect(pages).toEqual(expect.arrayContaining(['index.html', 'portfolio.html']));
+  it('ships the capability catalog homepage and no longer ships the personal portfolio page', () => {
+    expect(pages).toContain('index.html');
+    expect(pages).not.toContain('portfolio.html');
   });
 
   it('resolves every local stylesheet and script reference', () => {
