@@ -1,102 +1,103 @@
 # AI Knowledge Bank
 
-**大模型在参数里进化。智能，也该在外部沉淀。**
+[English](README.md) | [中文](README.zh-CN.md)
 
-训练靠 RSI（递归自指迭代）在参数层让模型进化；AI Knowledge Bank 做外部层：让上下文、工具、证据在真实使用中沉淀为**能力单元**——可调用、可组合、可检验、可淘汰。
+**Models evolve inside their parameters. Intelligence should also sediment outside them.**
+
+Training evolves a model at the parameter level through RSI (recursive self-improvement); AI Knowledge Bank builds the external layer: letting context, tools, and evidence sediment through real use into **capability units** — callable, composable, testable, and retirable.
 
 <p>
   <a href="https://aiknowledgebank.pages.dev"><strong>Cloudflare Live</strong></a>
   | <a href="https://greatbeing.github.io/AI-Knowledge-Bank/">GitHub Pages</a>
-  | <a href="./docs/VISION.md">愿景与路线</a>
-  | <a href="./docs/POSITIONING.md">定位</a>
-  | <a href="./docs/SEDIMENTATION.md">沉淀形态</a>
-  | <a href="./docs/REVIEW-2026-12-17.md">评审与重构</a>
-  | <a href="https://github.com/Greatbeing/compute-recycling">算力回收 ↗</a>
+  | <a href="./docs/VISION.md">Vision &amp; roadmap</a>
+  | <a href="./docs/POSITIONING.md">Positioning</a>
+  | <a href="./docs/SEDIMENTATION.md">Sedimentation</a>
+  | <a href="./docs/REVIEW-2026-12-17.md">Review &amp; rebuild</a>
+  | <a href="https://github.com/Greatbeing/compute-recycling">Compute Recycling ↗</a>
 </p>
 
-## 定位 / Positioning
+## Positioning
 
-**核心是智能复用：让智能资产在真实使用中沉淀、复用、进化。** 存放与检索只是载体。
+**The core is intelligence reuse: letting intelligence assets sediment, be reused, and evolve through real use.** Storage and retrieval are only the carrier.
 
-- **是什么**：能力单元的只读目录 + 复用信号入口。资产在这里被发现、比较、检索；
-  被真实使用后，复用事件回流，驱动晋升、降级、淘汰。
-- **不是什么**：不是社区投票站，不是 Prompt 收藏夹，不执行资产，当前不写入数据。
-- **与 [compute-recycling](https://github.com/Greatbeing/compute-recycling) 的分工**：
-  它管资产来源（提取 / 独立验证 / 分级 / 回收率）；本仓库管复用（目录 / 检索 / 复用信号 / 进化度量）。
-  完整说明见 [docs/POSITIONING.md](docs/POSITIONING.md)。
+- **What it is**: a read-only catalog of capability units plus a reuse-signal entry point. Assets are discovered, compared, and retrieved here; after real use, reuse events flow back and drive promotion, demotion, and retirement.
+- **What it is not**: not a community voting site, not a prompt collection, does not execute assets, and currently does not write data.
+- **Division of labor with [compute-recycling](https://github.com/Greatbeing/compute-recycling)**:
+  it handles asset sourcing (extraction / independent validation / grading / recycling rate); this repository handles reuse (catalog / retrieval / reuse signals / evolution metrics).
+  See [docs/POSITIONING.md](docs/POSITIONING.md) for the full description.
 
-## 沉淀的原子：能力单元（五件套）
+## The atom of sedimentation: the capability unit (five parts)
 
-| 组件 | 内容 |
+| Component | Contents |
 |---|---|
-| 工件 artifact | 可执行的 skill / prompt / 工具 / 工作流 / 判断标准 |
-| 契约 contract | 输入输出、前置条件、成本、权限、失败模式 |
-| 证据 evidence | 测试、评测、真实使用结果（非自评） |
-| 谱系 lineage | 来源、依赖、组合、被谁取代 |
-| 生命状态 lifecycle | candidate → validated → deprecated → retired |
+| Artifact | An executable skill / prompt / tool / workflow / judgment standard |
+| Contract | Inputs and outputs, preconditions, cost, permissions, failure modes |
+| Evidence | Tests, evaluations, real-use results (not self-assessment) |
+| Lineage | Source, dependencies, composition, what superseded it |
+| Lifecycle | candidate → validated → deprecated → retired |
 
-定义与现状对照见 [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md)。
+See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current state.
 
-## 当前状态（诚实标注）
+## Current state (honestly labeled)
 
-- **35 条能力单元**，单一数据源 `data/catalog.local.json`：9 条作者自验（self-validated）
-  + 22 条 compute-recycling 策划复核（verified，review-only）
-  + 4 条通用原子未验证（unverified）；候选池 166 条不露出；已淘汰 4 条排除。
-- API 为**只读**（无登录、无数据库）；三库与目录共用同一份 35 条快照。
-- **未成立**：契约 `inputs/outputs/requirements` 0/35；复用事件 0 条（`REUSE_EVENTS` KV 未绑定，
-  `/api/reuse-events` 返回 503 不假装写入）；没有外部独立复跑；组合与进化度量只有定义。
-- 详细差距见 [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)。
+- **35 capability units**, single data source `data/catalog.local.json`: 9 author self-validated
+  + 22 compute-recycling curated reviews (verified, review-only)
+  + 4 general atoms unverified; a candidate pool of 166 is not exposed; 4 retired units are excluded.
+- The API is **read-only** (no login, no database); the three vaults and the catalog share the same 35-unit snapshot.
+- **Not yet established**: contract `inputs/outputs/requirements` 0/35; reuse events 0 (the `REUSE_EVENTS` KV is not bound,
+  `/api/reuse-events` returns 503 rather than pretending to write); no external independent re-runs; composition and evolution metrics exist only as definitions.
+- See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 
-## 数据流
+## Data flow
 
 ```
-data/db.json（自有方法 9 条）  +  data/compute-recycling.json（可见层 26 条）
-                 └─ scripts/build-catalog.mjs ─▶ data/catalog.local.json（35 条能力单元）
-                       ├─ functions/api/[[path]].js（线上只读 API）
-                       ├─ scripts/retrieval-eval.mjs（检索基准）
-                       └─ scripts/audit-units.mjs（五件套填充度审计）
+data/db.json (9 own methods)  +  data/compute-recycling.json (26 visible-layer units)
+                 └─ scripts/build-catalog.mjs ─▶ data/catalog.local.json (35 capability units)
+                       ├─ functions/api/[[path]].js (online read-only API)
+                       ├─ scripts/retrieval-eval.mjs (retrieval benchmark)
+                       └─ scripts/audit-units.mjs (five-part completeness audit)
 ```
 
-## 快速开始
+## Quick start
 
 ```bash
 npm install
-npm run dev            # vite（生成三库页）
+npm run dev            # vite (generates the three-vault pages)
 npm test               # vitest
 npm run lint
 npm run build && npm run check:dist
-npm run catalog:build  # 重建 data/catalog.local.json
-npm run catalog:check  # 校验目录是否最新
+npm run catalog:build  # rebuild data/catalog.local.json
+npm run catalog:check  # verify the catalog is up to date
 npm run bench:retrieval
-npm run units:audit    # 五件套填充度
+npm run units:audit    # five-part completeness
 ```
 
-## API（只读）
+## API (read-only)
 
-| Endpoint | 作用 |
+| Endpoint | Purpose |
 |---|---|
-| `GET /api/health` | 健康状态、版本、目录计数 |
-| `GET /api/vaults` | 三库（knowledge 3 / tools 29 / cases 3）与统计 |
-| `GET /api/vaults/:id` | 单条节点 |
-| `GET /api/search?q=&locale=&limit=` | 结构化跨库检索（词元加权） |
-| `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | 分页能力目录（每条是能力单元） |
-| `GET /api/catalog/:id` | 单条能力单元（五件套） |
-| `POST/GET /api/reuse-events` | 复用事件（只追加；KV 未绑定返回 503） |
+| `GET /api/health` | Health status, version, catalog counts |
+| `GET /api/vaults` | The three vaults (knowledge 3 / tools 29 / cases 3) and statistics |
+| `GET /api/vaults/:id` | A single node |
+| `GET /api/search?q=&locale=&limit=` | Structured cross-vault search (token-weighted) |
+| `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | Paginated capability catalog (each entry is a capability unit) |
+| `GET /api/catalog/:id` | A single capability unit (five parts) |
+| `POST/GET /api/reuse-events` | Reuse events (append-only; returns 503 while KV is unbound) |
 
-部署：Cloudflare Pages（`wrangler pages deploy dist --project-name aiknowledgebank --branch main`）；
-GitHub Pages 为静态镜像。
+Deployment: Cloudflare Pages (`wrangler pages deploy dist --project-name aiknowledgebank --branch main`);
+GitHub Pages is a static mirror.
 
-## 文档
+## Documentation
 
-- [docs/VISION.md](docs/VISION.md)：愿景与路线——两个沉积层、目标、分工、路线图
-- [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md)：AI 智能的沉淀形态（能力单元五件套）
-- [docs/POSITIONING.md](docs/POSITIONING.md)：定位、分工与数据流
-- [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)：全面评审与系统重构
-- [docs/ASSET-STANDARD.md](docs/ASSET-STANDARD.md)：capability-manifest 1.1（外部资产原始标准）
-- [docs/RETRIEVAL_BENCHMARK.md](docs/RETRIEVAL_BENCHMARK.md)：检索基准
-- [docs/CAPABILITY-IMPORTER.md](docs/CAPABILITY-IMPORTER.md)：Phase 1 只读导入器
-- [docs/ENTRY_TEMPLATE.md](docs/ENTRY_TEMPLATE.md)：条目撰写模具
-- [docs/README.md](docs/README.md)：文档索引（含归档）
+- [docs/VISION.md](docs/VISION.md): vision and roadmap — two sedimentation layers, goals, division of labor, roadmap
+- [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md): how AI intelligence sediments (the five-part capability unit)
+- [docs/POSITIONING.md](docs/POSITIONING.md): positioning, division of labor, and data flow
+- [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md): full review and system rebuild
+- [docs/ASSET-STANDARD.md](docs/ASSET-STANDARD.md): capability-manifest 1.1 (the original external asset standard)
+- [docs/RETRIEVAL_BENCHMARK.md](docs/RETRIEVAL_BENCHMARK.md): retrieval benchmark
+- [docs/CAPABILITY-IMPORTER.md](docs/CAPABILITY-IMPORTER.md): Phase 1 read-only importer
+- [docs/ENTRY_TEMPLATE.md](docs/ENTRY_TEMPLATE.md): entry writing template
+- [docs/README.md](docs/README.md): documentation index (including archives)
 
 ## License
 
