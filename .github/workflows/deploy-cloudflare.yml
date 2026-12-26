@@ -1,8 +1,19 @@
 name: Deploy to Cloudflare Pages
 
+# Manual-only (since 2026-12-26): the repository has no Cloudflare secrets, so
+# the previous push-to-main trigger failed on every push (e.g. run 50282218668:
+# "CLOUDFLARE_API_TOKEN environment variable" not set). The Cloudflare Pages
+# project `aiknowledgebank` exists, but deploying from GitHub Actions requires
+# two repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  — Cloudflare API token with "Cloudflare Pages: Edit"
+#                           permission (create in the Cloudflare dashboard under
+#                           My Profile → API Tokens)
+#   CLOUDFLARE_ACCOUNT_ID — Cloudflare account ID that owns `aiknowledgebank`
+# Until both secrets are configured this workflow can only be dispatched
+# manually, and it will fail without them. Once they are set, restore the
+# `push: branches: ["main"]` trigger below to re-enable deploy on push.
+
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
