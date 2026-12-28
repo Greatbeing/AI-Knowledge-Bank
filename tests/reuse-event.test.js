@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildEvent, summarizeEvents, parseArgs, RESULTS } from '../scripts/reuse-event.mjs';
+import { buildEvent, summarizeEvents, parseArgs, RESULTS, run } from '../scripts/reuse-event.mjs';
 
 describe('reuse-event client', () => {
   it('buildEvent requires asset_id and a valid result', () => {
@@ -32,5 +32,19 @@ describe('reuse-event client', () => {
   it('parseArgs reads flags and values', () => {
     expect(parseArgs(['--asset', 'x', '--result', 'success', '--summary']))
       .toEqual({ _: [], asset: 'x', result: 'success', summary: true });
+  });
+
+  it('run maps the --asset flag onto the asset_id wire field', async () => {
+    const posted = [];
+    const fetchImpl = async (url, init) => {
+      posted.push({ url, init });
+      return { ok: true, json: async () => ({ ok: true }) };
+    };
+    const code = await run(['--asset', 'tool-failure-review-template', '--result', 'success', '--caller', 'athena'], fetchImpl);
+    expect(code).toBe(0);
+    const body = JSON.parse(posted[0].init.body);
+    expect(body.asset_id).toBe('tool-failure-review-template');
+    expect(body.result).toBe('success');
+    expect(body.caller).toBe('athena');
   });
 });
