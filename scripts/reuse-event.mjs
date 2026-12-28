@@ -89,7 +89,8 @@ export async function run(argv, fetchImpl = fetch) {
     return 0;
   }
 
-  const event = buildEvent(args);
+  // The CLI flag is --asset, but the wire field (and buildEvent) is asset_id.
+  const event = buildEvent({ ...args, asset_id: args.asset_id ?? args.asset });
   const res = await fetchImpl(`${api}/api/reuse-events`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
