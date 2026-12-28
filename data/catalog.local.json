@@ -45,7 +45,11 @@
             "description": "误报率变化，且不再误伤真阳性"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：案例记录；复现需原系统的测试环境",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -109,7 +113,13 @@
             "description": "「用了比不用好」的胜率与可分性结论"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "可批量调用同一模型的评测脚本环境",
+          "dependencies": [],
+          "environment_variables": [
+            "模型提供方 API Key（变量名按提供方）"
+          ]
+        }
       },
       "evidence": {
         "verification": {
@@ -170,7 +180,13 @@
             "description": "按测出来的分数改路由"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "能向网关发探测请求的脚本环境",
+          "dependencies": [],
+          "environment_variables": [
+            "网关 API Key（变量名按网关）"
+          ]
+        }
       },
       "evidence": {
         "verification": {
@@ -491,7 +507,11 @@
             "description": "pass：能在原文里找到出处；drop：找不到 → 丢弃，不入库"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：需能读取原文材料的 LLM agent 或人",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -547,7 +567,11 @@
             "description": "怎样算做对：可核的验收指标、必须保留的人工确认点、出错时的兜底"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：纯方法说明，人或 LLM agent 直接阅读使用",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -612,7 +636,11 @@
             "description": "模型把这些数字写成的结论（模型不参与算数）"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "能执行确定性代码的环境（Python 或 Node 任一）",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -668,7 +696,11 @@
             "description": "可直接套用的 System 骨架：未知如何处理、事实带来源、生成与判断分两步、关键决策留人工复核、禁止猜测的范围"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "支持 System Prompt 的 LLM 对话环境",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -726,7 +758,11 @@
             "description": "一条能复现该错误的回归用例（修复必须带用例）"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：方法说明；配合能跑测试的代码仓库使用",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -787,7 +823,13 @@
             "description": "可排序的评分表：成功率（置信下界，样本少打折）、延迟、稳定性"
           }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "能向待测模型发请求的脚本环境",
+          "dependencies": [],
+          "environment_variables": [
+            "模型提供方 API Key（变量名按提供方，如 OPENAI_API_KEY）"
+          ]
+        }
       },
       "evidence": {
         "verification": {
