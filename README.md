@@ -46,7 +46,7 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
 - The API is **read-only** (no login, no database); the three vaults and the catalog share the same 35-unit snapshot.
 - **Signal is live (2026-12-28)**: the `REUSE_EVENTS` KV binding is in place and `POST/GET /api/reuse-events` answers 200.
   **1 reuse event has been recorded (2026-12-28)** — `tool-failure-review-template`, caller `athena`, used to review a real CI 503 failure.
-- **Contracts: 9/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units stay empty (their source is compute-recycling).
+- **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs stay 9/35** — the 26 imported units still declare neither (their source is compute-recycling).
 - **Not yet established**: no external independent re-runs; composition and evolution metrics exist only as definitions.
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 

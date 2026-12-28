@@ -99,7 +99,7 @@ AI 的智能分两个沉积层：
 | 五件套 | 填充情况 | 判断 |
 |---|---|---|
 | 工件 artifact | 26/35 有 `content_hash` 与执行步骤；9 条自有方法为文本体 | 基本成立 |
-| 契约 contract | **inputs 9/35，outputs 9/35，requirements 9/35**（9 条自有单元，2026-12-28） | 自有单元已声明，导入单元仍空 |
+| 契约 contract | **inputs 9/35，outputs 9/35；requirements 35/35**（9 条自有单元自行声明，2026-12-28；26 条导入单元由上游 manifest 的 implementation.type / preconditions 推导） | requirements 齐了，inputs / outputs 仍只有自有单元声明 |
 | 证据 evidence | 22 条有 reviewed 记录；quality 26/35；无外部独立复跑 | 只有“策划复核/自验”档 |
 | 谱系 lineage | source 26/35；source_refs 6/35；relationships 0/35 | 有来源、无关系 |
 | 生命状态 lifecycle | 版本 26/35；日期 9/35；状态三档已标 | 骨架成立 |

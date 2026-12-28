@@ -47,7 +47,7 @@
 - API 为**只读**（无登录、无数据库）；三库与目录共用同一份 35 条快照。
 - **信号已通电（2026-12-28）**：`REUSE_EVENTS` KV 已绑定，`POST/GET /api/reuse-events` 返回 200。
   **已有 1 条复用事件（2026-12-28）**——`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败。
-- **契约 9/35**：9 条自有单元已声明 `inputs` + `outputs` + `requirements`（2026-12-28）；导入的 26 条保持为空（来源在 compute-recycling）。
+- **契约 requirements 35/35**：9 条自有单元已声明 `inputs` + `outputs` + `requirements`（2026-12-28）；导入的 26 条已补上 `requirements`，由上游 manifest 字段推导（`implementation.type=prompt`；4 条通用单元把 `preconditions` 追加到 `runtime` 末尾），`dependencies`/`environment_variables` 为空数组，因为上游未声明。**inputs / outputs 仍为 9/35**——导入的 26 条仍未声明（来源在 compute-recycling）。
 - **未成立**：没有外部独立复跑；组合与进化度量只有定义。
 - 详细差距见 [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)。
 

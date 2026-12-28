@@ -110,10 +110,10 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
   **2026-12-28 起 `REUSE_EVENTS` KV 已绑定并部署，端点返回 200**，写入客户端 `scripts/reuse-event.mjs`。
 - 只读快照的真相标注：`notice.level=snapshot` 带计数；验证状态三档（作者自验 / 已验证 / 未验证）。
 - Cloudflare Pages 部署 workflow 已配置（手动部署可用）。
-- 契约 **9/35**（2026-12-28）：9 条自有单元已声明 inputs / outputs / requirements。
+- 契约 **requirements 35/35**（2026-12-28）：9 条自有单元自行声明 inputs / outputs / requirements；26 条导入单元的 requirements 由上游 manifest 字段推导（`implementation.type=prompt`，4 条通用单元把 `preconditions` 追加到 runtime 末尾；dependencies / environment_variables 为空数组，上游未声明）。
 
 未成立（不要当作已有能力引用）：
-- 契约仍缺：导入的 26 条 inputs / outputs / requirements 仍为空（来源在 compute-recycling）。
+- 契约仍缺：导入的 26 条 inputs / outputs 仍为空（来源在 compute-recycling），inputs / outputs 仍为 9/35。
 - **真实复用事件 1 条**（2026-12-28：`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败）；
   存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。
 - 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新

@@ -51,7 +51,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "1a082097cbd00f0bb18d04bda8c5a02b6118b1d53859ef114b95acf91d63424d"
+      "content_hash": "1a082097cbd00f0bb18d04bda8c5a02b6118b1d53859ef114b95acf91d63424d",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有待分析的文本",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -99,7 +104,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "bbe7c048ffa0002e2dcec97c4c92c6bfadad4fdd875659d78f520cfd612e1cb4"
+      "content_hash": "bbe7c048ffa0002e2dcec97c4c92c6bfadad4fdd875659d78f520cfd612e1cb4",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：主张已被拆解成单条",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -146,7 +156,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "985befcdab13b03d705df76fa95d02092c9432a6ea526e45be1fbba4a460453b"
+      "content_hash": "985befcdab13b03d705df76fa95d02092c9432a6ea526e45be1fbba4a460453b",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有素材集合",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -193,7 +208,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "a5a701edc82ca1a0121c67b3b2810ac67bb979e157cea9f4c29f203e5cd4bc06"
+      "content_hash": "a5a701edc82ca1a0121c67b3b2810ac67bb979e157cea9f4c29f203e5cd4bc06",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：约束清单可枚举",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -242,7 +262,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "3a11da9e7660abc2f60d5d9a8919116c7ad306f6c2902a1924676eaa0ab3260d"
+      "content_hash": "3a11da9e7660abc2f60d5d9a8919116c7ad306f6c2902a1924676eaa0ab3260d",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -291,7 +316,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "659f888d284e9e8ae628f647023e1a3de2213e7d8006b23e84e5003bff5ccbdc"
+      "content_hash": "659f888d284e9e8ae628f647023e1a3de2213e7d8006b23e84e5003bff5ccbdc",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -340,7 +370,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "0b309353791fd2792885082efabcf5e866cdc510ccc9017ac939f969093f2c0a"
+      "content_hash": "0b309353791fd2792885082efabcf5e866cdc510ccc9017ac939f969093f2c0a",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -389,7 +424,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "43f38cb1dd3f90e164f5693b62d87b5302d60a48750f82ba63e3c34fff52e359"
+      "content_hash": "43f38cb1dd3f90e164f5693b62d87b5302d60a48750f82ba63e3c34fff52e359",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -438,7 +478,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "c3c6da754c7565c39dc8ea0ed7d9532cb38f8c1d37f651f476ba7377f225ee7c"
+      "content_hash": "c3c6da754c7565c39dc8ea0ed7d9532cb38f8c1d37f651f476ba7377f225ee7c",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -487,7 +532,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "1bab9440e0e7e99cd3d3e1e331f85a71156759ce582b6b680a5ecb0e372c720d"
+      "content_hash": "1bab9440e0e7e99cd3d3e1e331f85a71156759ce582b6b680a5ecb0e372c720d",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -536,7 +586,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "a5b566cea067ea96e9aa79b127d0fa101dc35721317ca3c36fa62d29866a97b7"
+      "content_hash": "a5b566cea067ea96e9aa79b127d0fa101dc35721317ca3c36fa62d29866a97b7",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -585,7 +640,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "a9d042a498f135b89d542b7accb06035440ba5dcef0d76f2ca3683784f126f60"
+      "content_hash": "a9d042a498f135b89d542b7accb06035440ba5dcef0d76f2ca3683784f126f60",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -634,7 +694,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "a729404bea963683235dab7603dbe6dbe6f304ae4ab403cfca0e84887ad4fc0e"
+      "content_hash": "a729404bea963683235dab7603dbe6dbe6f304ae4ab403cfca0e84887ad4fc0e",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -683,7 +748,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "e71ca5f456428db1ae31fc0678180e4b5fcda0399f8f8dae922dd52dddd0e36c"
+      "content_hash": "e71ca5f456428db1ae31fc0678180e4b5fcda0399f8f8dae922dd52dddd0e36c",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -732,7 +802,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "8af3ba75a90d97ef5330d156248483270e5832a5d03992d1c8de72e1457f123b"
+      "content_hash": "8af3ba75a90d97ef5330d156248483270e5832a5d03992d1c8de72e1457f123b",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -781,7 +856,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "9cd3740cef063c21db1420fcab04c98235c76357cae1f5cc3a90f926a990e503"
+      "content_hash": "9cd3740cef063c21db1420fcab04c98235c76357cae1f5cc3a90f926a990e503",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -830,7 +910,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "8082176b13088a4471b9645988f1a65a0bf182e2af90cc589951694d133a01ad"
+      "content_hash": "8082176b13088a4471b9645988f1a65a0bf182e2af90cc589951694d133a01ad",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -879,7 +964,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "30bca3469f20e59025eae0f7d4a1785c772e2c3b7513337dd77caf757f59d498"
+      "content_hash": "30bca3469f20e59025eae0f7d4a1785c772e2c3b7513337dd77caf757f59d498",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -928,7 +1018,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "d0ed7588bf8fb9fd4cb8c8ad6b87680b2409ee974b540b43b7e85e7e301c5360"
+      "content_hash": "d0ed7588bf8fb9fd4cb8c8ad6b87680b2409ee974b540b43b7e85e7e301c5360",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -977,7 +1072,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "94dfd4965ad3899c0690750823328c1b0362059dc376fbe4dbc63b043ced8da9"
+      "content_hash": "94dfd4965ad3899c0690750823328c1b0362059dc376fbe4dbc63b043ced8da9",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -1026,7 +1126,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "d4f6b2931545577125b8b6287e9e7cc3094a071f77fb69338312187a632b8378"
+      "content_hash": "d4f6b2931545577125b8b6287e9e7cc3094a071f77fb69338312187a632b8378",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -1075,7 +1180,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "49f0f0df2719448f9ec28f61ca98f2b52d4cdd37d0be8c2964fa2990d955ca97"
+      "content_hash": "49f0f0df2719448f9ec28f61ca98f2b52d4cdd37d0be8c2964fa2990d955ca97",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -1124,7 +1234,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "3e1ee7afe5b756c68b5963d5c0042ac5e1be31a03e0cc6602b709d03c30986b0"
+      "content_hash": "3e1ee7afe5b756c68b5963d5c0042ac5e1be31a03e0cc6602b709d03c30986b0",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -1173,7 +1288,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "9b5227875c502548c2656c5b9b397eaa8b3596a5eeb046f79a11818253cbce18"
+      "content_hash": "9b5227875c502548c2656c5b9b397eaa8b3596a5eeb046f79a11818253cbce18",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -1222,7 +1342,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "d59e67e396554765c8af2244b72730691ebda6fcd9ce2a1bbab6a14543bd1e41"
+      "content_hash": "d59e67e396554765c8af2244b72730691ebda6fcd9ce2a1bbab6a14543bd1e41",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     },
     {
       "schema_version": "1.1",
@@ -1271,7 +1396,12 @@
       "economics": {},
       "lineage": {},
       "import_layer": "A",
-      "content_hash": "b34cde8d1797c7600d807c2d7b6b8e0747fcefc7d07581e65fa44bdca6139374"
+      "content_hash": "b34cde8d1797c7600d807c2d7b6b8e0747fcefc7d07581e65fa44bdca6139374",
+      "requirements": {
+        "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+        "dependencies": [],
+        "environment_variables": []
+      }
     }
   ],
   "candidates": [

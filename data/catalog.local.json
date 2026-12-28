@@ -240,7 +240,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有待分析的文本",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -306,7 +310,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：主张已被拆解成单条",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -371,7 +379,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有素材集合",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -436,7 +448,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：约束清单可枚举",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -879,7 +895,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -946,7 +966,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1013,7 +1037,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1080,7 +1108,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1147,7 +1179,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1214,7 +1250,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1281,7 +1321,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1348,7 +1392,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1415,7 +1463,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1482,7 +1534,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1549,7 +1605,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1616,7 +1676,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1683,7 +1747,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1750,7 +1818,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1817,7 +1889,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1884,7 +1960,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -1951,7 +2031,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -2018,7 +2102,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -2085,7 +2173,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -2152,7 +2244,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -2219,7 +2315,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
@@ -2286,7 +2386,11 @@
       "contract": {
         "inputs": [],
         "outputs": [],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "evidence": {
         "verification": {
