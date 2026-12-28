@@ -135,31 +135,57 @@ function githubHeaders(extra = {}) {
   return headers;
 }
 
-// The import makes ~30 sequential requests; a single transient network
-// failure must not fail the whole gate. Retry network errors only —
-// HTTP responses (including 4xx) are returned to the caller as before.
-async function fetchWithRetry(url, headers) {
+// The import makes ~30 sequential requests; a single transient failure must
+// not fail the whole gate. Retryable failures are thrown network errors plus
+// HTTP 429 and 5xx responses (a 503 arrives as a normal Response with ok=false,
+// so retrying only inside catch() never retried 5xx at all). Other 4xx are
+// permanent: they throw on the first attempt.
+const MAX_FETCH_ATTEMPTS = 3;
+const RETRY_BASE_DELAY_MS = 250;
+
+function isRetryableStatus(status) {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+function retryDelay(attempt) {
+  return RETRY_BASE_DELAY_MS * 2 ** (attempt - 1);
+}
+
+async function discardBody(response) {
+  try {
+    await response.body?.cancel();
+  } catch {
+    // The body may already be consumed; nothing to release.
+  }
+}
+
+export async function fetchWithRetry(url, headers, label = "Request") {
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= MAX_FETCH_ATTEMPTS; attempt += 1) {
+    let response;
     try {
-      return await fetch(url, { headers });
+      response = await fetch(url, { headers });
     } catch (error) {
       lastError = error;
-      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      if (attempt < MAX_FETCH_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, retryDelay(attempt)));
+      continue;
     }
+    if (response.ok) return response;
+    lastError = new Error(`${label} ${response.status} for ${url}`);
+    if (!isRetryableStatus(response.status)) throw lastError;
+    await discardBody(response);
+    if (attempt < MAX_FETCH_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, retryDelay(attempt)));
   }
   throw lastError;
 }
 
 async function fetchJson(url) {
-  const response = await fetchWithRetry(url, githubHeaders({ Accept: "application/vnd.github+json" }));
-  if (!response.ok) throw new Error(`GitHub API ${response.status} for ${url}`);
+  const response = await fetchWithRetry(url, githubHeaders({ Accept: "application/vnd.github+json" }), "GitHub API");
   return response.json();
 }
 
 async function fetchText(url) {
-  const response = await fetchWithRetry(url, githubHeaders());
-  if (!response.ok) throw new Error(`Source fetch ${response.status} for ${url}`);
+  const response = await fetchWithRetry(url, githubHeaders(), "Source fetch");
   return response.text();
 }
 
