@@ -50,6 +50,7 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
   Current fact: **1 reuse event → 0 proposals, 0 combination edges, 2 unresolved partner tags**
   (`phase1-import`, `ci-raw-503` are free-form labels, not catalog unit ids). No evidence, no proposal —
   the engine proposes nothing yet and never writes back to `data/catalog.local.json`. Rules and thresholds: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
+- **Apply loop is live (2026-12-28)**: `lib/selection-apply.mjs` (pure, idempotent, no I/O) + `scripts/selection-apply.mjs` (dry-run by default; `--write` / `--json` / `--api` / `--events`) + `data/selection-applied.json` (append-only ledger). `scripts/build-catalog.mjs` reads the ledger as a `lifecycle.state` override layer, and `GET /api/selection` returns it as `applied`. Current fact: **0 proposals → 0 applied** — selection has not changed any catalog state yet.
 - **Metrics layer is live (2026-12-28)**: `lib/metrics.mjs` (pure functions) + `scripts/metrics.mjs` + `GET /api/metrics` compute reuse rate, combination gain, and asset half-life from the same reuse events.
   Current fact with 1 event: reuse **1/35 ≈ 2.86%** (`reuse.used_assets=1`, `coverage=0.0286`, 1 event, 1 caller); combination gain **`null`** (no solo-vs-combined data, not fabricated); half-life is a **90-day evidence-decay assumption** (`0.5^(age_days/90)`), with `decayed_events=1` at the event time and **≈0.999** as of 2026-12-28T10:40Z; measured survival time `measured_days` stays **`null`** (events carry no state-transition records). Formulas and assumptions: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
 - **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs are 13/35** — the 4 `ce.general.*` units carry inputs/outputs copied verbatim from the upstream manifest; the 22 writing atoms declare neither upstream, so they stay null.
@@ -60,6 +61,7 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
 
 ```
 data/db.json (9 own methods)  +  data/compute-recycling.json (26 visible-layer units)
+                 +  data/selection-applied.json (apply ledger → lifecycle.state override; empty today)
                  └─ scripts/build-catalog.mjs ─▶ data/catalog.local.json (35 capability units)
                        ├─ functions/api/[[path]].js (online read-only API)
                        ├─ scripts/retrieval-eval.mjs (retrieval benchmark)
@@ -79,6 +81,7 @@ npm run catalog:check  # verify the catalog is up to date
 npm run bench:retrieval
 npm run units:audit    # five-part completeness
 npm run selection:report  # selection report from live reuse events
+npm run selection:apply   # dry-run selection apply (add --write to append the ledger)
 npm run metrics:report    # metrics report from live reuse events
 ```
 
@@ -93,7 +96,7 @@ npm run metrics:report    # metrics report from live reuse events
 | `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | Paginated capability catalog (each entry is a capability unit) |
 | `GET /api/catalog/:id` | A single capability unit (five parts) |
 | `POST/GET /api/reuse-events` | Reuse events (append-only; live since 2026-12-28) |
-| `GET /api/selection` | Selection report (promote/demote/retire proposals + combinations; rule engine in `lib/selection.mjs`) |
+| `GET /api/selection` | Selection report (promote/demote/retire proposals + combinations + `applied` ledger; rules in `lib/selection.mjs`, apply loop in `lib/selection-apply.mjs`) |
 | `GET /api/metrics` | Metrics report (reuse rate / combination gain / asset half-life; pure functions in `lib/metrics.mjs`) |
 
 Record a real use — only after a unit was actually used, never for reading or liking:
@@ -110,6 +113,18 @@ npm run selection:report                    # human-readable
 node scripts/selection.mjs --json           # machine-readable
 node scripts/selection.mjs --events <file>  # offline, no network
 ```
+
+Apply proposals to the audit ledger (dry-run by default; it never edits `data/catalog.local.json`):
+
+```bash
+npm run selection:apply                     # dry-run (no file written)
+node scripts/selection-apply.mjs --write    # append to data/selection-applied.json
+node scripts/selection-apply.mjs --json     # machine-readable
+node scripts/selection-apply.mjs --events <file>  # offline, no network
+```
+
+After `--write`, run `npm run catalog:build` to project the ledger into `data/catalog.local.json`.
+Current fact: 0 proposals → 0 applied; `data/selection-applied.json` is `[]`.
 
 Read the metrics report from the same events (reuse rate, combination gain, half-life, read-only; `null` when data is missing):
 

@@ -1,6 +1,8 @@
 import catalogSnapshot from '../../data/catalog.local.json' with { type: 'json' };
+import selectionAppliedSnapshot from '../../data/selection-applied.json' with { type: 'json' };
 import { unitToNodeRow } from '../../lib/capability-unit.mjs';
 import { evaluateSelection } from '../../lib/selection.mjs';
+import { applyLifecycleOverrides, normalizeAppliedLog } from '../../lib/selection-apply.mjs';
 import { evaluateMetrics } from '../../lib/metrics.mjs';
 
 const API_VERSION = '2026-12-17.capability-unit';
@@ -16,6 +18,8 @@ const rateLimitStore = new Map();
 // 五件套见 docs/SEDIMENTATION.md。目录的每一项是一个「能力单元（Capability Unit）」。
 const CATALOG_UNITS = Array.isArray(catalogSnapshot?.records) ? catalogSnapshot.records : [];
 const UNITS_BY_ID = new Map(CATALOG_UNITS.map((unit) => [unit.id, unit]));
+// selection apply 账本（append-only，只读）：作为 lifecycle.state override 层随 /api/selection 回读。
+const SELECTION_APPLIED = normalizeAppliedLog(selectionAppliedSnapshot);
 // 平铺行视图（供 /api/vaults、/api/search 沿用既有 normalizeNode 管线）。
 // 展示顺序：作者自验 → 已验证 → 未验证（同档按 id）；未验证的导入原子不占首屏。
 const VALIDATION_RANK = { 'self-validated': 0, verified: 1, unverified: 2 };
@@ -745,8 +749,14 @@ async function handleSelection(context, request) {
   const list = await kv.list({ prefix: 'reuse:', limit: 100 });
   const events = [];
   for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
-  const report = evaluateSelection(CATALOG_UNITS, events);
-  return jsonResponse({ ok: true, ...report }, 200, {}, request, context.env);
+  const effectiveUnits = applyLifecycleOverrides(CATALOG_UNITS, SELECTION_APPLIED);
+  const report = evaluateSelection(effectiveUnits, events);
+  return jsonResponse({
+    ok: true,
+    ...report,
+    applied: SELECTION_APPLIED,
+    applied_count: SELECTION_APPLIED.length
+  }, 200, {}, request, context.env);
 }
 
 // 进化度量（只读）：读 KV 里的复用事件 + 目录快照，跑 lib/metrics.mjs 的复用率 / 组合增益 / 半衰期。
