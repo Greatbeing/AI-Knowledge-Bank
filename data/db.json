@@ -14,7 +14,11 @@
         "outputs": [
           { "name": "acceptance_spec", "description": "怎样算做对：可核的验收指标、必须保留的人工确认点、出错时的兜底" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：纯方法说明，人或 LLM agent 直接阅读使用",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "title": "先定验收标准，再选工具",
       "summary": "拿到一个模糊的 AI 需求，先写清「怎样算做对了」——可核的验收指标、必须保留的人工确认点、出错时的兜底。验收没定义之前，不选模型、不写 Prompt。",
@@ -44,7 +48,11 @@
           { "name": "computed_numbers", "description": "由确定性代码算出的数字，可复算" },
           { "name": "written_answer", "description": "模型把这些数字写成的结论（模型不参与算数）" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "能执行确定性代码的环境（Python 或 Node 任一）",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "title": "数字由代码算，模型只写字",
       "summary": "可核的数字（金额、涨跌、计数、比例）一律由确定性代码算好，大模型只负责把结论写成人话，不参与算数。生成与核对分离，避免一本正经地算错。",
@@ -73,7 +81,11 @@
         "outputs": [
           { "name": "verdict", "description": "pass：能在原文里找到出处；drop：找不到 → 丢弃，不入库" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：需能读取原文材料的 LLM agent 或人",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "title": "有出处才入库，核不过就丢掉",
       "summary": "知识条目里的每条事实必须能指回可核的材料；引用的数字/年份要能在原文里找到。不通过就丢弃，而不是先写进去再补来源。没有出处的知识只是观点。",
@@ -101,7 +113,11 @@
         "outputs": [
           { "name": "system_prompt", "description": "可直接套用的 System 骨架：未知如何处理、事实带来源、生成与判断分两步、关键决策留人工复核、禁止猜测的范围" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "支持 System Prompt 的 LLM 对话环境",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "title": "反幻觉 Prompt 边界模板",
       "summary": "一段可直接套用的 System 骨架：声明未知如何处理、事实必须带来源、把「生成」与「判断」拆成两步、关键决策保留人工复核、明确禁止猜测的范围。",
@@ -128,7 +144,11 @@
         "outputs": [
           { "name": "score_table", "description": "可排序的评分表：成功率（置信下界，样本少打折）、延迟、稳定性" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "能向待测模型发请求的脚本环境",
+          "dependencies": [],
+          "environment_variables": ["模型提供方 API Key（变量名按提供方，如 OPENAI_API_KEY）"]
+        }
       },
       "title": "模型实测打分脚本",
       "summary": "对同一批请求实测每个模型的成功率、延迟与稳定性；成功率用置信下界、样本少打折，输出可排序的评分表，用来选型与路由，而不是看排行榜宣称。",
@@ -155,7 +175,11 @@
           { "name": "review_record", "description": "触发条件、根因、修复" },
           { "name": "regression_case", "description": "一条能复现该错误的回归用例（修复必须带用例）" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：方法说明；配合能跑测试的代码仓库使用",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "title": "失败复盘与回归用例模板",
       "summary": "一次线上错误 → 记录触发条件、根因、修复、以及一条能复现它的回归用例。修复必须带用例，否则同样的错会再来一次。",
@@ -185,7 +209,11 @@
         "outputs": [
           { "name": "win_rate", "description": "「用了比不用好」的胜率与可分性结论" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "可批量调用同一模型的评测脚本环境",
+          "dependencies": [],
+          "environment_variables": ["模型提供方 API Key（变量名按提供方）"]
+        }
       },
       "title": "用盲评证明「写作引擎」有用",
       "summary": "同题四体盲排：裸模型 baseline + 三个写作引擎，同模型同温度、隐藏出处，让评分者盲排。产出的是「用了比不用好」的胜率与可分性结论，而不是自评「我觉得挺好」。",
@@ -215,7 +243,11 @@
           { "name": "regression_case", "description": "向后兼容的回归用例" },
           { "name": "metric", "description": "误报率变化，且不再误伤真阳性" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "无运行环境要求：案例记录；复现需原系统的测试环境",
+          "dependencies": [],
+          "environment_variables": []
+        }
       },
       "title": "告警误报的回归修复记录",
       "summary": "真实误报：一条新闻因含地名被命中不相关告警；修复把关键词平铺改为实体短语分层，并加向后兼容的回归用例。误报率下降，且不再误伤真阳性。",
@@ -242,7 +274,11 @@
         "outputs": [
           { "name": "routing_fix", "description": "按测出来的分数改路由" }
         ],
-        "requirements": null
+        "requirements": {
+          "runtime": "能向网关发探测请求的脚本环境",
+          "dependencies": [],
+          "environment_variables": ["网关 API Key（变量名按网关）"]
+        }
       },
       "title": "「宣称可用」对不上「实测可用」",
       "summary": "某网关宣称近百个模型，默认路由却把响应几十秒的排在前、快的排在后面。一次实测就暴露「宣称」与「实测」的差距，据此改为按测出来的分数路由。",

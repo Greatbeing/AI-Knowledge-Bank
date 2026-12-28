@@ -63,7 +63,7 @@ describe('concept-stage homepage: external-layer intelligence', () => {
 
   it('states the emergence threshold explicitly instead of claiming the system already evolves', () => {
     expect(homepage).toContain('涌现门槛');
-    expect(homepage).toContain('0 条复用事件');
+    expect(homepage).toContain('1 条复用事件');
     expect(homepage).toContain('0 条组合关系');
     expect(homepage).toContain('这是骨架，不是会进化的系统');
   });

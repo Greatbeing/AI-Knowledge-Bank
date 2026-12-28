@@ -110,12 +110,12 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
   **2026-12-28 起 `REUSE_EVENTS` KV 已绑定并部署，端点返回 200**，写入客户端 `scripts/reuse-event.mjs`。
 - 只读快照的真相标注：`notice.level=snapshot` 带计数；验证状态三档（作者自验 / 已验证 / 未验证）。
 - Cloudflare Pages 部署 workflow 已配置（手动部署可用）。
-- 契约 **9/35**（2026-12-28）：9 条自有单元已声明 inputs / outputs。
+- 契约 **9/35**（2026-12-28）：9 条自有单元已声明 inputs / outputs / requirements。
 
 未成立（不要当作已有能力引用）：
-- 契约仍缺：`requirements` 0/35；导入的 26 条 inputs / outputs / requirements 仍为空（来源在 compute-recycling）。
-- **真实复用事件 0 条**：存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200），
-  但还没有哪条能力单元背后有一次真实使用——信号能进来，还没有人用。
+- 契约仍缺：导入的 26 条 inputs / outputs / requirements 仍为空（来源在 compute-recycling）。
+- **真实复用事件 1 条**（2026-12-28：`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败）；
+  存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。
 - 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新
   （需手动 `wrangler pages deploy --branch main`）。
 - 组合机制只有 schema 与关系字段（relationships 0/35），组合记录与组合增益度量未实现。
