@@ -1,6 +1,7 @@
 import catalogSnapshot from '../../data/catalog.local.json' with { type: 'json' };
 import { unitToNodeRow } from '../../lib/capability-unit.mjs';
 import { evaluateSelection } from '../../lib/selection.mjs';
+import { evaluateMetrics } from '../../lib/metrics.mjs';
 
 const API_VERSION = '2026-12-17.capability-unit';
 const VAULT_TYPES = ['knowledge', 'tool', 'case'];
@@ -67,6 +68,10 @@ export async function onRequest(context) {
       return handleSelection(context, request);
     }
 
+    if (route === 'metrics' && request.method === 'GET') {
+      return handleMetrics(context, request);
+    }
+
     if (route === 'catalog' && request.method === 'GET') {
       return jsonResponse(handleCatalog(request), 200, {}, request, context.env);
     }
@@ -126,7 +131,7 @@ function handleHealth(env) {
       unit_version: catalogSnapshot.unit_version || '1.0',
       records: CATALOG_UNITS.length
     },
-    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog', '/api/catalog/:id', '/api/reuse-events', '/api/selection'],
+    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog', '/api/catalog/:id', '/api/reuse-events', '/api/selection', '/api/metrics'],
     generatedAt: new Date().toISOString()
   };
 }
@@ -741,6 +746,22 @@ async function handleSelection(context, request) {
   const events = [];
   for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
   const report = evaluateSelection(CATALOG_UNITS, events);
+  return jsonResponse({ ok: true, ...report }, 200, {}, request, context.env);
+}
+
+// 进化度量（只读）：读 KV 里的复用事件 + 目录快照，跑 lib/metrics.mjs 的复用率 / 组合增益 / 半衰期。
+// 未绑定 REUSE_EVENTS 时按 reuse-events 的惯例诚实返回 503 storage_unbound。
+async function handleMetrics(context, request) {
+  const kv = context.env && context.env.REUSE_EVENTS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'storage_unbound',
+      message: 'REUSE_EVENTS KV binding not configured; metrics report unavailable.' },
+      503, {}, request, context.env);
+  }
+  const list = await kv.list({ prefix: 'reuse:', limit: 100 });
+  const events = [];
+  for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
+  const report = evaluateMetrics(CATALOG_UNITS, events, { now: new Date().toISOString() });
   return jsonResponse({ ok: true, ...report }, 200, {}, request, context.env);
 }
 
