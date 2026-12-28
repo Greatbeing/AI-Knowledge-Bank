@@ -50,8 +50,10 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
   Current fact: **1 reuse event → 0 proposals, 0 combination edges, 2 unresolved partner tags**
   (`phase1-import`, `ci-raw-503` are free-form labels, not catalog unit ids). No evidence, no proposal —
   the engine proposes nothing yet and never writes back to `data/catalog.local.json`. Rules and thresholds: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
+- **Metrics layer is live (2026-12-28)**: `lib/metrics.mjs` (pure functions) + `scripts/metrics.mjs` + `GET /api/metrics` compute reuse rate, combination gain, and asset half-life from the same reuse events.
+  Current fact with 1 event: reuse **1/35 ≈ 2.86%** (`reuse.used_assets=1`, `coverage=0.0286`, 1 event, 1 caller); combination gain **`null`** (no solo-vs-combined data, not fabricated); half-life is a **90-day evidence-decay assumption** (`0.5^(age_days/90)`), with `decayed_events=1` at the event time and **≈0.999** as of 2026-12-28T10:40Z; measured survival time `measured_days` stays **`null`** (events carry no state-transition records). Formulas and assumptions: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
 - **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs are 13/35** — the 4 `ce.general.*` units carry inputs/outputs copied verbatim from the upstream manifest; the 22 writing atoms declare neither upstream, so they stay null.
-- **Not yet established**: no external independent re-runs; composition and evolution metrics exist only as definitions.
+- **Not yet established**: no external independent re-runs; one reuse event is not enough to support any metric conclusion (combination gain and measured half-life are still `null`).
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 
 ## Data flow
@@ -77,6 +79,7 @@ npm run catalog:check  # verify the catalog is up to date
 npm run bench:retrieval
 npm run units:audit    # five-part completeness
 npm run selection:report  # selection report from live reuse events
+npm run metrics:report    # metrics report from live reuse events
 ```
 
 ## API (read-only)
@@ -91,6 +94,7 @@ npm run selection:report  # selection report from live reuse events
 | `GET /api/catalog/:id` | A single capability unit (five parts) |
 | `POST/GET /api/reuse-events` | Reuse events (append-only; live since 2026-12-28) |
 | `GET /api/selection` | Selection report (promote/demote/retire proposals + combinations; rule engine in `lib/selection.mjs`) |
+| `GET /api/metrics` | Metrics report (reuse rate / combination gain / asset half-life; pure functions in `lib/metrics.mjs`) |
 
 Record a real use — only after a unit was actually used, never for reading or liking:
 
@@ -105,6 +109,14 @@ Read the selection report from the same events (proposals + combinations, read-o
 npm run selection:report                    # human-readable
 node scripts/selection.mjs --json           # machine-readable
 node scripts/selection.mjs --events <file>  # offline, no network
+```
+
+Read the metrics report from the same events (reuse rate, combination gain, half-life, read-only; `null` when data is missing):
+
+```bash
+npm run metrics:report                    # human-readable
+node scripts/metrics.mjs --json           # machine-readable
+node scripts/metrics.mjs --events <file>  # offline, no network
 ```
 
 Deployment: Cloudflare Pages (`wrangler pages deploy dist --project-name aiknowledgebank --branch main`);

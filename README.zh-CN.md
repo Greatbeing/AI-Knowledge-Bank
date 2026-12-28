@@ -49,8 +49,10 @@
   **已有 1 条复用事件（2026-12-28）**——`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败。
 - **选择机制规则引擎已落地（2026-12-28）**：`lib/selection.mjs`（纯函数规则）+ `scripts/selection.mjs` + `GET /api/selection`。
   当前事实：**1 条复用事件 → 0 条提案、0 条组合边、2 个未解析的 partner 标签**（`phase1-import`、`ci-raw-503` 是自由标签，不是目录里的 unit id）。没证据就不提案——引擎此刻一条都不提，也从不写回 `data/catalog.local.json`。规则与阈值见 [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md)。
+- **度量层已落地（2026-12-28）**：`lib/metrics.mjs`（纯函数）+ `scripts/metrics.mjs` + `GET /api/metrics`，从同一批复用事件算复用率、组合增益、资产半衰期。
+  当前事实（1 条事件）：复用率 **1/35 ≈ 2.86%**（`reuse.used_assets=1`、`coverage=0.0286`、事件 1 条、caller 1 个）；组合增益 **`null`**（没有单用 vs 组合的对照数据，不编造）；半衰期为 **90 天证据衰减假设**（`0.5^(age_days/90)`），事件时刻 `decayed_events=1`，以 2026-12-28T10:40Z 计 **≈0.999**；实测存活时间 `measured_days` 为 **`null`**（事件不含状态变更记录）。公式与假设见 [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md)。
 - **契约 requirements 35/35**：9 条自有单元已声明 `inputs` + `outputs` + `requirements`（2026-12-28）；导入的 26 条已补上 `requirements`，由上游 manifest 字段推导（`implementation.type=prompt`；4 条通用单元把 `preconditions` 追加到 `runtime` 末尾），`dependencies`/`environment_variables` 为空数组，因为上游未声明。**inputs / outputs 为 13/35**——4 条 `ce.general.*` 从上游 manifest 原样照抄 inputs / outputs；22 条写作原子上游未声明，保持 null。
-- **未成立**：没有外部独立复跑；组合与进化度量只有定义。
+- **未成立**：没有外部独立复跑；1 条事件不足以支撑任何度量结论（组合增益与实测半衰期仍为 `null`）。
 - 详细差距见 [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)。
 
 ## 数据流
@@ -76,6 +78,7 @@ npm run catalog:check  # 校验目录是否最新
 npm run bench:retrieval
 npm run units:audit    # 五件套填充度
 npm run selection:report  # 从线上复用事件出选择机制报告
+npm run metrics:report    # 从线上复用事件出度量报告
 ```
 
 ## API（只读）
@@ -90,6 +93,7 @@ npm run selection:report  # 从线上复用事件出选择机制报告
 | `GET /api/catalog/:id` | 单条能力单元（五件套） |
 | `POST/GET /api/reuse-events` | 复用事件（只追加；2026-12-28 起已通电） |
 | `GET /api/selection` | 选择机制报告（晋升/降级/淘汰提案 + 组合关系；规则引擎在 `lib/selection.mjs`） |
+| `GET /api/metrics` | 度量报告（复用率 / 组合增益 / 资产半衰期；纯函数在 `lib/metrics.mjs`） |
 
 记一条真实使用——只在真的用过之后，阅读、点赞不算：
 
@@ -104,6 +108,14 @@ node scripts/reuse-event.mjs --summary      # 按能力汇总
 npm run selection:report                    # 人类可读
 node scripts/selection.mjs --json           # 机器可读
 node scripts/selection.mjs --events <file>  # 离线，不联网
+```
+
+从同一批事件读度量报告（复用率 / 组合增益 / 半衰期，只读；没数据就如实为 `null`）：
+
+```bash
+npm run metrics:report                    # 人类可读
+node scripts/metrics.mjs --json           # 机器可读
+node scripts/metrics.mjs --events <file>  # 离线，不联网
 ```
 
 部署：Cloudflare Pages（`wrangler pages deploy dist --project-name aiknowledgebank --branch main`）；

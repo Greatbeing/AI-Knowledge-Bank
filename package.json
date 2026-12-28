@@ -22,7 +22,8 @@
     "github:discover": "node scripts/github-capability-discovery.mjs",
     "deploy": "npm run build && wrangler deploy",
     "units:audit": "node scripts/audit-units.mjs",
-    "selection:report": "node scripts/selection.mjs"
+    "selection:report": "node scripts/selection.mjs",
+    "metrics:report": "node scripts/metrics.mjs"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.42.2",

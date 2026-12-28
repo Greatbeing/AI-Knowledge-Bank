@@ -105,7 +105,8 @@ AI 的智能分两个沉积层：
 | 生命状态 lifecycle | 版本 26/35；日期 9/35；状态三档已标 | 骨架成立 |
 
 结论：**这是“能力单元的形状”，还不是“会进化的系统”。** 下一步按顺序：
-补契约 → 复用事件通电（KV，2026-12-28 已绑）→ 真实复用数据 → 复用率/组合增益/半衰期。
+补契约 → 复用事件通电（KV，2026-12-28 已绑）→ 真实复用数据 → 复用率/组合增益/半衰期
+（2026-12-28：度量层已落地，见第 8 节；真实事件仍只有 1 条）。
 
 ## 7. 选择机制：规则与阈值（2026-12-28 落地）
 
@@ -153,7 +154,44 @@ AI 的智能分两个沉积层：
 **这不是「已经在进化」**：规则引擎落地 ≠ 有适应度数据。只有当真实复用事件积累到阈值，
 提案才会出现，而且提案仍然只是建议，改数据要另走一轮。
 
-## 8. 相关
+## 8. 度量：公式与当前事实（2026-12-28 落地）
+
+实现：`lib/metrics.mjs`（纯函数，零依赖，无 I/O）、`scripts/metrics.mjs`（CLI：`--json` / `--api` / `--events`）、
+`GET /api/metrics`（只读端点，读 `REUSE_EVENTS` KV + 目录快照）；假设常量导出为
+`HALF_LIFE_DAYS = 90` 与 `METRICS_ASSUMPTIONS`，可用 `opts` 覆盖；测试在 `tests/metrics.test.js`。
+**只读，不写回 `data/catalog.local.json`；没有数据就如实为 0 / `null`，不编造。**
+
+三项度量：
+
+| 度量 | 公式 | 空数据时 |
+|---|---|---|
+| 复用率 `reuse` | 至少有一条 `success` 事件的目录单元数 / 总单元数 = `used_assets` / `units_total`；另给 `events_per_unit`、事件总数、`success`/`fail`/`abandoned`、`success_rate`、`callers`、`by_asset`（按 `asset_id` 汇总全部事件） | `0` / `success_rate: null` / `by_asset: []` |
+| 组合增益 `combination_gain` | 组合使用（事件带**目录内**且非自身的 partner）成功率 − 单用（其余事件）成功率；`pairs` 由 `deriveCombinations` 给出 | `null`（任一侧没有事件就无法比较） |
+| 半衰期 `half_life` | 证据衰减权重 `w = 0.5^(age_days / 90)`，`age_days = (as_of − at) / 1 天`；逐资产给 `weight`、`decayed_events`、`decayed_success`。90 天是**假设**，不是实测值 | `null`（没有带可解析时间的事件） |
+
+半衰期假设与边界：
+
+- `HALF_LIFE_DAYS = 90`：一条复用证据 90 天后权重减半；这是可解释的**假设**，不是从数据拟合出来的。
+- `as_of` 默认取最新事件时间（离线 CLI 因此是确定性的）；`GET /api/metrics` 传入请求时刻，
+  `evaluateMetrics(units, events, { now })` 可显式指定。
+- `measured_days`（资产从晋升到降级/淘汰的实测存活时间）需要状态变更记录；复用事件里没有，
+  因此**恒为 `null`**——不把“证据衰减假设”冒充“实测半衰期”。
+
+当前事实（2026-12-28，35 条能力单元 + 线上 1 条复用事件
+`tool-failure-review-template` / success / caller `athena` / partners `phase1-import`、`ci-raw-503`）：
+
+- 复用率：`used_assets = 1`，`coverage = 1/35 ≈ 0.0286`，`events_per_unit ≈ 0.0286`，事件 1 条，caller 1 个，成功率 1。
+- 组合增益：`null`——两个 partner 标签都不在目录里（`combined_events = 0`），单用侧只有 1 条事件，
+  任一侧无对照，算不出差。
+- 半衰期：`assumption_days = 90`，`measured_days = null`；离线 CLI 默认 `as_of = 事件时间` →
+  `decayed_events = 1`；线上 `GET /api/metrics` 以请求时刻为 `as_of`（2026-12-28T10:40Z 实测，age ≈ 0.13 天）→
+  `decayed_events ≈ 0.999`。
+- `unknown_assets = []`。
+
+**1 条事件不是「已经有度量结论」**：复用率只是“35 条里有 1 条被成功用过一次”，
+组合增益和实测半衰期都还是 `null`。要等真实事件积累后才谈得上比较与对账。
+
+## 9. 相关
 
 - [POSITIONING.md](POSITIONING.md)：现在是什么、不是什么、与 compute-recycling 的分工
 - [ASSET-STANDARD.md](ASSET-STANDARD.md)：capability-manifest 1.1（外部资产的原始标准）
