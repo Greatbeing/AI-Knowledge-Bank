@@ -46,7 +46,8 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
 - The API is **read-only** (no login, no database); the three vaults and the catalog share the same 35-unit snapshot.
 - **Signal is live (2026-12-28)**: the `REUSE_EVENTS` KV binding is in place and `POST/GET /api/reuse-events` answers 200.
   **0 reuse events have been recorded so far** — no capability unit has a real use behind it yet.
-- **Not yet established**: contract `inputs/outputs/requirements` 0/35; no external independent re-runs; composition and evolution metrics exist only as definitions.
+- **Contracts: 9/35** — the 9 self-validated units now declare `inputs` + `outputs` (2026-12-28); `requirements` is still 0/35 and the 26 imported units stay empty (their source is compute-recycling).
+- **Not yet established**: no external independent re-runs; composition and evolution metrics exist only as definitions.
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 
 ## Data flow

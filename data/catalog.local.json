@@ -24,8 +24,27 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "false_positive",
+            "description": "一条真实误报（被命中的关键词与内容）",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "fix",
+            "description": "把关键词平铺改为实体短语分层"
+          },
+          {
+            "name": "regression_case",
+            "description": "向后兼容的回归用例"
+          },
+          {
+            "name": "metric",
+            "description": "误报率变化，且不再误伤真阳性"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -67,8 +86,29 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "baseline_output",
+            "description": "裸模型的同题输出",
+            "required": true
+          },
+          {
+            "name": "engine_outputs",
+            "description": "写作引擎的同题输出（同模型同温度、隐藏出处）",
+            "required": true
+          },
+          {
+            "name": "judges",
+            "description": "盲排的评分者",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "win_rate",
+            "description": "「用了比不用好」的胜率与可分性结论"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -112,8 +152,24 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "gateway",
+            "description": "宣称可用的网关",
+            "required": true
+          },
+          {
+            "name": "probe",
+            "description": "一次实测（响应时间等）",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "routing_fix",
+            "description": "按测出来的分数改路由"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -417,8 +473,24 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "claim",
+            "description": "一条待入库的事实陈述（含数字 / 年份）",
+            "required": true
+          },
+          {
+            "name": "source_text",
+            "description": "可核的原文材料",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "verdict",
+            "description": "pass：能在原文里找到出处；drop：找不到 → 丢弃，不入库"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -462,8 +534,19 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "requirement",
+            "description": "一段模糊的 AI 需求描述（自然语言）",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "acceptance_spec",
+            "description": "怎样算做对：可核的验收指标、必须保留的人工确认点、出错时的兜底"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -507,8 +590,28 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "numeric_data",
+            "description": "需要计算的原始数字（金额、涨跌、计数、比例）",
+            "required": true
+          },
+          {
+            "name": "question",
+            "description": "要回答的问题",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "computed_numbers",
+            "description": "由确定性代码算出的数字，可复算"
+          },
+          {
+            "name": "written_answer",
+            "description": "模型把这些数字写成的结论（模型不参与算数）"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -552,8 +655,19 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "risk_context",
+            "description": "使用场景与风险级别（财务 / 医疗 / 对外发布…）",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "system_prompt",
+            "description": "可直接套用的 System 骨架：未知如何处理、事实带来源、生成与判断分两步、关键决策留人工复核、禁止猜测的范围"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -595,8 +709,23 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "incident",
+            "description": "一次线上错误的经过（触发条件与现场）",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "review_record",
+            "description": "触发条件、根因、修复"
+          },
+          {
+            "name": "regression_case",
+            "description": "一条能复现该错误的回归用例（修复必须带用例）"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
@@ -640,8 +769,24 @@
         "execution": null
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "probe_requests",
+            "description": "同一批请求（对每个模型跑同一批）",
+            "required": true
+          },
+          {
+            "name": "models",
+            "description": "待测模型列表",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "score_table",
+            "description": "可排序的评分表：成功率（置信下界，样本少打折）、延迟、稳定性"
+          }
+        ],
         "requirements": null
       },
       "evidence": {
