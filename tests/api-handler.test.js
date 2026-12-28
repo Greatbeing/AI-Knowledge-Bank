@@ -270,7 +270,9 @@ function createMockKv(events = []) {
         .slice(0, limit)
         .map((name) => ({ name }))
     }),
-    get: async (name) => (store.has(name) ? store.get(name) : null)
+    get: async (name) => (store.has(name) ? store.get(name) : null),
+    put: async (name, value) => { store.set(name, value); },
+    _store: store
   };
 }
 
@@ -377,5 +379,56 @@ describe('selection endpoint', () => {
     expect(response.status).toBe(200);
     expect(payload.count).toBe(1);
     expect(payload.events[0].asset_id).toBe('tool-failure-review-template');
+  });
+});
+
+describe('reuse-events write auth', () => {
+  async function postReuse({ env = {}, headers = {}, body } = {}) {
+    const kv = createMockKv([]);
+    const request = new Request('https://example.test/api/reuse-events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `192.0.2.${clientNumber + 1}`, ...headers },
+      body: JSON.stringify(body ?? { asset_id: 'kb-cite-or-drop', result: 'success', caller: 'test' })
+    });
+    clientNumber += 1;
+    const response = await onRequest({ request, env: { REUSE_EVENTS: kv, ...env }, params: { path: 'reuse-events' } });
+    return { response, payload: await response.json(), kv };
+  }
+
+  it('fails closed with 503 when REUSE_WRITE_KEY is not configured', async () => {
+    const { response, payload, kv } = await postReuse({ headers: { 'X-Reuse-Write-Key': 'anything' } });
+    expect(response.status).toBe(503);
+    expect(payload).toMatchObject({ ok: false, error: 'write_key_unbound' });
+    expect(kv._store.size).toBe(0);
+  });
+
+  it('rejects missing or wrong write key with 401 and writes nothing', async () => {
+    for (const headers of [{}, { 'X-Reuse-Write-Key': 'wrong' }]) {
+      const { response, payload, kv } = await postReuse({ env: { REUSE_WRITE_KEY: 'secret' }, headers });
+      expect(response.status).toBe(401);
+      expect(payload).toMatchObject({ ok: false, error: 'unauthorized' });
+      expect(kv._store.size).toBe(0);
+    }
+  });
+
+  it('rejects unknown asset_id and unknown partners with 422', async () => {
+    const env = { REUSE_WRITE_KEY: 'secret' };
+    const headers = { 'X-Reuse-Write-Key': 'secret' };
+    const a = await postReuse({ env, headers, body: { asset_id: 'not-a-real-unit', result: 'success' } });
+    expect(a.response.status).toBe(422);
+    expect(a.payload.error).toBe('unknown_asset');
+    const b = await postReuse({ env, headers, body: { asset_id: 'kb-cite-or-drop', partners: ['nope'], result: 'success' } });
+    expect(b.response.status).toBe(422);
+    expect(b.kv._store.size).toBe(0);
+  });
+
+  it('accepts a catalog asset with the correct key (201)', async () => {
+    const { response, payload, kv } = await postReuse({
+      env: { REUSE_WRITE_KEY: 'secret' },
+      headers: { 'X-Reuse-Write-Key': 'secret' }
+    });
+    expect(response.status).toBe(201);
+    expect(payload).toMatchObject({ ok: true, event: { asset_id: 'kb-cite-or-drop', result: 'success' } });
+    expect(kv._store.size).toBe(1);
   });
 });

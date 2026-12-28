@@ -92,14 +92,14 @@ npm run metrics:report    # metrics report from live reuse events
 | `GET /api/search?q=&locale=&limit=` | Structured cross-vault search (token-weighted) |
 | `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | Paginated capability catalog (each entry is a capability unit) |
 | `GET /api/catalog/:id` | A single capability unit (five parts) |
-| `POST/GET /api/reuse-events` | Reuse events (append-only; live since 2026-12-28) |
+| `POST/GET /api/reuse-events` | Reuse events (append-only; GET public, POST requires X-Reuse-Write-Key and a catalog asset_id) |
 | `GET /api/selection` | Selection report (promote/demote/retire proposals + combinations; rule engine in `lib/selection.mjs`) |
 | `GET /api/metrics` | Metrics report (reuse rate / combination gain / asset half-life; pure functions in `lib/metrics.mjs`) |
 
 Record a real use — only after a unit was actually used, never for reading or liking:
 
 ```bash
-node scripts/reuse-event.mjs --asset <unit-id> --result success|fail|abandoned --caller <who>
+REUSE_WRITE_KEY=<shared-secret> node scripts/reuse-event.mjs --asset <unit-id> --result success|fail|abandoned --caller <who>
 node scripts/reuse-event.mjs --summary      # per-unit totals
 ```
 
