@@ -88,8 +88,8 @@ AI 的智能分两个沉积层：
 3. 复用 = 被真实调用/组合，不是阅读/点赞；复用事件只追加。
 4. 演化 = 基于真实结果的晋升/降级/淘汰。
 5. 度量：**复用率、组合增益、资产半衰期**，与 compute-recycling 的**回收率**成对。
-6. 目录的单一数据源是 `data/catalog.local.json`；它由 `data/db.json` 与
-   `data/compute-recycling.json` 确定性生成（`npm run catalog:build`）。
+6. 目录的单一数据源是 `data/catalog.local.json`；它由 `data/db.json`、`data/compute-recycling.json`
+   与 apply 账本 `data/selection-applied.json`（`lifecycle.state` override 层）确定性生成（`npm run catalog:build`）。
 
 ## 6. 现状对照（2026-12-17，`npm run units:audit` 实测）
 
@@ -115,6 +115,9 @@ AI 的智能分两个沉积层：
 实现：`lib/selection.mjs`（纯函数，零依赖，无 I/O）、`scripts/selection.mjs`（CLI）、
 `GET /api/selection`（只读端点，读 `REUSE_EVENTS` KV + 目录快照）；
 阈值是导出常量 `SELECTION_THRESHOLDS`，可被 `opts` 覆盖；测试在 `tests/selection.test.js`。
+apply 回路：`lib/selection-apply.mjs`（纯函数，零依赖，无 I/O）、`scripts/selection-apply.mjs`（CLI，默认 dry-run）、
+`data/selection-applied.json`（append-only 账本）；`scripts/build-catalog.mjs` 读账本覆盖 `lifecycle.state`，
+`GET /api/selection` 回读 `applied`。详见 7.1。
 
 状态机（按 `data/catalog.local.json` 里**实际存在**的 `lifecycle.state` 映射：validated 9 / verified 22 / discovered 4）：
 
@@ -152,7 +155,26 @@ AI 的智能分两个沉积层：
 - `unknown_assets` **0 个**
 
 **这不是「已经在进化」**：规则引擎落地 ≠ 有适应度数据。只有当真实复用事件积累到阈值，
-提案才会出现，而且提案仍然只是建议，改数据要另走一轮。
+提案才会出现；apply 回路已就位（默认 dry-run、幂等、可审计），当前 0 提案 → 0 applied。
+
+### 7.1 apply 回路：账本、幂等、override（2026-12-28 落地）
+
+`lib/selection-apply.mjs` 的 `applySelection(units, events, appliedLog, opts)` 是纯函数：内部调用
+`evaluateSelection` 得提案，把每条提案变成一条 applied 记录
+`{ at, asset_id, from, to, action, reason, evidence }`（`evidence` 原样带过来），返回
+`{ applied, skipped, log }`。
+
+- **幂等**：签名 = `asset_id + to + evidence`（键序稳定的 canonical JSON）；账本里已有同签名记录 →
+  进 `skipped`，不重复记。账本 append-only。
+- **dry-run**：`opts.dryRun === true` 只算 `applied` / `skipped`，不把新记录并入 `log`；
+  CLI 默认 dry-run，`--write` 才写 `data/selection-applied.json`。
+- **状态 override**：`scripts/build-catalog.mjs` 读 `data/selection-applied.json`（缺省/空数组均可），
+  asset_id 命中的 unit 把 `lifecycle.state` 覆盖为账本中最后一条记录的 `to`；`data/db.json`、
+  `data/compute-recycling.json` 不动。`GET /api/selection` 把账本作为 `applied`（+ `applied_count`）回读。
+- **空数据**：0 条事件 → 0 提案 → 0 applied。
+
+当前事实（2026-12-28）：1 条复用事件 → 0 提案 → **0 applied**，`data/selection-applied.json` 为 `[]`；
+没有目录状态因选择机制而改变。
 
 ## 8. 度量：公式与当前事实（2026-12-28 落地）
 

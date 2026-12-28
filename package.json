@@ -23,6 +23,7 @@
     "deploy": "npm run build && wrangler deploy",
     "units:audit": "node scripts/audit-units.mjs",
     "selection:report": "node scripts/selection.mjs",
+    "selection:apply": "node scripts/selection-apply.mjs",
     "metrics:report": "node scripts/metrics.mjs"
   },
   "devDependencies": {
