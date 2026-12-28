@@ -45,8 +45,9 @@
   + 22 条 compute-recycling 策划复核（verified，review-only）
   + 4 条通用原子未验证（unverified）；候选池 166 条不露出；已淘汰 4 条排除。
 - API 为**只读**（无登录、无数据库）；三库与目录共用同一份 35 条快照。
-- **未成立**：契约 `inputs/outputs/requirements` 0/35；复用事件 0 条（`REUSE_EVENTS` KV 未绑定，
-  `/api/reuse-events` 返回 503 不假装写入）；没有外部独立复跑；组合与进化度量只有定义。
+- **信号已通电（2026-12-28）**：`REUSE_EVENTS` KV 已绑定，`POST/GET /api/reuse-events` 返回 200。
+  **目前仍是 0 条复用事件**——还没有哪条能力单元背后有一次真实使用。
+- **未成立**：契约 `inputs/outputs/requirements` 0/35；没有外部独立复跑；组合与进化度量只有定义。
 - 详细差距见 [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)。
 
 ## 数据流
@@ -83,7 +84,14 @@ npm run units:audit    # 五件套填充度
 | `GET /api/search?q=&locale=&limit=` | 结构化跨库检索（词元加权） |
 | `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | 分页能力目录（每条是能力单元） |
 | `GET /api/catalog/:id` | 单条能力单元（五件套） |
-| `POST/GET /api/reuse-events` | 复用事件（只追加；KV 未绑定返回 503） |
+| `POST/GET /api/reuse-events` | 复用事件（只追加；2026-12-28 起已通电） |
+
+记一条真实使用——只在真的用过之后，阅读、点赞不算：
+
+```bash
+node scripts/reuse-event.mjs --asset <unit-id> --result success|fail|abandoned --caller <who>
+node scripts/reuse-event.mjs --summary      # 按能力汇总
+```
 
 部署：Cloudflare Pages（`wrangler pages deploy dist --project-name aiknowledgebank --branch main`）；
 GitHub Pages 为静态镜像。
