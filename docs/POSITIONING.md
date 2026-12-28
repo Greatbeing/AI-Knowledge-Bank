@@ -88,13 +88,17 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
 
 ## 度量 / Metrics
 
-- **复用率**：资产被真实使用的频率与覆盖面。
-- **组合增益**：组合使用相对单用的效果差。
-- **资产半衰期**：资产从晋升到降级/淘汰的存活时间，
-  衡量沉淀的保质期。
+- **复用率**：至少有一条 success 复用事件的目录单元数 / 总单元数。
+- **组合增益**：组合使用（带目录内 partner）相对单用的成功率差；任一侧无数据返回 `null`。
+- **资产半衰期**：按假设的证据半衰期（90 天，`0.5^(age_days/90)`）对复用证据做时间衰减；
+  实测存活时间（晋升 → 降级/淘汰）需要状态变更记录，目前 `measured_days` 为 `null`。
 - 与 compute-recycling 的**回收率**成对：回收率管入口
   （多少历史算力被留下），复用度量管出口（留下的资产
   是否真的在进化）。只报一边都是营销。
+- **已落地（2026-12-28）**：`lib/metrics.mjs`（纯函数）+ `scripts/metrics.mjs`（CLI：`--json` / `--api` / `--events`）
+  + `GET /api/metrics`（只读端点）；公式与假设见 [SEDIMENTATION 第 8 节](SEDIMENTATION.md)。
+  **当前实测（35 条能力单元 + 1 条复用事件）：复用率 `used_assets=1` / `coverage=0.0286`（1/35），
+  组合增益 `null`（没有单用 vs 组合对照），半衰期 `measured_days=null`、`decayed_events≈0.999`（以请求时刻计）。**
 
 ## 当前阶段与下一步 / Current stage and next steps
 
@@ -124,12 +128,13 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
 - 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新
   （需手动 `wrangler pages deploy --branch main`）。
 - 组合关系只有规则与建议（`deriveCombinations`）：现在 0 条目录内共用的真实事件 → 0 条边
-  （`relationships` 0/35）；组合记录与组合增益度量未实现。
-- 进化度量（复用率/组合增益/半衰期）已定义，未有真实数据。
+  （`relationships` 0/35）；组合增益度量已实现，但因没有对照数据返回 `null`。
+- 进化度量（复用率/组合增益/半衰期）已实现（`lib/metrics.mjs` + `scripts/metrics.mjs` + `GET /api/metrics`）；
+  1 条事件下复用率 1/35≈2.86%，组合增益 `null`，实测半衰期 `null`——还不足以支撑任何结论。
 - 资产规模（35 条）远未到涌现门槛；当前是进化机制的骨架，不是会进化的系统。
 
 下一步顺序：KV 已通电（12-28）→ 补契约 → 真实复用事件积累（第一批：自己的 agent 工作流）→
-measure 侧读事件算回收率与复用度量 → 候选池靠信号晋升扩规模。
+measure 侧读事件算回收率与复用度量（度量层已落地，等事件积累）→ 候选池靠信号晋升扩规模。
 选择机制的规则引擎已在这条链上就位（只出建议）；等事件够阈值才会有第一条提案。
 详细评审见 [REVIEW-2026-12-17.md](REVIEW-2026-12-17.md)。
 
