@@ -106,21 +106,22 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
   与检索（`/api/vaults`、`/api/search`、`/api/catalog`、`/api/catalog/:id` 同一数据源）。
 - 能力单元五件套结构（工件/契约/证据/谱系/生命状态）已落进 `data/catalog.local.json`；
   缺字段如实为空，不伪造（见 SEDIMENTATION 第 6 节填充度）。
-- 复用事件端点已实现（`POST/GET /api/reuse-events`，只追加、带校验）。
+- 复用事件端点已实现（`POST/GET /api/reuse-events`，只追加、带校验）；
+  **2026-12-28 起 `REUSE_EVENTS` KV 已绑定并部署，端点返回 200**，写入客户端 `scripts/reuse-event.mjs`。
 - 只读快照的真相标注：`notice.level=snapshot` 带计数；验证状态三档（作者自验 / 已验证 / 未验证）。
 - Cloudflare Pages 部署 workflow 已配置（手动部署可用）。
 
 未成立（不要当作已有能力引用）：
 - **契约（inputs/outputs/requirements）0/35**：能力单元能怎么用还没写。
-- 复用事件存储待 Cloudflare KV 绑定（`REUSE_EVENTS`），未绑定时端点返回 503，
-  不假装写入——信号回路还没真正通电（真实复用事件 0 条）。
+- **真实复用事件 0 条**：存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200），
+  但还没有哪条能力单元背后有一次真实使用——信号能进来，还没有人用。
 - 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新
   （需手动 `wrangler pages deploy --branch main`）。
 - 组合机制只有 schema 与关系字段（relationships 0/35），组合记录与组合增益度量未实现。
 - 进化度量（复用率/组合增益/半衰期）已定义，未有真实数据。
 - 资产规模（35 条）远未到涌现门槛；当前是进化机制的骨架，不是会进化的系统。
 
-下一步顺序：补契约 → KV 绑定让信号回路通电 → 真实复用事件积累 →
+下一步顺序：KV 已通电（12-28）→ 补契约 → 真实复用事件积累（第一批：自己的 agent 工作流）→
 measure 侧读事件算回收率与复用度量 → 候选池靠信号晋升扩规模。
 详细评审见 [REVIEW-2026-12-17.md](REVIEW-2026-12-17.md)。
 

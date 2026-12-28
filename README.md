@@ -44,8 +44,9 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
   + 22 compute-recycling curated reviews (verified, review-only)
   + 4 general atoms unverified; a candidate pool of 166 is not exposed; 4 retired units are excluded.
 - The API is **read-only** (no login, no database); the three vaults and the catalog share the same 35-unit snapshot.
-- **Not yet established**: contract `inputs/outputs/requirements` 0/35; reuse events 0 (the `REUSE_EVENTS` KV is not bound,
-  `/api/reuse-events` returns 503 rather than pretending to write); no external independent re-runs; composition and evolution metrics exist only as definitions.
+- **Signal is live (2026-12-28)**: the `REUSE_EVENTS` KV binding is in place and `POST/GET /api/reuse-events` answers 200.
+  **0 reuse events have been recorded so far** — no capability unit has a real use behind it yet.
+- **Not yet established**: contract `inputs/outputs/requirements` 0/35; no external independent re-runs; composition and evolution metrics exist only as definitions.
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 
 ## Data flow
@@ -82,7 +83,14 @@ npm run units:audit    # five-part completeness
 | `GET /api/search?q=&locale=&limit=` | Structured cross-vault search (token-weighted) |
 | `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | Paginated capability catalog (each entry is a capability unit) |
 | `GET /api/catalog/:id` | A single capability unit (five parts) |
-| `POST/GET /api/reuse-events` | Reuse events (append-only; returns 503 while KV is unbound) |
+| `POST/GET /api/reuse-events` | Reuse events (append-only; live since 2026-12-28) |
+
+Record a real use — only after a unit was actually used, never for reading or liking:
+
+```bash
+node scripts/reuse-event.mjs --asset <unit-id> --result success|fail|abandoned --caller <who>
+node scripts/reuse-event.mjs --summary      # per-unit totals
+```
 
 Deployment: Cloudflare Pages (`wrangler pages deploy dist --project-name aiknowledgebank --branch main`);
 GitHub Pages is a static mirror.

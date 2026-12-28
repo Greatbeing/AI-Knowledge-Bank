@@ -9,5 +9,5 @@ draft → discovered + unverified；retired → 不导入。
 分层导入：A 可见 26（22 tested + 4 general，进 tools 库）、
 B 候选 166 draft（默认不露出）、C retired 4 排除。
 缺字段如实标记（summary_quality=placeholder、step_count=1），不生成填充。
-复用事件经 POST /api/reuse-events 只追加记录（需 KV 绑定 REUSE_EVENTS，
-未绑定返回 503），回流 compute-recycling measure 算回收率与组合增益。
+复用事件经 POST /api/reuse-events 只追加记录（`REUSE_EVENTS` KV 已于 2026-12-28 绑定；
+写入用 `scripts/reuse-event.mjs`），回流 compute-recycling measure 算回收率与组合增益。
