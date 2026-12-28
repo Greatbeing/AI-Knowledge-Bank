@@ -730,7 +730,7 @@ function corsHeaders(request, env = {}) {
   return {
     'Access-Control-Allow-Origin': allowedOrigin,
     'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type,Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type,Authorization,X-Reuse-Write-Key',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
   };
@@ -790,6 +790,19 @@ async function handleReuseEvents(context, request) {
     for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
     return jsonResponse({ ok: true, count: events.length, events }, 200, {}, request, context.env);
   }
+  // 写入鉴权：账本是证据，写入必须带共享密钥；未配置密钥时 fail-closed，
+  // 宁可 503 也不开放匿名写入。GET 保持公开（见上）。
+  const writeKey = context.env && context.env.REUSE_WRITE_KEY;
+  if (!writeKey) {
+    return jsonResponse({ ok: false, error: 'write_key_unbound',
+      message: 'REUSE_WRITE_KEY not configured; writes are disabled.' },
+      503, {}, request, context.env);
+  }
+  if (!timingSafeEqual(request.headers.get('x-reuse-write-key') || '', String(writeKey))) {
+    return jsonResponse({ ok: false, error: 'unauthorized',
+      message: 'A valid X-Reuse-Write-Key header is required to record reuse events.' },
+      401, {}, request, context.env);
+  }
   let body;
   try { body = await request.json(); } catch { body = null; }
   const results = ['success', 'fail', 'abandoned'];
@@ -798,9 +811,17 @@ async function handleReuseEvents(context, request) {
       message: 'asset_id and result (success|fail|abandoned) are required.' },
       400, {}, request, context.env);
   }
+  // asset_id 与 partners 必须是目录内真实存在的能力，防灌水与拼写污染。
+  const partners = Array.isArray(body.partners) ? body.partners.map(String) : [];
+  const unknown = [String(body.asset_id), ...partners].filter((id) => !UNITS_BY_ID.has(id));
+  if (unknown.length) {
+    return jsonResponse({ ok: false, error: 'unknown_asset',
+      message: `asset_id/partners must exist in the catalog; unknown: ${unknown.join(', ')}` },
+      400, {}, request, context.env);
+  }
   const event = {
     asset_id: String(body.asset_id),
-    partners: Array.isArray(body.partners) ? body.partners.map(String) : [],
+    partners,
     result: body.result,
     cost: body.cost ?? null,
     caller: body.caller ? String(body.caller) : null,
@@ -808,4 +829,15 @@ async function handleReuseEvents(context, request) {
   };
   await kv.put(`reuse:${event.at}:${event.asset_id}`, JSON.stringify(event));
   return jsonResponse({ ok: true, event }, 201, {}, request, context.env);
+}
+
+// 常量时间字符串比较，避免密钥校验的时序侧信道。
+function timingSafeEqual(a, b) {
+  const enc = new TextEncoder();
+  const ba = enc.encode(a);
+  const bb = enc.encode(b);
+  let diff = ba.length ^ bb.length;
+  const len = Math.max(ba.length, bb.length);
+  for (let i = 0; i < len; i += 1) diff |= (ba[i] || 0) ^ (bb[i] || 0);
+  return diff === 0;
 }

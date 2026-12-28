@@ -13,6 +13,7 @@
  *   node scripts/reuse-event.mjs --summary     # 按资产汇总（条数 / 成功 / 失败 / 放弃）
  *
  * 选项：--api <url> 默认 https://aiknowledgebank.pages.dev
+ * 写入需环境变量 REUSE_WRITE_KEY（与服务端共享密钥一致）；--list/--summary 只读，无需密钥。
  */
 import { pathToFileURL } from 'node:url';
 
@@ -91,9 +92,14 @@ export async function run(argv, fetchImpl = fetch) {
 
   // The CLI flag is --asset, but the wire field (and buildEvent) is asset_id.
   const event = buildEvent({ ...args, asset_id: args.asset_id ?? args.asset });
+  const writeKey = process.env.REUSE_WRITE_KEY;
+  if (!writeKey) {
+    process.stderr.write('REUSE_WRITE_KEY env var is required to record reuse events (reads need no key).\n');
+    return 1;
+  }
   const res = await fetchImpl(`${api}/api/reuse-events`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Reuse-Write-Key': writeKey },
     body: JSON.stringify(event)
   });
   const body = await res.json();

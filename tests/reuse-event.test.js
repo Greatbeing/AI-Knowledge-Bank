@@ -40,11 +40,22 @@ describe('reuse-event client', () => {
       posted.push({ url, init });
       return { ok: true, json: async () => ({ ok: true }) };
     };
+    process.env.REUSE_WRITE_KEY = 'test-key';
     const code = await run(['--asset', 'tool-failure-review-template', '--result', 'success', '--caller', 'athena'], fetchImpl);
+    expect(posted[0].init.headers['X-Reuse-Write-Key']).toBe('test-key');
     expect(code).toBe(0);
     const body = JSON.parse(posted[0].init.body);
     expect(body.asset_id).toBe('tool-failure-review-template');
     expect(body.result).toBe('success');
     expect(body.caller).toBe('athena');
+  });
+
+  it('run refuses to post without REUSE_WRITE_KEY', async () => {
+    delete process.env.REUSE_WRITE_KEY;
+    let called = false;
+    const fetchImpl = async () => { called = true; return { ok: true, json: async () => ({ ok: true }) }; };
+    const code = await run(['--asset', 'kb-cite-or-drop', '--result', 'success'], fetchImpl);
+    expect(code).toBe(1);
+    expect(called).toBe(false);
   });
 });
