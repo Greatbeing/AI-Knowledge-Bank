@@ -61,7 +61,8 @@ describe('API request handler', () => {
       '/api/catalog',
       '/api/catalog/:id',
       '/api/reuse-events',
-      '/api/selection'
+      '/api/selection',
+      '/api/metrics'
     ]);
     expect(payload.catalog).toMatchObject({ unit_version: '1.0', records: 35 });
     expect(payload).not.toHaveProperty('supabase');
