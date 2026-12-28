@@ -98,7 +98,7 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
 
 ## 当前阶段与下一步 / Current stage and next steps
 
-诚实标注（2026-12-17，重构后）：
+诚实标注（2026-12-28 更新，重构后）：
 
 已成立：
 - 资产标准收敛（schema 1.1）与分层导入：**35 条能力单元**（9 条作者自验 + 22 条策划复核
@@ -111,19 +111,26 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
 - 只读快照的真相标注：`notice.level=snapshot` 带计数；验证状态三档（作者自验 / 已验证 / 未验证）。
 - Cloudflare Pages 部署 workflow 已配置（手动部署可用）。
 - 契约 **requirements 35/35**（2026-12-28）：9 条自有单元自行声明 inputs / outputs / requirements；26 条导入单元的 requirements 由上游 manifest 字段推导（`implementation.type=prompt`，4 条通用单元把 `preconditions` 追加到 runtime 末尾；dependencies / environment_variables 为空数组，上游未声明）。
+- 选择机制规则引擎已落地（2026-12-28）：`lib/selection.mjs`（纯函数：状态机 + 阈值 + 组合关系）+
+  `scripts/selection.mjs`（CLI，`--json` / `--api` / `--events`）+ 只读端点 `GET /api/selection`；
+  规则与阈值见 [SEDIMENTATION 第 7 节](SEDIMENTATION.md)。**当前实测：1 条复用事件 → 0 条提案、
+  0 条组合边、2 个未解析 partner 标签（`ci-raw-503`、`phase1-import`）**——没证据就不提案，也不写回目录。
 
 未成立（不要当作已有能力引用）：
 - 契约仍缺：导入的 26 条 inputs / outputs 仍为空（来源在 compute-recycling），inputs / outputs 仍为 9/35。
 - **真实复用事件 1 条**（2026-12-28：`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败）；
-  存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。
+  存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。**1 条事件不是「已经在进化」**：
+  规则引擎一条提案都没提，因为还够不上任何阈值。
 - 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新
   （需手动 `wrangler pages deploy --branch main`）。
-- 组合机制只有 schema 与关系字段（relationships 0/35），组合记录与组合增益度量未实现。
+- 组合关系只有规则与建议（`deriveCombinations`）：现在 0 条目录内共用的真实事件 → 0 条边
+  （`relationships` 0/35）；组合记录与组合增益度量未实现。
 - 进化度量（复用率/组合增益/半衰期）已定义，未有真实数据。
 - 资产规模（35 条）远未到涌现门槛；当前是进化机制的骨架，不是会进化的系统。
 
 下一步顺序：KV 已通电（12-28）→ 补契约 → 真实复用事件积累（第一批：自己的 agent 工作流）→
 measure 侧读事件算回收率与复用度量 → 候选池靠信号晋升扩规模。
+选择机制的规则引擎已在这条链上就位（只出建议）；等事件够阈值才会有第一条提案。
 详细评审见 [REVIEW-2026-12-17.md](REVIEW-2026-12-17.md)。
 
 ## 技能回收首测结果（2026-12-18，负结果）/ First skill-recycling test

@@ -107,7 +107,53 @@ AI 的智能分两个沉积层：
 结论：**这是“能力单元的形状”，还不是“会进化的系统”。** 下一步按顺序：
 补契约 → 复用事件通电（KV，2026-12-28 已绑）→ 真实复用数据 → 复用率/组合增益/半衰期。
 
-## 7. 相关
+## 7. 选择机制：规则与阈值（2026-12-28 落地）
+
+把「用结果选择」从口号变成可执行、可复现、可被证伪的规则引擎：
+**每一条晋升 / 降级 / 淘汰都带着它的证据事件；没证据就不提案。**
+实现：`lib/selection.mjs`（纯函数，零依赖，无 I/O）、`scripts/selection.mjs`（CLI）、
+`GET /api/selection`（只读端点，读 `REUSE_EVENTS` KV + 目录快照）；
+阈值是导出常量 `SELECTION_THRESHOLDS`，可被 `opts` 覆盖；测试在 `tests/selection.test.js`。
+
+状态机（按 `data/catalog.local.json` 里**实际存在**的 `lifecycle.state` 映射：validated 9 / verified 22 / discovered 4）：
+
+| 动作 | 起始状态 | 目标状态 |
+|---|---|---|
+| 晋升 promote | `discovered`、`verified` | `validated` |
+| 降级 demote | `validated`、`verified` | `deprecated` |
+| 淘汰 retire（终态） | `deprecated` | `retired` |
+
+其它状态（未知 / `candidate` / `retired`）不提案。判定顺序：`retired` 跳过 → retire → demote → promote；
+一条资产一次最多一个提案。
+
+阈值（按 `asset_id` 聚合同一资产的全部事件，按 `at` 升序）：
+
+| 动作 | 条件 |
+|---|---|
+| promote | `success >= 3` 且 `distinct callers >= 2` 且 成功率 `>= 0.75` |
+| demote | `total >= 3` 且 成功率 `< 0.5`（非 success = `fail` 或 `abandoned`） |
+| retire | 当前 `deprecated` 且 **末尾连续非 success >= 3** |
+
+边界：0 条事件 → 不提案；事件的 `asset_id` 不在目录里 → 进 `unknown_assets`，不提案；
+`callers` 只数非空 caller。
+
+组合关系 `deriveCombinations(events, unitIds)`：`asset_id` 与每个 partner 配对，
+**两端都在目录里且不相等**才算一条边 `{ a, b, co_use, success, fail, abandoned, last_at }`（`a < b` 字典序规范化，
+按 `co_use` 降序再按 a、b 升序）；partner 不在目录里 → 进 `unresolved_partners`（去重、排序），不算边。
+**只出建议，不写回 `data/catalog.local.json`**（不编造：现在也没有目录内共用的真实事件）。
+
+当前事实（2026-12-28，线上 `GET /api/selection` 实测）：
+
+- 复用事件 **1 条**（`tool-failure-review-template`，caller `athena`）
+- 提案 **0 条** —— 一条事件够不上任何阈值
+- 组合边 **0 条**（relationships 仍 0/35）
+- `unresolved_partners` **2 个**：`ci-raw-503`、`phase1-import` —— 它们是自由标签，不是目录里的 unit id
+- `unknown_assets` **0 个**
+
+**这不是「已经在进化」**：规则引擎落地 ≠ 有适应度数据。只有当真实复用事件积累到阈值，
+提案才会出现，而且提案仍然只是建议，改数据要另走一轮。
+
+## 8. 相关
 
 - [POSITIONING.md](POSITIONING.md)：现在是什么、不是什么、与 compute-recycling 的分工
 - [ASSET-STANDARD.md](ASSET-STANDARD.md)：capability-manifest 1.1（外部资产的原始标准）

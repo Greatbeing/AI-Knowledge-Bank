@@ -1,5 +1,6 @@
 import catalogSnapshot from '../../data/catalog.local.json' with { type: 'json' };
 import { unitToNodeRow } from '../../lib/capability-unit.mjs';
+import { evaluateSelection } from '../../lib/selection.mjs';
 
 const API_VERSION = '2026-12-17.capability-unit';
 const VAULT_TYPES = ['knowledge', 'tool', 'case'];
@@ -62,6 +63,10 @@ export async function onRequest(context) {
       return handleReuseEvents(context, request);
     }
 
+    if (route === 'selection' && request.method === 'GET') {
+      return handleSelection(context, request);
+    }
+
     if (route === 'catalog' && request.method === 'GET') {
       return jsonResponse(handleCatalog(request), 200, {}, request, context.env);
     }
@@ -121,7 +126,7 @@ function handleHealth(env) {
       unit_version: catalogSnapshot.unit_version || '1.0',
       records: CATALOG_UNITS.length
     },
-    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog', '/api/catalog/:id', '/api/reuse-events'],
+    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog', '/api/catalog/:id', '/api/reuse-events', '/api/selection'],
     generatedAt: new Date().toISOString()
   };
 }
@@ -720,6 +725,23 @@ function corsHeaders(request, env = {}) {
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
   };
+}
+
+// 选择机制（只读）：读 KV 里的复用事件 + 目录快照，跑 lib/selection.mjs 的规则引擎。
+// 只出建议（晋升 / 降级 / 淘汰提案 + 组合关系），不写回目录；没有证据就不提案。
+// 未绑定 REUSE_EVENTS 时按 reuse-events 的惯例诚实返回 503 storage_unbound。
+async function handleSelection(context, request) {
+  const kv = context.env && context.env.REUSE_EVENTS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: 'storage_unbound',
+      message: 'REUSE_EVENTS KV binding not configured; selection report unavailable.' },
+      503, {}, request, context.env);
+  }
+  const list = await kv.list({ prefix: 'reuse:', limit: 100 });
+  const events = [];
+  for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
+  const report = evaluateSelection(CATALOG_UNITS, events);
+  return jsonResponse({ ok: true, ...report }, 200, {}, request, context.env);
 }
 
 // 复用事件信号回流（最小写入端点）：只追加，记录 asset_id/组合伙伴/结果/成本。

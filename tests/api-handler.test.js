@@ -60,7 +60,8 @@ describe('API request handler', () => {
       '/api/search',
       '/api/catalog',
       '/api/catalog/:id',
-      '/api/reuse-events'
+      '/api/reuse-events',
+      '/api/selection'
     ]);
     expect(payload.catalog).toMatchObject({ unit_version: '1.0', records: 35 });
     expect(payload).not.toHaveProperty('supabase');
@@ -255,5 +256,91 @@ describe('catalog item lookup', () => {
 
     expect(response.status).toBe(404);
     expect(payload).toMatchObject({ ok: false, item: null, error: 'not_found' });
+  });
+});
+
+// 复用事件 KV 的最小内存替身：键形状与线上一致（reuse:<at>:<asset_id>）。
+function createMockKv(events = []) {
+  const store = new Map(events.map((event) => [`reuse:${event.at}:${event.asset_id}`, JSON.stringify(event)]));
+  return {
+    list: async ({ prefix = '', limit = 100 } = {}) => ({
+      keys: [...store.keys()]
+        .filter((name) => name.startsWith(prefix))
+        .slice(0, limit)
+        .map((name) => ({ name }))
+    }),
+    get: async (name) => (store.has(name) ? store.get(name) : null)
+  };
+}
+
+async function invokeWithKv(path, kv) {
+  const request = new Request(`https://example.test/api/${path}`, {
+    method: 'GET',
+    headers: { 'CF-Connecting-IP': `192.0.2.${clientNumber + 1}` }
+  });
+  clientNumber += 1;
+  const response = await onRequest({ request, env: kv ? { REUSE_EVENTS: kv } : {}, params: { path } });
+  return { response, payload: await response.json() };
+}
+
+describe('selection endpoint', () => {
+  const LIVE_EVENT = {
+    asset_id: 'tool-failure-review-template',
+    partners: ['phase1-import', 'ci-raw-503'],
+    result: 'success',
+    cost: null,
+    caller: 'athena',
+    at: '2026-12-28T07:34:32.755Z'
+  };
+
+  it('answers 503 storage_unbound when the REUSE_EVENTS binding is missing', async () => {
+    const { response, payload } = await invokeWithKv('selection', null);
+
+    expect(response.status).toBe(503);
+    expect(payload).toMatchObject({ ok: false, error: 'storage_unbound' });
+    expect(payload).not.toHaveProperty('proposals');
+  });
+
+  it('reports the live state honestly: 1 event -> 0 proposals, 0 edges, 2 unresolved partners', async () => {
+    const { response, payload } = await invokeWithKv('selection', createMockKv([LIVE_EVENT]));
+
+    expect(response.status).toBe(200);
+    expect(payload).toMatchObject({ ok: true, events_count: 1, proposals: [], combinations: [] });
+    expect(payload.unresolved_partners).toEqual(['ci-raw-503', 'phase1-import']);
+    expect(payload.unknown_assets).toEqual([]);
+    expect(payload.thresholds).toMatchObject({
+      promote: { min_success: 3, min_callers: 2, min_success_rate: 0.75 },
+      demote: { min_total: 3, max_success_rate: 0.5 },
+      retire: { trailing_non_success: 3 }
+    });
+  });
+
+  it('proposes a promotion once real events hit the threshold', async () => {
+    const events = [
+      { asset_id: 'ce.general.redline_audit', partners: [], result: 'success', cost: null, caller: 'athena', at: '2026-12-28T01:00:00.000Z' },
+      { asset_id: 'ce.general.redline_audit', partners: [], result: 'success', cost: null, caller: 'daedalus', at: '2026-12-28T02:00:00.000Z' },
+      { asset_id: 'ce.general.redline_audit', partners: [], result: 'success', cost: null, caller: 'athena', at: '2026-12-28T03:00:00.000Z' }
+    ];
+    const { response, payload } = await invokeWithKv('selection', createMockKv(events));
+
+    expect(response.status).toBe(200);
+    expect(payload.events_count).toBe(3);
+    expect(payload.proposals).toHaveLength(1);
+    // ce.general.redline_audit 当前是 discovered → 晋升提案的目标状态是 validated
+    expect(payload.proposals[0]).toMatchObject({
+      asset_id: 'ce.general.redline_audit',
+      from: 'discovered',
+      to: 'validated',
+      action: 'promote'
+    });
+    expect(payload.proposals[0].evidence.map((e) => e.caller)).toEqual(['athena', 'daedalus', 'athena']);
+  });
+
+  it('keeps the reuse-events endpoint readable from the same KV', async () => {
+    const { response, payload } = await invokeWithKv('reuse-events', createMockKv([LIVE_EVENT]));
+
+    expect(response.status).toBe(200);
+    expect(payload.count).toBe(1);
+    expect(payload.events[0].asset_id).toBe('tool-failure-review-template');
   });
 });

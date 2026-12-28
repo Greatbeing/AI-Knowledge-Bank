@@ -46,6 +46,10 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
 - The API is **read-only** (no login, no database); the three vaults and the catalog share the same 35-unit snapshot.
 - **Signal is live (2026-12-28)**: the `REUSE_EVENTS` KV binding is in place and `POST/GET /api/reuse-events` answers 200.
   **1 reuse event has been recorded (2026-12-28)** — `tool-failure-review-template`, caller `athena`, used to review a real CI 503 failure.
+- **Selection rule engine is live (2026-12-28)**: `lib/selection.mjs` (pure rules) + `scripts/selection.mjs` + `GET /api/selection`.
+  Current fact: **1 reuse event → 0 proposals, 0 combination edges, 2 unresolved partner tags**
+  (`phase1-import`, `ci-raw-503` are free-form labels, not catalog unit ids). No evidence, no proposal —
+  the engine proposes nothing yet and never writes back to `data/catalog.local.json`. Rules and thresholds: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
 - **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs stay 9/35** — the 26 imported units still declare neither (their source is compute-recycling).
 - **Not yet established**: no external independent re-runs; composition and evolution metrics exist only as definitions.
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
@@ -72,6 +76,7 @@ npm run catalog:build  # rebuild data/catalog.local.json
 npm run catalog:check  # verify the catalog is up to date
 npm run bench:retrieval
 npm run units:audit    # five-part completeness
+npm run selection:report  # selection report from live reuse events
 ```
 
 ## API (read-only)
@@ -85,12 +90,21 @@ npm run units:audit    # five-part completeness
 | `GET /api/catalog?q=&vault=&kind=&locale=&limit=&cursor=` | Paginated capability catalog (each entry is a capability unit) |
 | `GET /api/catalog/:id` | A single capability unit (five parts) |
 | `POST/GET /api/reuse-events` | Reuse events (append-only; live since 2026-12-28) |
+| `GET /api/selection` | Selection report (promote/demote/retire proposals + combinations; rule engine in `lib/selection.mjs`) |
 
 Record a real use — only after a unit was actually used, never for reading or liking:
 
 ```bash
 node scripts/reuse-event.mjs --asset <unit-id> --result success|fail|abandoned --caller <who>
 node scripts/reuse-event.mjs --summary      # per-unit totals
+```
+
+Read the selection report from the same events (proposals + combinations, read-only):
+
+```bash
+npm run selection:report                    # human-readable
+node scripts/selection.mjs --json           # machine-readable
+node scripts/selection.mjs --events <file>  # offline, no network
 ```
 
 Deployment: Cloudflare Pages (`wrangler pages deploy dist --project-name aiknowledgebank --branch main`);

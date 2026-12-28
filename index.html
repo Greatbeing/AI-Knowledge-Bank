@@ -319,7 +319,7 @@
           真正值得沉淀的，不是模型已经知道的，而是<strong>模型没有的</strong>：<br />
           <strong>私有经验 · 环境约束 · 真实结果 · 判断标准。</strong>
         </blockquote>
-        <p class="threshold-note"><strong>涌现门槛：</strong>当前是 35 条能力单元 + 1 条复用事件 + 0 条组合关系——这是骨架，不是会进化的系统。涌现需要三件事同时成立：足够多且异质的单元、真实适应度信号（任务结果）、可复制可淘汰的机制。我们会先把这三件事一件件通电，而不是把“会进化”当成已有能力。</p>
+        <p class="threshold-note"><strong>涌现门槛：</strong>当前是 35 条能力单元 + 1 条复用事件 + 0 条组合关系——这是骨架，不是会进化的系统。选择机制规则引擎已落地（<code>lib/selection.mjs</code> + <code>GET /api/selection</code>）：1 条事件 → 0 提案，组合关系 0/35，未解析的 partner 标签 2 个。规则就位不等于有数据：没证据就不提案，1 条事件也够不上任何阈值。涌现需要三件事同时成立：足够多且异质的单元、真实适应度信号（任务结果）、可复制可淘汰的机制。我们会先把这三件事一件件通电，而不是把“会进化”当成已有能力。</p>
         <div class="section-head">
           <div>
             <span class="sec-id">沉淀成什么</span>
@@ -433,7 +433,7 @@
           <li><span class="st">之后</span><h3>度量</h3><p>复用率、组合增益、资产半衰期；与算力回收的回收率对账。</p></li>
           <li><span class="st">长期</span><h3>生态</h3><p>候选池靠信号晋升、外部贡献与自动发现；让新的能力组合从使用中自己长出来。</p></li>
         </ol>
-        <p class="truth-note">诚实标注：此刻还没做到的 —— 契约 requirements 35/35（26 条导入单元由上游 manifest 的 implementation.type / preconditions 推导，9 条自有单元已声明）；inputs/outputs 仍 9/35（导入的 26 条未声明）；复用事件 1 条（REUSE_EVENTS KV 已绑定，接口返回 200，2026-12-28 第一条）；没有外部独立复跑；relationships 0/35。详见 <a class="link-inline" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/REVIEW-2026-12-17.md">评审与重构</a>。</p>
+        <p class="truth-note">诚实标注：此刻还没做到的 —— 契约 requirements 35/35（26 条导入单元由上游 manifest 的 implementation.type / preconditions 推导，9 条自有单元已声明）；inputs/outputs 仍 9/35（导入的 26 条未声明）；复用事件 1 条（REUSE_EVENTS KV 已绑定，接口返回 200，2026-12-28 第一条）；没有外部独立复跑；relationships 0/35；选择机制规则引擎已落地（<code>GET /api/selection</code>，1 条事件 → 0 提案、0 条组合边、2 个未解析 partner 标签）。详见 <a class="link-inline" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/REVIEW-2026-12-17.md">评审与重构</a>。</p>
       </div>
     </section>
 

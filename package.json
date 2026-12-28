@@ -21,7 +21,8 @@
     "catalog:check:phase1": "node scripts/phase1-import.mjs --check",
     "github:discover": "node scripts/github-capability-discovery.mjs",
     "deploy": "npm run build && wrangler deploy",
-    "units:audit": "node scripts/audit-units.mjs"
+    "units:audit": "node scripts/audit-units.mjs",
+    "selection:report": "node scripts/selection.mjs"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.42.2",
