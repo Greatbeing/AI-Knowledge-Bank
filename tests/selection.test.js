@@ -304,6 +304,37 @@ describe('combination edges', () => {
     expect(combinations[2]).toMatchObject({ abandoned: 1 });
   });
 
+  it('is wired into evaluateSelection: two catalog units sharing an event give one edge', () => {
+    const units = [unit('unit-a', 'verified'), unit('unit-b', 'verified')];
+    const events = [ev('unit-a', 'success', 'c1', '2026-01-01T00:00:00.000Z', ['unit-b'])];
+    const report = evaluateSelection(units, events);
+
+    expect(report.combinations).toHaveLength(1);
+    expect(report.combinations[0]).toMatchObject({
+      a: 'unit-a',
+      b: 'unit-b',
+      co_use: 1,
+      success: 1,
+      fail: 0,
+      abandoned: 0
+    });
+    expect(report.unresolved_partners).toEqual([]);
+    expect(report.unknown_assets).toEqual([]);
+  });
+
+  it('keeps catalog-internal edges while unresolved only holds non-catalog partners', () => {
+    const units = [unit('unit-a', 'verified'), unit('unit-b', 'verified')];
+    const events = [
+      ev('unit-a', 'success', 'c1', '2026-01-01T00:00:00.000Z', ['unit-b', 'phase1-import']),
+      ev('unit-b', 'success', 'c2', '2026-01-01T01:00:00.000Z', ['unit-a'])
+    ];
+    const report = evaluateSelection(units, events);
+
+    expect(report.combinations).toHaveLength(1);
+    expect(report.combinations[0]).toMatchObject({ a: 'unit-a', b: 'unit-b', co_use: 2 });
+    expect(report.unresolved_partners).toEqual(['phase1-import']);
+  });
+
   it('is wired into evaluateSelection with an empty catalog', () => {
     const report = evaluateSelection([], [ev('a', 'success', 'c1', '2026-12-28T01:00:00.000Z', ['b'])]);
 

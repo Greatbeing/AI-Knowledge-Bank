@@ -315,6 +315,40 @@ describe('selection endpoint', () => {
     });
   });
 
+  it('derives combination edges from catalog-internal partners over /api/selection', async () => {
+    const events = [
+      {
+        asset_id: 'tool-failure-review-template',
+        partners: ['case-alert-false-positive-fix', 'phase1-import'],
+        result: 'success',
+        cost: null,
+        caller: 'athena',
+        at: '2026-12-28T07:34:32.755Z'
+      },
+      {
+        asset_id: 'case-alert-false-positive-fix',
+        partners: ['tool-failure-review-template'],
+        result: 'success',
+        cost: null,
+        caller: 'daedalus',
+        at: '2026-12-28T08:00:00.000Z'
+      }
+    ];
+    const { response, payload } = await invokeWithKv('selection', createMockKv(events));
+
+    expect(response.status).toBe(200);
+    expect(payload.events_count).toBe(2);
+    expect(payload.combinations).toHaveLength(1);
+    expect(payload.combinations[0]).toMatchObject({
+      a: 'case-alert-false-positive-fix',
+      b: 'tool-failure-review-template',
+      co_use: 2,
+      success: 2
+    });
+    expect(payload.unresolved_partners).toEqual(['phase1-import']);
+    expect(payload.unknown_assets).toEqual([]);
+  });
+
   it('proposes a promotion once real events hit the threshold', async () => {
     const events = [
       { asset_id: 'ce.general.redline_audit', partners: [], result: 'success', cost: null, caller: 'athena', at: '2026-12-28T01:00:00.000Z' },
