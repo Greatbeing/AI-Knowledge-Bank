@@ -49,6 +49,21 @@ describe('capability unit (五件套) projection', () => {
     expect(unit.lifecycle.state).toBe('validated');
   });
 
+  it('projects a declared contract from a vault node and keeps it empty when absent', () => {
+    const declared = unitFromVaultNode({
+      ...node(),
+      contract: {
+        inputs: [{ name: 'requirement', description: '一段模糊的需求', required: true }],
+        outputs: [{ name: 'acceptance_spec', description: '可核的验收标准' }],
+        requirements: null
+      }
+    });
+    expect(declared.contract.inputs).toHaveLength(1);
+    expect(declared.contract.outputs[0].name).toBe('acceptance_spec');
+    expect(declared.contract.requirements).toBeNull();
+    expect(unitFromVaultNode(node()).contract).toEqual({ inputs: [], outputs: [], requirements: null });
+  });
+
   it('projects an imported manifest record preserving evidence, lineage and lifecycle', () => {
     const unit = unitFromManifestRecord(asset());
     expect(unit.kind).toBe('primitive');
