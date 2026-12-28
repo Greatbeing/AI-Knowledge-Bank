@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   extractAtomDescription,
+  fetchWithRetry,
   importSources,
   matchesAllowlist,
   parseFrontmatter,
@@ -37,6 +38,29 @@ describe("Phase 1 importer primitives", () => {
     expect(stableStringify({ b: 2, a: 1 })).toBe(stableStringify({ a: 1, b: 2 }));
     expect(sha256({ b: 2, a: 1 })).toBe(sha256({ a: 1, b: 2 }));
     expect(toSafeId("Example / Capability")).toBe("example-capability");
+  });
+});
+
+describe("Phase 1 importer retry policy", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("retries an HTTP 503 response and succeeds on the next attempt", async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response("upstream unavailable", { status: 503 }))
+      .mockResolvedValueOnce(new Response("ok", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await fetchWithRetry("https://raw.githubusercontent.com/o/r/commit/registry/writing-engines.json", {}, "Source fetch");
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe("ok");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not retry an HTTP 404 response and throws immediately", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("not found", { status: 404 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(fetchWithRetry("https://raw.githubusercontent.com/o/r/commit/registry/missing.json", {}, "Source fetch"))
+      .rejects.toThrow("Source fetch 404 for https://raw.githubusercontent.com/o/r/commit/registry/missing.json");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
