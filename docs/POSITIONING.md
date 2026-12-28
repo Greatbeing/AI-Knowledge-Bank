@@ -117,7 +117,7 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
   0 条组合边、2 个未解析 partner 标签（`ci-raw-503`、`phase1-import`）**——没证据就不提案，也不写回目录。
 
 未成立（不要当作已有能力引用）：
-- 契约仍缺：导入的 26 条 inputs / outputs 仍为空（来源在 compute-recycling），inputs / outputs 仍为 9/35。
+- 契约仍缺：inputs / outputs 为 13/35——4 条 `ce.general.*` 从上游 manifest 原样照抄；22 条写作原子上游未声明，保持 null。
 - **真实复用事件 1 条**（2026-12-28：`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败）；
   存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。**1 条事件不是「已经在进化」**：
   规则引擎一条提案都没提，因为还够不上任何阈值。

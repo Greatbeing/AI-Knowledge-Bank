@@ -238,8 +238,18 @@
         }
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "text",
+            "description": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "claims",
+            "description": "list[{id, text, type, premises}]"
+          }
+        ],
         "requirements": {
           "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有待分析的文本",
           "dependencies": [],
@@ -308,8 +318,38 @@
         }
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "claim",
+            "description": "string"
+          },
+          {
+            "name": "evidence",
+            "description": "list"
+          },
+          {
+            "name": "budget",
+            "description": "int"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "counterexamples",
+            "description": "list"
+          },
+          {
+            "name": "verdict",
+            "description": "string"
+          },
+          {
+            "name": "revised_claim",
+            "description": "string"
+          },
+          {
+            "name": "open_questions",
+            "description": "list"
+          }
+        ],
         "requirements": {
           "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：主张已被拆解成单条",
           "dependencies": [],
@@ -377,8 +417,26 @@
         }
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "claims",
+            "description": "list"
+          },
+          {
+            "name": "material",
+            "description": "list"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "evidence_map",
+            "description": "list[{claim, source, strength}]"
+          },
+          {
+            "name": "unsupported",
+            "description": "list"
+          }
+        ],
         "requirements": {
           "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有素材集合",
           "dependencies": [],
@@ -446,8 +504,26 @@
         }
       },
       "contract": {
-        "inputs": [],
-        "outputs": [],
+        "inputs": [
+          {
+            "name": "draft",
+            "description": "string"
+          },
+          {
+            "name": "redlines",
+            "description": "list"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "violations",
+            "description": "list[{rule, span, fix}]"
+          },
+          {
+            "name": "revised",
+            "description": "string"
+          }
+        ],
         "requirements": {
           "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：约束清单可枚举",
           "dependencies": [],

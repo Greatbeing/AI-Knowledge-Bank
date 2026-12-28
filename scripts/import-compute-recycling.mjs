@@ -15,6 +15,13 @@
  *   - requirements 只写入 A 可见层（26 条）；B 候选层不在本单范围，保持原样。
  *   - content_hash 在写入 requirements 之前算，只覆盖原有工件字段，既有哈希保持不变。
  *
+ * inputs / outputs 推导规则：
+ * 上游 manifest 只有 4 条 ce.general.* 声明了 inputs / outputs（形如 { "text": "string" }），
+ * 22 条写作原子（we.*）上游未声明 → 保持 null（缺字段如实为空，不编造）。
+ *   - 对象键值对 → [{ name: <键>, description: <上游类型字符串> }]（键与值都照抄上游，不改写）。
+ *   - 缺 inputs / outputs、非对象、空对象 → null。
+ *   - 只写入 A 可见层；content_hash 仍在写入之前算，既有哈希保持不变。
+ *
  * 用法：node scripts/import-compute-recycling.mjs [--assets ../ire/assets]
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -45,6 +52,24 @@ export function deriveRequirements(a) {
     dependencies: [],
     environment_variables: []
   };
+}
+
+/** 上游 { name: type } 对象 → contract 数组 [{ name, description }]；缺 / 非对象 / 空 → null。 */
+function deriveNamedFields(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const entries = Object.entries(raw).filter(([name, type]) => name.length > 0 && type != null && String(type).length > 0);
+  if (!entries.length) return null;
+  return entries.map(([name, type]) => ({ name, description: String(type) }));
+}
+
+/** 从上游 manifest 的 inputs 字段推导 contract.inputs（只照抄键与类型字符串）。 */
+export function deriveInputs(a) {
+  return deriveNamedFields(a?.inputs);
+}
+
+/** 从上游 manifest 的 outputs 字段推导 contract.outputs（只照抄键与类型字符串）。 */
+export function deriveOutputs(a) {
+  return deriveNamedFields(a?.outputs);
 }
 
 export function convert(a, layer) {
@@ -86,6 +111,11 @@ export function convert(a, layer) {
   rec.content_hash = createHash('sha256').update(JSON.stringify({ ...rec, content_hash: undefined })).digest('hex');
   // requirements 只写入 A 可见层；哈希已在上一步算完，既有 content_hash 不随之变化。
   if (layer === 'A') rec.requirements = deriveRequirements(a);
+  // inputs / outputs 同样只从上游字段推导，只写 A 可见层（22 条写作原子上游未声明 → null）。
+  if (layer === 'A') {
+    rec.inputs = deriveInputs(a);
+    rec.outputs = deriveOutputs(a);
+  }
   return rec;
 }
 

@@ -89,6 +89,8 @@ describe('requirements derived from upstream manifest fields', () => {
     expect(visible.requirements).not.toBeNull();
     const withoutField = { ...visible };
     delete withoutField.requirements;
+    delete withoutField.inputs;
+    delete withoutField.outputs;
     // 哈希在写入 requirements 之前算：覆盖的是不含 requirements 的记录
     const recomputed = createHash('sha256')
       .update(JSON.stringify({ ...withoutField, content_hash: undefined }))

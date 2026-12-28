@@ -49,7 +49,7 @@
   **已有 1 条复用事件（2026-12-28）**——`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败。
 - **选择机制规则引擎已落地（2026-12-28）**：`lib/selection.mjs`（纯函数规则）+ `scripts/selection.mjs` + `GET /api/selection`。
   当前事实：**1 条复用事件 → 0 条提案、0 条组合边、2 个未解析的 partner 标签**（`phase1-import`、`ci-raw-503` 是自由标签，不是目录里的 unit id）。没证据就不提案——引擎此刻一条都不提，也从不写回 `data/catalog.local.json`。规则与阈值见 [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md)。
-- **契约 requirements 35/35**：9 条自有单元已声明 `inputs` + `outputs` + `requirements`（2026-12-28）；导入的 26 条已补上 `requirements`，由上游 manifest 字段推导（`implementation.type=prompt`；4 条通用单元把 `preconditions` 追加到 `runtime` 末尾），`dependencies`/`environment_variables` 为空数组，因为上游未声明。**inputs / outputs 仍为 9/35**——导入的 26 条仍未声明（来源在 compute-recycling）。
+- **契约 requirements 35/35**：9 条自有单元已声明 `inputs` + `outputs` + `requirements`（2026-12-28）；导入的 26 条已补上 `requirements`，由上游 manifest 字段推导（`implementation.type=prompt`；4 条通用单元把 `preconditions` 追加到 `runtime` 末尾），`dependencies`/`environment_variables` 为空数组，因为上游未声明。**inputs / outputs 为 13/35**——4 条 `ce.general.*` 从上游 manifest 原样照抄 inputs / outputs；22 条写作原子上游未声明，保持 null。
 - **未成立**：没有外部独立复跑；组合与进化度量只有定义。
 - 详细差距见 [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md)。
 

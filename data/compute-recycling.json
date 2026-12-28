@@ -56,7 +56,19 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有待分析的文本",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "description": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "claims",
+          "description": "list[{id, text, type, premises}]"
+        }
+      ]
     },
     {
       "schema_version": "1.1",
@@ -109,7 +121,39 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：主张已被拆解成单条",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": [
+        {
+          "name": "claim",
+          "description": "string"
+        },
+        {
+          "name": "evidence",
+          "description": "list"
+        },
+        {
+          "name": "budget",
+          "description": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "counterexamples",
+          "description": "list"
+        },
+        {
+          "name": "verdict",
+          "description": "string"
+        },
+        {
+          "name": "revised_claim",
+          "description": "string"
+        },
+        {
+          "name": "open_questions",
+          "description": "list"
+        }
+      ]
     },
     {
       "schema_version": "1.1",
@@ -161,7 +205,27 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：有素材集合",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": [
+        {
+          "name": "claims",
+          "description": "list"
+        },
+        {
+          "name": "material",
+          "description": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "evidence_map",
+          "description": "list[{claim, source, strength}]"
+        },
+        {
+          "name": "unsupported",
+          "description": "list"
+        }
+      ]
     },
     {
       "schema_version": "1.1",
@@ -213,7 +277,27 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行；上游前置条件：约束清单可枚举",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": [
+        {
+          "name": "draft",
+          "description": "string"
+        },
+        {
+          "name": "redlines",
+          "description": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "violations",
+          "description": "list[{rule, span, fix}]"
+        },
+        {
+          "name": "revised",
+          "description": "string"
+        }
+      ]
     },
     {
       "schema_version": "1.1",
@@ -267,7 +351,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -321,7 +407,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -375,7 +463,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -429,7 +519,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -483,7 +575,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -537,7 +631,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -591,7 +687,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -645,7 +743,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -699,7 +799,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -753,7 +855,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -807,7 +911,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -861,7 +967,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -915,7 +1023,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -969,7 +1079,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1023,7 +1135,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1077,7 +1191,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1131,7 +1247,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1185,7 +1303,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1239,7 +1359,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1293,7 +1415,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1347,7 +1471,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
       "schema_version": "1.1",
@@ -1401,7 +1527,9 @@
         "runtime": "无运行环境要求：prompt 型能力（上游 implementation.type=prompt），由 LLM 按 procedure 执行",
         "dependencies": [],
         "environment_variables": []
-      }
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "candidates": [

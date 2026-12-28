@@ -50,7 +50,7 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
   Current fact: **1 reuse event → 0 proposals, 0 combination edges, 2 unresolved partner tags**
   (`phase1-import`, `ci-raw-503` are free-form labels, not catalog unit ids). No evidence, no proposal —
   the engine proposes nothing yet and never writes back to `data/catalog.local.json`. Rules and thresholds: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
-- **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs stay 9/35** — the 26 imported units still declare neither (their source is compute-recycling).
+- **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs are 13/35** — the 4 `ce.general.*` units carry inputs/outputs copied verbatim from the upstream manifest; the 22 writing atoms declare neither upstream, so they stay null.
 - **Not yet established**: no external independent re-runs; composition and evolution metrics exist only as definitions.
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 
