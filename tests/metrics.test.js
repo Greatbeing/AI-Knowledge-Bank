@@ -619,7 +619,7 @@ describe('metrics endpoint', () => {
     const { response, payload } = await invokeWithKv('metrics', createMockKv([]));
 
     expect(response.status).toBe(200);
-    expect(payload).toMatchObject({ ok: true, events_count: 0, units_total: 35, unknown_assets: [] });
+    expect(payload).toMatchObject({ ok: true, events_count: 0, units_total: 616, unknown_assets: [] });
     expect(payload.reuse).toEqual({
       used_assets: 0,
       coverage: 0,
@@ -635,18 +635,18 @@ describe('metrics endpoint', () => {
     expect(payload.half_life).toBeNull();
   });
 
-  it('reports the live event as 1/35 coverage and a weight-1 half-life at a pinned clock', async () => {
+  it('reports the live event as 1/616 coverage and a weight-1 half-life at a pinned clock', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-28T08:34:32.755Z'));
 
     const { response, payload } = await invokeWithKv('metrics', createMockKv([LIVE_EVENT]));
 
     expect(response.status).toBe(200);
-    expect(payload).toMatchObject({ ok: true, events_count: 1, units_total: 35, unknown_assets: [] });
+    expect(payload).toMatchObject({ ok: true, events_count: 1, units_total: 616, unknown_assets: [] });
     expect(payload.assumptions).toEqual({ half_life_days: 90 });
     expect(payload.reuse.used_assets).toBe(1);
-    expect(payload.reuse.coverage).toBe(0.0286);
-    expect(payload.reuse.events_per_unit).toBe(0.0286);
+    expect(payload.reuse.coverage).toBe(0.0016);
+    expect(payload.reuse.events_per_unit).toBe(0.0016);
     expect(payload.reuse.success).toBe(1);
     expect(payload.reuse.success_rate).toBe(1);
     expect(payload.reuse.callers).toBe(1);
@@ -699,10 +699,10 @@ describe('metrics endpoint', () => {
 
     expect(response.status).toBe(200);
     expect(payload.events_count).toBe(3);
-    expect(payload.units_total).toBe(35);
+    expect(payload.units_total).toBe(616);
     expect(payload.unknown_assets).toEqual([]);
     expect(payload.reuse.used_assets).toBe(2);
-    expect(payload.reuse.coverage).toBe(0.0571);
+    expect(payload.reuse.coverage).toBe(0.0032);
     expect(payload.reuse.success).toBe(2);
     expect(payload.reuse.fail).toBe(1);
     expect(payload.combination_gain).toMatchObject({

@@ -47,7 +47,7 @@ describe('concept-stage homepage: external-layer intelligence', () => {
     expect(homepage).toContain('id="mvp-query"');
     expect(homepage).toContain('/api/search?q=');
     expect(homepage).toContain('data-example=');
-    expect(homepage).toContain('/api/catalog?limit=50');
+    expect(homepage).toContain('/api/catalog?limit=700');
     expect(homepage).toContain('不执行能力');
   });
 
@@ -69,7 +69,7 @@ describe('concept-stage homepage: external-layer intelligence', () => {
   });
 
   it('keeps the honest status note small but present', () => {
-    expect(homepage).toContain('0/35');
+    expect(homepage).toContain('0/616');
     expect(homepage).toContain('REUSE_EVENTS');
     expect(homepage).toContain('诚实标注');
   });

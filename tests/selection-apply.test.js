@@ -110,7 +110,7 @@ describe('apply loop on empty data (the live data fact)', () => {
   it('with the real catalog (35 units) and an empty ledger: 0 proposals, 0 applied', () => {
     const catalog = JSON.parse(readFileSync(resolve(REPO_ROOT, 'data/catalog.local.json'), 'utf8'));
     const ledger = JSON.parse(readFileSync(resolve(REPO_ROOT, LEDGER_PATH), 'utf8'));
-    expect(catalog.records).toHaveLength(35);
+    expect(catalog.records).toHaveLength(616);
     expect(ledger).toEqual([]);
 
     const report = evaluateSelection(catalog.records, []);
@@ -685,7 +685,7 @@ describe('build-catalog override layer', () => {
     );
 
     const generated = JSON.parse(readFileSync(output, 'utf8'));
-    expect(generated.record_count).toBe(35);
+    expect(generated.record_count).toBe(616);
     const changed = generated.records.find((record) => record.id === 'ce.general.redline_audit');
     expect(changed.lifecycle).toEqual({
       ...original.records.find((record) => record.id === 'ce.general.redline_audit').lifecycle,

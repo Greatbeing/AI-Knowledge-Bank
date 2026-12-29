@@ -162,7 +162,7 @@ function handleCatalog(request) {
   const locale = normalizeLocale(url.searchParams.get('locale'));
   const vault = normalizeCatalogVault(url.searchParams.get('vault'));
   const kind = normalizeCatalogKind(url.searchParams.get('kind'));
-  const limit = clampNumber(Number(url.searchParams.get('limit') || 12), 1, 50);
+  const limit = clampNumber(Number(url.searchParams.get('limit') || 12), 1, 1000);
   const cursor = Math.max(0, Math.floor(Number(url.searchParams.get('cursor') || 0)) || 0);
   const selection = selectFallbackNodes(query, locale);
   const selected = selection.nodes.map((node) => UNITS_BY_ID.get(node.id)).filter(Boolean);
