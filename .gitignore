@@ -46,3 +46,4 @@ Thumbs.db
 
 .dev.vars*
 !.dev.vars.example
+preview-*.png
