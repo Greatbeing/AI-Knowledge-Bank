@@ -184,6 +184,13 @@
     .chip:hover { background: rgba(255, 255, 255, .5); }
     .chip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
     .catalog-count { font-family: var(--mono); font-size: 12px; color: var(--faint); margin: 0 0 18px; }
+    .catalog-fold { border-top: 1px solid var(--line); }
+    .catalog-fold > summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; padding: 16px 0 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); list-style: none; }
+    .catalog-fold > summary::-webkit-details-marker { display: none; }
+    .catalog-fold > summary::before { content: "＋"; color: var(--jade); }
+    .catalog-fold[open] > summary::before { content: "－"; }
+    .catalog-fold > summary .fold-hint { font-family: var(--sans); font-weight: 400; font-size: 12.5px; color: var(--faint); }
+    .catalog-fold[open] > summary { margin-bottom: 12px; }
     .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 980px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; } }
@@ -615,33 +622,36 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="sec-id">06 / 目录 · 只读快照</span>
-            <h2><span id="catalog-total">35</span> 条能力单元，<br />一份公开台账。</h2>
+            <span class="sec-id">06 / 种子目录 · 只读快照</span>
+            <h2><span id="catalog-total">35</span> 条种子，<br />不是全部。</h2>
           </div>
-          <p>每条都标着它被验证到哪一步。点开任意一条，看它的五件套：什么已填写，什么还是空的。</p>
+          <p>这只是从 compute-recycling 导入的第一批种子——还有 166 条候选池没露面。目录随真实使用长大：每一次复用、每一次晋升，都是它长出来的一条。35 是起点，不是上限。</p>
         </div>
-        <div class="catalog-bar">
-          <label class="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input id="catalog-search" type="search" placeholder="搜索名称、摘要、标签…" aria-label="搜索能力单元" autocomplete="off" />
-          </label>
-          <select id="catalog-kind" class="kind-select" aria-label="按类型筛选">
-            <option value="all">全部类型</option>
-            <option value="knowledge">知识 knowledge</option>
-            <option value="tool">工具 tool</option>
-            <option value="primitive">原子 primitive</option>
-            <option value="case">案例 case</option>
-          </select>
-        </div>
-        <div class="chips" role="group" aria-label="按验证状态筛选">
-          <button type="button" class="chip is-on" data-status-chip="all">全部 <b id="chip-all">—</b></button>
-          <button type="button" class="chip" data-status-chip="self-validated">创建者自验 <b id="chip-self">—</b></button>
-          <button type="button" class="chip" data-status-chip="verified">已验证 <b id="chip-verified">—</b></button>
-          <button type="button" class="chip" data-status-chip="unverified">未验证 <b id="chip-unverified">—</b></button>
-        </div>
-        <p class="catalog-count" id="catalog-count">目录加载中…</p>
-        <div class="catalog-grid" id="catalog-grid"></div>
-        <p class="catalog-empty" id="catalog-empty" hidden>没有匹配的能力单元。</p>
+        <details class="catalog-fold">
+          <summary>展开这 <span id="catalog-fold-count">35</span> 条种子 <span class="fold-hint">搜索 · 筛选 · 点开看五件套</span></summary>
+          <div class="catalog-bar">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="catalog-search" type="search" placeholder="搜索名称、摘要、标签…" aria-label="搜索能力单元" autocomplete="off" />
+            </label>
+            <select id="catalog-kind" class="kind-select" aria-label="按类型筛选">
+              <option value="all">全部类型</option>
+              <option value="knowledge">知识 knowledge</option>
+              <option value="tool">工具 tool</option>
+              <option value="primitive">原子 primitive</option>
+              <option value="case">案例 case</option>
+            </select>
+          </div>
+          <div class="chips" role="group" aria-label="按验证状态筛选">
+            <button type="button" class="chip is-on" data-status-chip="all">全部 <b id="chip-all">—</b></button>
+            <button type="button" class="chip" data-status-chip="self-validated">创建者自验 <b id="chip-self">—</b></button>
+            <button type="button" class="chip" data-status-chip="verified">已验证 <b id="chip-verified">—</b></button>
+            <button type="button" class="chip" data-status-chip="unverified">未验证 <b id="chip-unverified">—</b></button>
+          </div>
+          <p class="catalog-count" id="catalog-count">目录加载中…</p>
+          <div class="catalog-grid" id="catalog-grid"></div>
+          <p class="catalog-empty" id="catalog-empty" hidden>没有匹配的能力单元。</p>
+        </details>
       </div>
     </section>
 
@@ -768,6 +778,8 @@
       document.getElementById("chip-all").textContent = total;
       const catalogTotal = document.getElementById("catalog-total");
       if (catalogTotal) catalogTotal.textContent = total;
+      const foldCount = document.getElementById("catalog-fold-count");
+      if (foldCount) foldCount.textContent = total;
       document.getElementById("chip-self").textContent = self;
       document.getElementById("chip-verified").textContent = verified;
       document.getElementById("chip-unverified").textContent = unverified;
@@ -819,7 +831,7 @@
       grid.replaceChildren(...list.map(cardFor));
       emptyEl.hidden = list.length > 0;
       countEl.textContent = list.length === state.units.length
-        ? "共 " + state.units.length + " 条能力单元 · 来源：只读快照 data/catalog.local.json"
+        ? "种子快照 " + state.units.length + " 条 · 来自 compute-recycling 导入 · data/catalog.local.json"
         : "显示 " + list.length + " / " + state.units.length + " 条";
     }
 
