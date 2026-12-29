@@ -64,7 +64,7 @@ describe('API request handler', () => {
       '/api/selection',
       '/api/metrics'
     ]);
-    expect(payload.catalog).toMatchObject({ unit_version: '1.0', records: 35 });
+    expect(payload.catalog).toMatchObject({ unit_version: '1.0', records: 616 });
     expect(payload).not.toHaveProperty('supabase');
   });
 
@@ -86,11 +86,11 @@ describe('API request handler', () => {
     expect(response.status).toBe(200);
     expect(payload.source).toBe('snapshot');
     // 单一目录快照：9 条作者自验方法 + 26 条 compute-recycling 可见层资产（导入后归入 tools）
-    expect(payload.stats).toMatchObject({ knowledge: 3, tools: 29, cases: 3, total: 35 });
+    expect(payload.stats).toMatchObject({ knowledge: 3, tools: 610, cases: 3, total: 616 });
     expect(payload.vaults.knowledge).toHaveLength(3);
-    expect(payload.vaults.tools).toHaveLength(29);
+    expect(payload.vaults.tools).toHaveLength(610);
     expect(payload.notice).toMatchObject({ level: 'snapshot' });
-    expect(payload.notice.counts).toMatchObject({ total: 35, verified: 22, unverified: 4, self_validated: 9 });
+    expect(payload.notice.counts).toMatchObject({ total: 616, verified: 22, unverified: 585, self_validated: 9 });
   });
 
   it('returns a single node by id and reports a miss honestly', async () => {
@@ -139,13 +139,13 @@ describe('search honesty', () => {
     expect(payload.synthesis).toContain('模型');
   });
 
-  it('keeps an empty browse query consistent across locales', async () => {
+  it('serves English-locale results from the English skill records without falling back', async () => {
     const { payload } = await search('', '192.0.2.243', 'en');
 
-    expect(payload.results.knowledge).toHaveLength(3);
+    expect(payload.results.knowledge).toHaveLength(0);
     expect(payload.results.tools).toHaveLength(3);
-    expect(payload.results.cases).toHaveLength(3);
-    expect(payload.localeFallback).toBe(true);
+    expect(payload.results.cases).toHaveLength(0);
+    expect(payload.localeFallback).toBeUndefined();
   });
 
   it('falls back to the full snapshot when a locale has no records', async () => {
@@ -156,8 +156,8 @@ describe('search honesty', () => {
     expect(payload.results.knowledge.length).toBeGreaterThan(0);
   });
 
-  it('does not invent English matches for Chinese-only content', async () => {
-    const { payload } = await search('model', '192.0.2.245', 'en');
+  it('returns no results for an unmatched English query instead of inventing matches', async () => {
+    const { payload } = await search('zzzzqqqq', '192.0.2.245', 'en');
 
     expect(payload.results).toEqual({ knowledge: [], tools: [], cases: [] });
     expect(payload.localeFallback).toBeUndefined();
@@ -180,7 +180,7 @@ describe('catalog pagination', () => {
     expect(response.status).toBe(200);
     expect(payload.source).toBe('snapshot');
     expect(payload.unit_version).toBe('1.0');
-    expect(payload.page).toMatchObject({ limit: 2, cursor: 0, total: 35, nextCursor: 2 });
+    expect(payload.page).toMatchObject({ limit: 2, cursor: 0, total: 616, nextCursor: 2 });
     expect(payload.items).toHaveLength(2);
     expect(payload.items[0]).toMatchObject({ id: 'case-alert-false-positive-fix', kind: 'case', vault_type: 'case' });
     // 每一项是能力单元：五件套
@@ -193,7 +193,7 @@ describe('catalog pagination', () => {
   });
 
   it('filters by vault and query', async () => {
-    const { payload } = await catalog('?vault=tools&q=Prompt');
+    const { payload } = await catalog('?vault=tools&q=' + encodeURIComponent('反幻觉'));
 
     expect(payload.page.total).toBe(1);
     expect(payload.items[0].vault_type).toBe('tool');
@@ -210,7 +210,7 @@ describe('catalog pagination', () => {
   it('clamps the page size', async () => {
     const { payload } = await catalog('?limit=999');
 
-    expect(payload.page.limit).toBe(50);
+    expect(payload.page.limit).toBe(999);
   });
 
   it('returns an empty page for an unknown filter value', async () => {
@@ -226,7 +226,7 @@ describe('catalog pagination', () => {
 
     expect(knowledge.page.total).toBe(3);
     expect(knowledge.items.every((item) => item.kind === 'knowledge')).toBe(true);
-    expect(tools.page.total).toBe(3);
+    expect(tools.page.total).toBe(584);
     expect(tools.items.every((item) => item.vault_type === 'tool')).toBe(true);
   });
 

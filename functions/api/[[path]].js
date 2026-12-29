@@ -162,7 +162,7 @@ function handleCatalog(request) {
   const locale = normalizeLocale(url.searchParams.get('locale'));
   const vault = normalizeCatalogVault(url.searchParams.get('vault'));
   const kind = normalizeCatalogKind(url.searchParams.get('kind'));
-  const limit = clampNumber(Number(url.searchParams.get('limit') || 12), 1, 50);
+  const limit = clampNumber(Number(url.searchParams.get('limit') || 12), 1, 1000);
   const cursor = Math.max(0, Math.floor(Number(url.searchParams.get('cursor') || 0)) || 0);
   const selection = selectFallbackNodes(query, locale);
   const selected = selection.nodes.map((node) => UNITS_BY_ID.get(node.id)).filter(Boolean);
@@ -516,6 +516,9 @@ function tokenizeText(value) {
 
 const SEARCH_WEIGHTS = { title: 4, tags: 3, reason: 2, summary: 2, refs: 1 };
 const NODE_TOKEN_CACHE = new WeakMap();
+const NODE_DF_CACHE = new WeakMap();
+// 英文停用词：查询里的 the / my / how / to … 不参与打分（否则会拉高无关单元的分数）。
+const EN_STOPWORDS = new Set(['a','an','the','and','or','but','if','of','to','in','on','at','for','with','from','by','as','is','are','was','were','be','been','being','am','do','does','did','have','has','had','this','that','these','those','i','my','me','we','you','your','it','its','they','them','their','how','what','when','where','which','who','why','can','could','should','would','will','just','so','than','then','there','here','also','not','no','yes','into','about','over','more','most','some','any','all','each','every','both','few','many','much','such','own','same','too','very','s','t','don','now','up','out','off','again','further','once','only','other']);
 
 /**
  * 结构化检索（ADR-0003 压缩表示）：字段加权 + 中英 n-gram 词元。
@@ -542,17 +545,25 @@ export function filterNodes(nodes, query, locale) {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return localeMatched;
 
-  const queryTokens = tokenizeText(normalized);
+  const queryTokens = tokenizeText(normalized).filter((token) => !EN_STOPWORDS.has(token) && token.length > 1);
   if (!queryTokens.length) return localeMatched;
+
+  // IDF 加权：语料里到处都有的词（如 github，出现在 80%+ 的单元里）权重低，稀有词权重高。
+  const df = documentFrequency(localeMatched);
+  const idf = (token) => Math.log((localeMatched.length + 1) / ((df.get(token) || 0) + 1)) + 1;
 
   const scored = localeMatched.map((node) => {
     const sets = nodeTokenSets(node);
-    const score =
-      overlapCount(queryTokens, sets.title) * SEARCH_WEIGHTS.title +
-      overlapCount(queryTokens, sets.tags) * SEARCH_WEIGHTS.tags +
-      overlapCount(queryTokens, sets.reason) * SEARCH_WEIGHTS.reason +
-      overlapCount(queryTokens, sets.summary) * SEARCH_WEIGHTS.summary +
-      overlapCount(queryTokens, sets.refs) * SEARCH_WEIGHTS.refs;
+    let score = 0;
+    for (const token of queryTokens) {
+      const weight =
+        (sets.title.has(token) ? SEARCH_WEIGHTS.title : 0) +
+        (sets.tags.has(token) ? SEARCH_WEIGHTS.tags : 0) +
+        (sets.reason.has(token) ? SEARCH_WEIGHTS.reason : 0) +
+        (sets.summary.has(token) ? SEARCH_WEIGHTS.summary : 0) +
+        (sets.refs.has(token) ? SEARCH_WEIGHTS.refs : 0);
+      if (weight) score += weight * idf(token);
+    }
     return { node, score };
   });
 
@@ -582,12 +593,18 @@ function nodeTokenSets(node) {
   return sets;
 }
 
-function overlapCount(queryTokens, tokenSet) {
-  let count = 0;
-  for (const token of queryTokens) {
-    if (tokenSet.has(token)) count += 1;
+/** 文档频率（IDF 用）：按 nodes 数组引用缓存。 */
+function documentFrequency(nodes) {
+  const cached = NODE_DF_CACHE.get(nodes);
+  if (cached) return cached;
+  const df = new Map();
+  for (const node of nodes) {
+    const sets = nodeTokenSets(node);
+    const seen = new Set([...sets.title, ...sets.tags, ...sets.reason, ...sets.summary, ...sets.refs]);
+    for (const token of seen) df.set(token, (df.get(token) || 0) + 1);
   }
-  return count;
+  NODE_DF_CACHE.set(nodes, df);
+  return df;
 }
 
 /**

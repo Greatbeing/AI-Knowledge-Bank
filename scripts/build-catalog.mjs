@@ -27,10 +27,11 @@ export const CATALOG_SCHEMA_VERSION = '2.0';
  * 缺字段如实为空（null / []），不做填充。
  * appliedLog 是 selection apply 账本：asset_id 命中的 unit 用最后一条记录的 to 覆盖 lifecycle.state。
  */
-export function buildCatalog(db, recycling = null, appliedLog = []) {
+export function buildCatalog(db, recycling = null, appliedLog = [], external = null) {
   const nodes = Array.isArray(db?.nodes) ? db.nodes : [];
   const visible = Array.isArray(recycling?.visible) ? recycling.visible : [];
-  const records = applyLifecycleOverrides(buildCapabilityUnits({ nodes, visible }), appliedLog);
+  const externalRecords = Array.isArray(external?.records) ? external.records : [];
+  const records = applyLifecycleOverrides(buildCapabilityUnits({ nodes, visible, external: externalRecords }), appliedLog);
   const catalog = {
     schema_version: CATALOG_SCHEMA_VERSION,
     unit_version: CAPABILITY_UNIT_VERSION,
@@ -66,7 +67,9 @@ function main() {
   const recycling = existsSync(crPath) ? JSON.parse(readFileSync(crPath, 'utf8')) : null;
   const appliedPath = resolve(ROOT, args.applied);
   const appliedLog = existsSync(appliedPath) ? JSON.parse(readFileSync(appliedPath, 'utf8')) : [];
-  const catalog = buildCatalog(JSON.parse(readFileSync(inputPath, 'utf8')), recycling, appliedLog);
+  const extPath = resolve(ROOT, 'data/external-skills.json');
+  const external = existsSync(extPath) ? JSON.parse(readFileSync(extPath, 'utf8')) : null;
+  const catalog = buildCatalog(JSON.parse(readFileSync(inputPath, 'utf8')), recycling, appliedLog, external);
   const serialized = JSON.stringify(catalog, null, 2) + '\n';
 
   if (args.check) {

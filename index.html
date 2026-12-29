@@ -184,6 +184,13 @@
     .chip:hover { background: rgba(255, 255, 255, .5); }
     .chip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
     .catalog-count { font-family: var(--mono); font-size: 12px; color: var(--faint); margin: 0 0 18px; }
+    .catalog-fold { border-top: 1px solid var(--line); }
+    .catalog-fold > summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; padding: 16px 0 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); list-style: none; }
+    .catalog-fold > summary::-webkit-details-marker { display: none; }
+    .catalog-fold > summary::before { content: "＋"; color: var(--jade); }
+    .catalog-fold[open] > summary::before { content: "－"; }
+    .catalog-fold > summary .fold-hint { font-family: var(--sans); font-weight: 400; font-size: 12.5px; color: var(--faint); }
+    .catalog-fold[open] > summary { margin-bottom: 12px; }
     .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 980px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; } }
@@ -244,6 +251,72 @@
     .foot-note { width: 100%; font-size: 12px; color: var(--faint); margin: 0; }
     .truth-note { font-size: 12.5px; color: var(--faint); margin: 18px 0 0; line-height: 1.75; }
     .link-inline { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- life demo · 一条经验的一生 ---------- */
+    .life { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 24px 24px 16px; }
+    .life-stage { position: relative; min-height: 330px; }
+    .life-act { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+    .life-demo[data-act="1"] .life-act[data-act="1"],
+    .life-demo[data-act="2"] .life-act[data-act="2"],
+    .life-demo[data-act="3"] .life-act[data-act="3"],
+    .life-demo[data-act="4"] .life-act[data-act="4"] { opacity: 1; transform: none; }
+    .life-tag { margin: 0; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--jade); }
+    .life-line { margin: 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+    .life-line strong { color: var(--ink); }
+    .slips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .slips li { font-family: var(--mono); font-size: 12.5px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, .7); color: var(--ink); }
+    .life-demo[data-act="1"] .slips li { animation: slipIn .55s both; }
+    .life-demo[data-act="1"] .slips li:nth-child(2) { animation-delay: .25s; }
+    .life-demo[data-act="1"] .slips li:nth-child(3) { animation-delay: .5s; }
+    .life-demo[data-act="1"] .slips li:nth-child(4) { animation-delay: .75s; }
+    @keyframes slipIn { from { opacity: 0; transform: translateY(-14px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+    .unit-card { border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px 18px; background: rgba(255, 255, 255, .72); }
+    .unit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .unit-id { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .unit-state { font-family: var(--mono); font-size: 11.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
+    .unit-slots { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .unit-slots .slot { border-top: 1px dashed var(--line-strong); padding-top: 8px; opacity: .2; }
+    .unit-slots .slot dt { font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+    .unit-slots .slot dd { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+    .life-demo[data-act="2"] .unit-slots .slot { animation: slotIn .5s both; }
+    .life-demo[data-act="2"] .unit-slots .slot:nth-child(2) { animation-delay: .4s; }
+    .life-demo[data-act="2"] .unit-slots .slot:nth-child(3) { animation-delay: .8s; }
+    .life-demo[data-act="2"] .unit-slots .slot:nth-child(4) { animation-delay: 1.2s; }
+    .life-demo[data-act="2"] .unit-slots .slot:nth-child(5) { animation-delay: 1.6s; }
+    @keyframes slotIn { from { opacity: .15; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .event-chip { align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(11, 127, 116, .45); background: var(--jade-bg); color: var(--ink); }
+    .event-chip .ok { color: var(--jade); font-weight: 600; }
+    .life-demo[data-act="3"] .event-chip { animation: chipIn .6s both; }
+    @keyframes chipIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    .meters { display: grid; gap: 10px; }
+    .meter { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .meter-v { display: block; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .meter-v i { display: block; height: 100%; width: var(--v); background: var(--jade); transform-origin: left; transform: scaleX(0); }
+    .life-demo[data-act="4"] .meter-v i { animation: barIn .9s .2s both; }
+    @keyframes barIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .life-flip { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; }
+    .life-flip .badge { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
+    .life-flip .badge-new { border-color: rgba(11, 127, 116, .5); color: var(--jade); background: var(--jade-bg); opacity: 0; }
+    .life-demo[data-act="4"] .badge-new { animation: badgeIn .5s 1.1s both; }
+    @keyframes badgeIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+    .life-metric { margin: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+    .life-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 14px; }
+    .life-steps { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+    .life-steps button, .life-replay { font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+    .life-steps button[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .life-replay { margin-left: auto; }
+    .life-note { margin: 10px 0 0; font-size: 12px; color: var(--faint); line-height: 1.6; }
+    @media (max-width: 860px) { .unit-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .life-stage { min-height: 440px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .life-stage { min-height: 0; }
+      .life-act { position: static; opacity: 1; transform: none; }
+      .life-act + .life-act { margin-top: 24px; }
+      .life-demo .life-act, .life-demo .life-act * { animation: none !important; }
+      .unit-slots .slot { opacity: 1; }
+      .life-flip .badge-new { opacity: 1; }
+      .meter-v i { transform: scaleX(1); }
+    }
+
   </style>
 </head>
 <body>
@@ -257,6 +330,7 @@
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="#concept">理念</a>
+        <a href="#life">演示</a>
         <a href="#vision">目标</a>
         <a href="#roadmap">路线图</a>
         <a href="#try">体验 MVP</a>
@@ -275,6 +349,7 @@
         <div class="hero-actions">
           <a class="btn btn-solid" href="#try">亲手试一次 →</a>
           <a class="btn" href="#roadmap">看路线图 ↓</a>
+          <a class="btn" href="#life">看它怎么工作 ↓</a>
         </div>
         <p class="hero-snapshot" id="hero-snapshot">当前快照加载中…</p>
       </div>
@@ -319,7 +394,7 @@
           真正值得沉淀的，不是模型已经知道的，而是<strong>模型没有的</strong>：<br />
           <strong>私有经验 · 环境约束 · 真实结果 · 判断标准。</strong>
         </blockquote>
-        <p class="threshold-note"><strong>涌现门槛：</strong>当前是 35 条能力单元 + 1 条复用事件 + 0 条组合关系——这是骨架，不是会进化的系统。选择机制规则引擎已落地（<code>lib/selection.mjs</code> + <code>GET /api/selection</code>）：1 条事件 → 0 提案，组合关系 0/35，未解析的 partner 标签 2 个。规则就位不等于有数据：没证据就不提案，1 条事件也够不上任何阈值。apply 回路也已落地（<code>lib/selection-apply.mjs</code> + <code>scripts/selection-apply.mjs</code> + <code>data/selection-applied.json</code> 作为 <code>lifecycle.state</code> override 层，默认 dry-run、幂等）：当前 0 提案 → 0 applied。度量层也已落地（<code>lib/metrics.mjs</code> + <code>scripts/metrics.mjs</code> + <code>GET /api/metrics</code>）：1 条事件 → 复用率 1/35≈2.86%，组合增益 <code>null</code>，实测半衰期 <code>null</code>（90 天证据衰减假设，<code>decayed_events≈0.999</code> 以请求时刻计）。涌现需要三件事同时成立：足够多且异质的单元、真实适应度信号（任务结果）、可复制可淘汰的机制。我们会先把这三件事一件件通电，而不是把“会进化”当成已有能力。</p>
+        <p class="threshold-note"><strong>涌现门槛：</strong>当前是 616 条能力单元 + 1 条复用事件 + 0 条组合关系——这是骨架，不是会进化的系统。选择机制规则引擎已落地（<code>lib/selection.mjs</code> + <code>GET /api/selection</code>）：1 条事件 → 0 提案，组合关系 0/616，未解析的 partner 标签 2 个。规则就位不等于有数据：没证据就不提案，1 条事件也够不上任何阈值。apply 回路也已落地（<code>lib/selection-apply.mjs</code> + <code>scripts/selection-apply.mjs</code> + <code>data/selection-applied.json</code> 作为 <code>lifecycle.state</code> override 层，默认 dry-run、幂等）：当前 0 提案 → 0 applied。度量层也已落地（<code>lib/metrics.mjs</code> + <code>scripts/metrics.mjs</code> + <code>GET /api/metrics</code>）：1 条事件 → 复用率 1/616≈0.16%，组合增益 <code>null</code>，实测半衰期 <code>null</code>（90 天证据衰减假设，<code>decayed_events≈0.999</code> 以请求时刻计）。涌现需要三件事同时成立：足够多且异质的单元、真实适应度信号（任务结果）、可复制可淘汰的机制。我们会先把这三件事一件件通电，而不是把“会进化”当成已有能力。</p>
         <div class="section-head">
           <div>
             <span class="sec-id">沉淀成什么</span>
@@ -363,6 +438,82 @@
             <p>candidate → validated → deprecated → retired。会死，才有选择。</p>
             <div class="fill" id="fill-lifecycle">— / — 有版本</div>
           </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="life">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-id">演示 / 一条经验的一生</span>
+            <h2>一条踩坑经验，<br />怎么变成一个能力单元？</h2>
+          </div>
+          <p>不是把文章存进数据库。看它被沉淀成五件套 → 被真实调用一次 → 用结果决定留下还是淘汰。约 11 秒，自动播放；可点下面的步骤看任意一幕。</p>
+        </div>
+
+        <div class="life life-demo" id="life-demo" data-act="1">
+          <div class="life-stage">
+
+            <article class="life-act" data-act="1">
+              <p class="life-tag">幕 1 · 经验</p>
+              <ul class="slips">
+                <li>CI 读 GitHub raw 返回 503</li>
+                <li>fetchWithRetry 只重试异常，不重试 5xx</li>
+                <li>修好，加两条回归用例</li>
+                <li>一次线上事故复盘</li>
+              </ul>
+              <p class="life-line">一次踩坑 = 一堆散落的经验。</p>
+            </article>
+
+            <article class="life-act" data-act="2">
+              <p class="life-tag">幕 2 · 沉淀</p>
+              <div class="unit-card">
+                <div class="unit-head">
+                  <span class="unit-id">tool-failure-review-template</span>
+                  <span class="unit-state">discovered</span>
+                </div>
+                <dl class="unit-slots">
+                  <div class="slot"><dt>工件</dt><dd>失败复盘与回归用例模板</dd></div>
+                  <div class="slot"><dt>契约</dt><dd>incident → review_record · regression_case</dd></div>
+                  <div class="slot"><dt>证据</dt><dd>0 条复用事件</dd></div>
+                  <div class="slot"><dt>谱系</dt><dd>source_refs 可追</dd></div>
+                  <div class="slot"><dt>生命状态</dt><dd>discovered</dd></div>
+                </dl>
+              </div>
+              <p class="life-line">沉淀成<strong>五件套</strong>——不是 prompt 合集，也不是知识库。</p>
+            </article>
+
+            <article class="life-act" data-act="3">
+              <p class="life-tag">幕 3 · 调用</p>
+              <div class="event-chip"><span>tool-failure-review-template</span><span>·</span><span class="ok">success</span><span>·</span><span>caller athena</span><span>·</span><span>2026-12-28 07:34Z</span></div>
+              <p class="life-line">被真的调用一次，才记一条<strong>复用事件</strong>——不是阅读，不是点赞。</p>
+            </article>
+
+            <article class="life-act" data-act="4">
+              <p class="life-tag">幕 4 · 用结果选择</p>
+              <div class="meters">
+                <div class="meter"><span>success 1 / 3</span><span class="meter-v"><i style="--v: 33%"></i></span></div>
+                <div class="meter"><span>callers 1 / 2</span><span class="meter-v"><i style="--v: 50%"></i></span></div>
+              </div>
+              <div class="life-flip"><span class="badge">discovered</span><span aria-hidden="true">→</span><span class="badge badge-new">validated</span></div>
+              <p class="life-line">攒够证据 → 晋升；失败多了 → 降级；没人用 → 淘汰。</p>
+              <p class="life-metric">复用率 1 / 616 = 0.16%</p>
+            </article>
+
+          </div>
+
+          <div class="life-bar">
+            <ol class="life-steps">
+              <li><button type="button" data-step="1" aria-current="true">1 经验</button></li>
+              <li><button type="button" data-step="2">2 沉淀</button></li>
+              <li><button type="button" data-step="3">3 调用</button></li>
+              <li><button type="button" data-step="4">4 选择</button></li>
+            </ol>
+            <button type="button" class="life-replay" id="life-replay">再放一次 ↻</button>
+          </div>
+          <p class="life-note">示意：第 1 条复用事件是真实数据（2026-12-28，caller athena）；第 4 幕补的 2 条 success 与第 2 个 caller 是假设，用来演示阈值。</p>
         </div>
       </div>
     </section>
@@ -427,13 +578,13 @@
           <p>看十年，做一年。每一步都以可核的“已运行”为准，不以计划为准。</p>
         </div>
         <ol class="roadmap">
-          <li class="is-now"><span class="st">现在 · 已运行</span><h3>骨架：能力单元 + 只读快照</h3><p>五件套写进 35 条能力单元；结构化检索（MRR 0.9583）；只读 API；本页的“一分钟体验”。</p></li>
+          <li class="is-now"><span class="st">现在 · 已运行</span><h3>骨架：能力单元 + 只读快照</h3><p>五件套写进 616 条能力单元（581 条官方 skills + 35 条自建）；结构化检索（MRR 0.9583）；只读 API；本页的“一分钟体验”。</p></li>
           <li><span class="st">下一步</span><h3>信号通电</h3><p>绑定 REUSE_EVENTS，让真实调用写入复用事件；先让自己的 agent 工作流成为第一批使用者。</p></li>
           <li><span class="st">已落地 · 2026-12-28</span><h3>选择</h3><p>规则引擎（<code>lib/selection.mjs</code>）+ apply 回路（<code>lib/selection-apply.mjs</code> + <code>scripts/selection-apply.mjs</code> + <code>data/selection-applied.json</code> 账本/override，默认 dry-run、幂等）；1 条事件 → 0 提案 → 0 applied；自动晋升 / 降级 / 淘汰仍需真实事件积累到阈值。</p></li>
-          <li><span class="st">已落地 · 2026-12-28</span><h3>度量</h3><p>复用率、组合增益、资产半衰期（90 天证据衰减假设）；<code>GET /api/metrics</code> 与 <code>npm run metrics:report</code>。1 条事件 → 复用率 1/35≈2.86%，组合增益 <code>null</code>，实测半衰期 <code>null</code>；与算力回收的回收率对账仍等数据积累。</p></li>
+          <li><span class="st">已落地 · 2026-12-28</span><h3>度量</h3><p>复用率、组合增益、资产半衰期（90 天证据衰减假设）；<code>GET /api/metrics</code> 与 <code>npm run metrics:report</code>。1 条事件 → 复用率 1/616≈0.16%，组合增益 <code>null</code>，实测半衰期 <code>null</code>；与算力回收的回收率对账仍等数据积累。</p></li>
           <li><span class="st">长期</span><h3>生态</h3><p>候选池靠信号晋升、外部贡献与自动发现；让新的能力组合从使用中自己长出来。</p></li>
         </ol>
-        <p class="truth-note">诚实标注：此刻还没做到的 —— 契约 requirements 35/35（26 条导入单元由上游 manifest 的 implementation.type / preconditions 推导，9 条自有单元已声明）；inputs/outputs 13/35（4 条 ce.general.* 从上游照抄，22 条写作原子上游未声明）；复用事件 1 条（REUSE_EVENTS KV 已绑定，接口返回 200，2026-12-28 第一条）；没有外部独立复跑；relationships 0/35；选择机制规则引擎已落地（<code>GET /api/selection</code>，1 条事件 → 0 提案、0 条组合边、2 个未解析 partner 标签）；选择机制 apply 回路已落地（<code>data/selection-applied.json</code> 账本 + <code>scripts/selection-apply.mjs</code>，默认 dry-run、幂等；<code>build-catalog</code> 读作 <code>lifecycle.state</code> override），当前 0 提案 → 0 applied；度量层已落地（<code>lib/metrics.mjs</code> + <code>scripts/metrics.mjs</code> + <code>GET /api/metrics</code>，1 条事件 → 复用率 1/35≈2.86%、组合增益 <code>null</code>、实测半衰期 <code>null</code>、<code>decayed_events≈0.999</code> 以请求时刻计）。详见 <a class="link-inline" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/REVIEW-2026-12-17.md">评审与重构</a>。</p>
+        <p class="truth-note">诚实标注：此刻还没做到的 —— 契约 requirements 35/616（仅自建 35 条有；581 条官方 skills 只带 SKILL.md 原文与来源，未声明契约）；inputs/outputs 13/616；复用事件 1 条（REUSE_EVENTS KV 已绑定，接口返回 200，2026-12-28 第一条）；没有外部独立复跑；relationships 0/616；选择机制规则引擎已落地（<code>GET /api/selection</code>，1 条事件 → 0 提案、0 条组合边、2 个未解析 partner 标签）；选择机制 apply 回路已落地（<code>data/selection-applied.json</code> 账本 + <code>scripts/selection-apply.mjs</code>，默认 dry-run、幂等；<code>build-catalog</code> 读作 <code>lifecycle.state</code> override），当前 0 提案 → 0 applied；度量层已落地（<code>lib/metrics.mjs</code> + <code>scripts/metrics.mjs</code> + <code>GET /api/metrics</code>，1 条事件 → 复用率 1/616≈0.16%、组合增益 <code>null</code>、实测半衰期 <code>null</code>、<code>decayed_events≈0.999</code> 以请求时刻计）。详见 <a class="link-inline" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/REVIEW-2026-12-17.md">评审与重构</a>。</p>
       </div>
     </section>
 
@@ -471,33 +622,36 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="sec-id">06 / 目录 · 只读快照</span>
-            <h2><span id="catalog-total">35</span> 条能力单元，<br />一份公开台账。</h2>
+            <span class="sec-id">06 / 技能目录 · 只读快照</span>
+            <h2><span id="catalog-total">616</span> 条能力单元，<br />来自 5 个官方 skills 仓库。</h2>
           </div>
-          <p>每条都标着它被验证到哪一步。点开任意一条，看它的五件套：什么已填写，什么还是空的。</p>
+          <p>Anthropic Claude Skills、OpenAI Codex Skills、GitHub awesome-copilot、Vercel、Cloudflare —— 581 条官方 Agent Skills 原样导入：每条带 repo / path / commit / license 与原文哈希。加上自建种子共 616 条；这只是起点，不是上限。</p>
         </div>
-        <div class="catalog-bar">
-          <label class="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input id="catalog-search" type="search" placeholder="搜索名称、摘要、标签…" aria-label="搜索能力单元" autocomplete="off" />
-          </label>
-          <select id="catalog-kind" class="kind-select" aria-label="按类型筛选">
-            <option value="all">全部类型</option>
-            <option value="knowledge">知识 knowledge</option>
-            <option value="tool">工具 tool</option>
-            <option value="primitive">原子 primitive</option>
-            <option value="case">案例 case</option>
-          </select>
-        </div>
-        <div class="chips" role="group" aria-label="按验证状态筛选">
-          <button type="button" class="chip is-on" data-status-chip="all">全部 <b id="chip-all">—</b></button>
-          <button type="button" class="chip" data-status-chip="self-validated">创建者自验 <b id="chip-self">—</b></button>
-          <button type="button" class="chip" data-status-chip="verified">已验证 <b id="chip-verified">—</b></button>
-          <button type="button" class="chip" data-status-chip="unverified">未验证 <b id="chip-unverified">—</b></button>
-        </div>
-        <p class="catalog-count" id="catalog-count">目录加载中…</p>
-        <div class="catalog-grid" id="catalog-grid"></div>
-        <p class="catalog-empty" id="catalog-empty" hidden>没有匹配的能力单元。</p>
+        <details class="catalog-fold">
+          <summary>展开这 <span id="catalog-fold-count">616</span> 条能力单元 <span class="fold-hint">搜索 · 筛选 · 点开看五件套</span></summary>
+          <div class="catalog-bar">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="catalog-search" type="search" placeholder="搜索名称、摘要、标签…" aria-label="搜索能力单元" autocomplete="off" />
+            </label>
+            <select id="catalog-kind" class="kind-select" aria-label="按类型筛选">
+              <option value="all">全部类型</option>
+              <option value="knowledge">知识 knowledge</option>
+              <option value="tool">工具 tool</option>
+              <option value="primitive">原子 primitive</option>
+              <option value="case">案例 case</option>
+            </select>
+          </div>
+          <div class="chips" role="group" aria-label="按验证状态筛选">
+            <button type="button" class="chip is-on" data-status-chip="all">全部 <b id="chip-all">—</b></button>
+            <button type="button" class="chip" data-status-chip="self-validated">创建者自验 <b id="chip-self">—</b></button>
+            <button type="button" class="chip" data-status-chip="verified">已验证 <b id="chip-verified">—</b></button>
+            <button type="button" class="chip" data-status-chip="unverified">未验证 <b id="chip-unverified">—</b></button>
+          </div>
+          <p class="catalog-count" id="catalog-count">目录加载中…</p>
+          <div class="catalog-grid" id="catalog-grid"></div>
+          <p class="catalog-empty" id="catalog-empty" hidden>没有匹配的能力单元。</p>
+        </details>
       </div>
     </section>
 
@@ -528,7 +682,7 @@
           </a>
           <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/RETRIEVAL_BENCHMARK.md">
             <span class="t">检索基准</span>
-            <span class="d">literal 0 → structured MRR 0.9583；9/35 条下结果一致。</span>
+            <span class="d">literal 0 → structured MRR 0.9583（原始 35 条快照）。</span>
             <span class="f">docs/RETRIEVAL_BENCHMARK.md</span>
           </a>
           <a class="doc-link" href="https://github.com/Greatbeing/AI-Knowledge-Bank/blob/main/docs/ASSET-STANDARD.md">
@@ -624,6 +778,8 @@
       document.getElementById("chip-all").textContent = total;
       const catalogTotal = document.getElementById("catalog-total");
       if (catalogTotal) catalogTotal.textContent = total;
+      const foldCount = document.getElementById("catalog-fold-count");
+      if (foldCount) foldCount.textContent = total;
       document.getElementById("chip-self").textContent = self;
       document.getElementById("chip-verified").textContent = verified;
       document.getElementById("chip-unverified").textContent = unverified;
@@ -675,7 +831,7 @@
       grid.replaceChildren(...list.map(cardFor));
       emptyEl.hidden = list.length > 0;
       countEl.textContent = list.length === state.units.length
-        ? "共 " + state.units.length + " 条能力单元 · 来源：只读快照 data/catalog.local.json"
+        ? state.units.length + " 条能力单元 · 581 条来自 5 个官方 skills 仓库 + 35 条自建 · data/catalog.local.json"
         : "显示 " + list.length + " / " + state.units.length + " 条";
     }
 
@@ -963,7 +1119,7 @@
 
     async function loadCatalog() {
       try {
-        const response = await fetch(apiBase() + "/api/catalog?limit=50");
+        const response = await fetch(apiBase() + "/api/catalog?limit=700");
         if (!response.ok) throw new Error("HTTP " + response.status);
         const payload = await response.json();
         state.units = Array.isArray(payload.items) ? payload.items : [];
@@ -980,6 +1136,57 @@
     }
 
     loadCatalog();
+
+    // ---- 一条经验的一生：4 幕动效演示 ----
+    (function initLifeDemo() {
+      const demo = document.getElementById("life-demo");
+      if (!demo) return;
+      const steps = Array.from(demo.querySelectorAll(".life-steps button"));
+      const replay = document.getElementById("life-replay");
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const durations = [2200, 3600, 2000, 3200];
+      let index = 0;
+      let timer = null;
+      let running = false;
+
+      function show(n) {
+        index = n - 1;
+        demo.setAttribute("data-act", String(n));
+        steps.forEach(function (btn) {
+          btn.setAttribute("aria-current", btn.getAttribute("data-step") === String(n) ? "true" : "false");
+        });
+      }
+      function schedule() {
+        clearTimeout(timer);
+        if (!running) return;
+        timer = setTimeout(function () {
+          show(index === 3 ? 1 : index + 2);
+          schedule();
+        }, durations[index]);
+      }
+      function start() { running = true; schedule(); }
+      function stop() { running = false; clearTimeout(timer); }
+
+      if (reduce) { show(4); return; }
+
+      steps.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          show(Number(btn.getAttribute("data-step")));
+          schedule();
+        });
+      });
+      if (replay) replay.addEventListener("click", function () { show(1); schedule(); });
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { if (entry.isIntersecting) start(); else stop(); });
+        }, { threshold: 0.2 });
+        io.observe(demo);
+      } else {
+        start();
+      }
+    })();
+
   </script>
 </body>
 </html>
