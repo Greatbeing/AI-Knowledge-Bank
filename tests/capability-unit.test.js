@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCapabilityUnits,
   summarizeUnits,
+  unitBucket,
   unitFromManifestRecord,
   unitFromVaultNode,
   unitToNodeRow
@@ -103,5 +104,12 @@ describe('capability unit (五件套) projection', () => {
     expect(summary.evidence.with_quality).toBe(1);
     expect(summary.lineage.with_source).toBe(1);
     expect(summary.lifecycle.with_version).toBe(1);
+  });
+
+  it('buckets units by id prefix: self is not skill-*, imported is skill-*', () => {
+    expect(unitBucket('tool-failure-review-template')).toBe('self');
+    expect(unitBucket('we.acheng.a10')).toBe('self');
+    expect(unitBucket('skill-anthropic-pptx')).toBe('imported');
+    expect(unitBucket('skill-github-pytest-coverage')).toBe('imported');
   });
 });

@@ -97,16 +97,18 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
   是否真的在进化）。只报一边都是营销。
 - **已落地（2026-12-28）**：`lib/metrics.mjs`（纯函数）+ `scripts/metrics.mjs`（CLI：`--json` / `--api` / `--events`）
   + `GET /api/metrics`（只读端点）；公式与假设见 [SEDIMENTATION 第 8 节](SEDIMENTATION.md)。
-  **当前实测（35 条能力单元 + 1 条复用事件）：复用率 `used_assets=1` / `coverage=0.0286`（1/35），
-  组合增益 `null`（没有单用 vs 组合对照），半衰期 `measured_days=null`、`decayed_events≈0.999`（以请求时刻计）。**
+  **当前实测（616 条能力单元 = 自有 35 + 外部 581，2 条复用事件，2027-01-01 线上 `/api/metrics`）：
+  全量复用率 `used_assets=2` / `coverage=0.0032`（2/616），分桶 `self` 1/35 ≈ 0.0286、`imported` 1/581 ≈ 0.0017；
+  组合增益 `null`（没有单用 vs 组合对照），半衰期 `measured_days=null`、`decayed_events≈1.9521`（以请求时刻计）。**
 
 ## 当前阶段与下一步 / Current stage and next steps
 
 诚实标注（2026-12-28 更新，重构后）：
 
 已成立：
-- 资产标准收敛（schema 1.1）与分层导入：**35 条能力单元**（9 条作者自验 + 22 条策划复核
-  verified + 4 条未验证；B 候选池 166 默认不露出；C 已淘汰 4 不导入），且已进入 API
+- 资产标准收敛（schema 1.1）与分层导入：**616 条能力单元** = 自有 **35 条**（9 条作者自验 + 22 条策划复核
+  verified + 4 条未验证）+ 外部导入 **581 条**官方 Agent Skills（`skill-*`，未验证；
+  B 候选池 166 默认不露出；C 已淘汰 4 不导入），且已进入 API
   与检索（`/api/vaults`、`/api/search`、`/api/catalog`、`/api/catalog/:id` 同一数据源）。
 - 能力单元五件套结构（工件/契约/证据/谱系/生命状态）已落进 `data/catalog.local.json`；
   缺字段如实为空，不伪造（见 SEDIMENTATION 第 6 节填充度）。
@@ -114,26 +116,26 @@ defer / build_gap / reject）：先复用，后新建；发现 ≠ 信任 ≠
   **2026-12-28 起 `REUSE_EVENTS` KV 已绑定并部署，端点返回 200**，写入客户端 `scripts/reuse-event.mjs`。
 - 只读快照的真相标注：`notice.level=snapshot` 带计数；验证状态三档（作者自验 / 已验证 / 未验证）。
 - Cloudflare Pages 部署 workflow 已配置（手动部署可用）。
-- 契约 **requirements 35/35**（2026-12-28）：9 条自有单元自行声明 inputs / outputs / requirements；26 条导入单元的 requirements 由上游 manifest 字段推导（`implementation.type=prompt`，4 条通用单元把 `preconditions` 追加到 runtime 末尾；dependencies / environment_variables 为空数组，上游未声明）。
+- 契约分桶覆盖（2026-12-28）：自有 35 条 requirements **35/35**（9 条自有单元自行声明 inputs / outputs / requirements；26 条 compute-recycling 单元的 requirements 由上游 manifest 字段推导，`implementation.type=prompt`，4 条通用单元把 `preconditions` 追加到 runtime 末尾；dependencies / environment_variables 为空数组，上游未声明）；外部 581 条官方 skills requirements **0/581**；全量 **35/616**。
 - 选择机制规则引擎与 apply 回路已落地（2026-12-28）：`lib/selection.mjs`（纯函数：状态机 + 阈值 + 组合关系）+
   `scripts/selection.mjs`（CLI，`--json` / `--api` / `--events`）+ `lib/selection-apply.mjs`（纯函数、幂等、可 dry-run）+
   `scripts/selection-apply.mjs`（默认 dry-run，`--write` 追加 `data/selection-applied.json`）+
   `scripts/build-catalog.mjs` 读取账本作为 `lifecycle.state` override 层 + 只读端点 `GET /api/selection`（回读 `applied`）；
-  规则与阈值见 [SEDIMENTATION 第 7 节](SEDIMENTATION.md)。**当前实测：1 条复用事件 → 0 条提案 → 0 applied、
+  规则与阈值见 [SEDIMENTATION 第 7 节](SEDIMENTATION.md)。**当前实测：2 条复用事件 → 0 条提案 → 0 applied、
   0 条组合边、2 个未解析 partner 标签（`ci-raw-503`、`phase1-import`）**——没证据就不提案，账本为 `[]`。
 
 未成立（不要当作已有能力引用）：
-- 契约仍缺：inputs / outputs 为 13/35——4 条 `ce.general.*` 从上游 manifest 原样照抄；22 条写作原子上游未声明，保持 null。
-- **真实复用事件 1 条**（2026-12-28：`tool-failure-review-template`，caller `athena`，用于复盘一次真实的 CI 503 失败）；
-  存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。**1 条事件不是「已经在进化」**：
+- 契约仍缺：inputs / outputs 自有 13/35（4 条 `ce.general.*` 从上游 manifest 原样照抄；22 条写作原子上游未声明，保持 null）、外部 0/581，全量 13/616。
+- **真实复用事件 2 条**（2026-12-28：`tool-failure-review-template`，自有，caller `athena`，用于复盘一次真实的 CI 503 失败；2026-12-29：`skill-anthropic-pptx`，外部，caller `athena`）；
+  存储已通电（`REUSE_EVENTS` KV 已绑定，2026-12-28，端点返回 200）。**2 条事件不是「已经在进化」**：
   规则引擎一条提案都没提，apply 账本 0 条（0 applied），因为还够不上任何阈值。
 - 自动部署待仓库 Secret `CLOUDFLARE_API_TOKEN` 配置，配置前主站不随推送更新
   （需手动 `wrangler pages deploy --branch main`）。
 - 组合关系只有规则与建议（`deriveCombinations`）：现在 0 条目录内共用的真实事件 → 0 条边
-  （`relationships` 0/35）；组合增益度量已实现，但因没有对照数据返回 `null`。
-- 进化度量（复用率/组合增益/半衰期）已实现（`lib/metrics.mjs` + `scripts/metrics.mjs` + `GET /api/metrics`）；
-  1 条事件下复用率 1/35≈2.86%，组合增益 `null`，实测半衰期 `null`——还不足以支撑任何结论。
-- 资产规模（35 条）远未到涌现门槛；当前是进化机制的骨架，不是会进化的系统。
+  （`relationships` 0/616）；组合增益度量已实现，但因没有对照数据返回 `null`。
+- 进化度量（复用率/组合增益/半衰期）已实现（`lib/metrics.mjs` + `scripts/metrics.mjs` + `GET /api/metrics`，含 `buckets: { self, imported }`）；
+  2 条事件下全量复用率 2/616≈0.32%（自有 1/35≈2.86%、外部 1/581≈0.17%），组合增益 `null`，实测半衰期 `null`——还不足以支撑任何结论。
+- 资产规模 616 条（自有 35 + 外部 581，外部 581 条尚无契约与复用信号）仍远未到涌现门槛；当前是进化机制的骨架，不是会进化的系统。
 
 下一步顺序：KV 已通电（12-28）→ 补契约 → 真实复用事件积累（第一批：自己的 agent 工作流）→
 measure 侧读事件算回收率与复用度量（度量层已落地，等事件积累）→ 候选池靠信号晋升扩规模。

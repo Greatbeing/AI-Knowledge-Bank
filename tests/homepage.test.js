@@ -63,9 +63,14 @@ describe('concept-stage homepage: external-layer intelligence', () => {
 
   it('states the emergence threshold explicitly instead of claiming the system already evolves', () => {
     expect(homepage).toContain('涌现门槛');
-    expect(homepage).toContain('1 条复用事件');
+    expect(homepage).toContain('2 条复用事件');
     expect(homepage).toContain('0 条组合关系');
     expect(homepage).toContain('这是骨架，不是会进化的系统');
+    expect(homepage).toContain('2 条事件 → 0 提案');
+    expect(homepage).toContain('复用率 2/616≈0.32%');
+    expect(homepage).toContain('复用率 2 / 616 = 0.32%');
+    expect(homepage).not.toContain('0.16%');
+    expect(homepage).not.toContain('decayed_events≈0.999');
   });
 
   it('keeps the honest status note small but present', () => {

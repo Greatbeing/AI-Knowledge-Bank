@@ -29,6 +29,19 @@ const LIVE_EVENT = ev(
   ['phase1-import', 'ci-raw-503']
 );
 
+const IMPORTED_LIVE_EVENT = ev(
+  'skill-anthropic-pptx',
+  'success',
+  'athena',
+  '2026-12-29T10:44:44.195Z'
+);
+
+/** 616 条目录单元：35 条自有 + 581 条外部导入（含真实事件里的 skill-anthropic-pptx）。 */
+function fullUnits() {
+  const imported = Array.from({ length: 580 }, (_, index) => unit(`skill-test-${String(index + 1).padStart(3, '0')}`));
+  return [...liveUnits(), ...imported, unit('skill-anthropic-pptx')];
+}
+
 const MS_PER_DAY = 86400000;
 
 function minusDays(iso, days) {
@@ -163,6 +176,59 @@ describe('evaluateMetrics with the live success event (positive control)', () =>
         }
       ]
     });
+  });
+});
+
+/* -------------------------------------------------------------------------- */
+/*  source buckets — self 35 / imported 581                                   */
+/* -------------------------------------------------------------------------- */
+
+describe('evaluateMetrics source buckets', () => {
+  const report = evaluateMetrics(fullUnits(), [LIVE_EVENT, IMPORTED_LIVE_EVENT], { now: '2027-01-01T00:40:00.000Z' });
+
+  it('keeps the top-level report over all 616 units and 2 events', () => {
+    expect(report.units_total).toBe(616);
+    expect(report.events_count).toBe(2);
+    expect(report.reuse.used_assets).toBe(2);
+    expect(report.reuse.coverage).toBe(round4(2 / 616));
+    expect(report.reuse.coverage).toBe(0.0032);
+  });
+
+  it('splits the catalog into 35 self units and 581 imported units', () => {
+    expect(report.buckets.self.units_total).toBe(35);
+    expect(report.buckets.imported.units_total).toBe(581);
+    expect(report.buckets.self.units_total + report.buckets.imported.units_total).toBe(report.units_total);
+    expect(report.buckets.self.events_count).toBe(1);
+    expect(report.buckets.imported.events_count).toBe(1);
+    expect(report.buckets.self.events_count + report.buckets.imported.events_count).toBe(report.events_count);
+  });
+
+  it('gives every bucket the same shape as the top-level report', () => {
+    const topKeys = Object.keys(report).filter((key) => key !== 'buckets').sort();
+    expect(Object.keys(report.buckets.self).sort()).toEqual(topKeys);
+    expect(Object.keys(report.buckets.imported).sort()).toEqual(topKeys);
+  });
+
+  it('reports self 1 event as 1/35 coverage and imported 1 event as 1/581 coverage', () => {
+    expect(report.buckets.self.reuse.used_assets).toBe(1);
+    expect(report.buckets.self.reuse.coverage).toBe(round4(1 / 35));
+    expect(report.buckets.self.reuse.coverage).toBe(0.0286);
+    expect(report.buckets.self.reuse.events_per_unit).toBe(round4(1 / 35));
+    expect(report.buckets.imported.reuse.used_assets).toBe(1);
+    expect(report.buckets.imported.reuse.coverage).toBe(round4(1 / 581));
+    expect(report.buckets.imported.reuse.coverage).toBe(0.0017);
+    expect(report.buckets.imported.reuse.events_per_unit).toBe(round4(1 / 581));
+    expect(report.buckets.self.unknown_assets).toEqual([]);
+    expect(report.buckets.imported.unknown_assets).toEqual([]);
+  });
+
+  it('computes combination gain and half-life inside each bucket', () => {
+    expect(report.buckets.self.combination_gain).toBeNull();
+    expect(report.buckets.imported.combination_gain).toBeNull();
+    expect(report.buckets.self.half_life.assumption_days).toBe(90);
+    expect(report.buckets.imported.half_life.assumption_days).toBe(90);
+    expect(report.buckets.self.half_life.decayed_events).toBeGreaterThan(0);
+    expect(report.buckets.imported.half_life.decayed_events).toBeGreaterThan(0);
   });
 });
 
@@ -633,6 +699,25 @@ describe('metrics endpoint', () => {
     });
     expect(payload.combination_gain).toBeNull();
     expect(payload.half_life).toBeNull();
+    expect(payload.buckets.self).toMatchObject({ events_count: 0, units_total: 35 });
+    expect(payload.buckets.imported).toMatchObject({ events_count: 0, units_total: 581 });
+    expect(payload.buckets.self.reuse.coverage).toBe(0);
+    expect(payload.buckets.imported.reuse.coverage).toBe(0);
+  });
+
+  it('reports 2/616 overall and bucketed 1/35 self / 1/581 imported for the two live events', async () => {
+    const { response, payload } = await invokeWithKv('metrics', createMockKv([LIVE_EVENT, IMPORTED_LIVE_EVENT]));
+
+    expect(response.status).toBe(200);
+    expect(payload).toMatchObject({ ok: true, events_count: 2, units_total: 616, unknown_assets: [] });
+    expect(payload.reuse.used_assets).toBe(2);
+    expect(payload.reuse.coverage).toBe(0.0032);
+    expect(payload.buckets.self).toMatchObject({ events_count: 1, units_total: 35 });
+    expect(payload.buckets.self.reuse.used_assets).toBe(1);
+    expect(payload.buckets.self.reuse.coverage).toBe(0.0286);
+    expect(payload.buckets.imported).toMatchObject({ events_count: 1, units_total: 581 });
+    expect(payload.buckets.imported.reuse.used_assets).toBe(1);
+    expect(payload.buckets.imported.reuse.coverage).toBe(0.0017);
   });
 
   it('reports the live event as 1/616 coverage and a weight-1 half-life at a pinned clock', async () => {
@@ -666,6 +751,10 @@ describe('metrics endpoint', () => {
       decayed_events: 0.9997,
       decayed_success: 0.9997
     });
+    expect(payload.buckets.self).toMatchObject({ events_count: 1, units_total: 35 });
+    expect(payload.buckets.self.reuse.coverage).toBe(0.0286);
+    expect(payload.buckets.imported).toMatchObject({ events_count: 0, units_total: 581 });
+    expect(payload.buckets.imported.reuse.coverage).toBe(0);
   });
 
   it('computes combination gain and reuse from events over the catalog', async () => {

@@ -14,7 +14,8 @@ const RATE_LIMIT_WINDOW = 60000;
 const rateLimitStore = new Map();
 
 // 能力目录快照（单一数据源）：data/catalog.local.json 由 scripts/build-catalog.mjs 从
-// data/db.json（作者自验的 9 条方法）与 data/compute-recycling.json（可见层 26 条）生成。
+// data/db.json（作者自验的 9 条方法）、data/compute-recycling.json（可见层 26 条）与
+// data/external-skills.json（外部官方 Agent Skills 581 条）生成，共 616 条能力单元（自有 35 + 外部 581）。
 // 五件套见 docs/SEDIMENTATION.md。目录的每一项是一个「能力单元（Capability Unit）」。
 const CATALOG_UNITS = Array.isArray(catalogSnapshot?.records) ? catalogSnapshot.records : [];
 const UNITS_BY_ID = new Map(CATALOG_UNITS.map((unit) => [unit.id, unit]));

@@ -78,6 +78,15 @@ function formatReport(report) {
   const lines = [];
   lines.push(`度量报告 · 复用事件 ${report.events_count} 条 · 能力单元 ${report.units_total} 条`);
   lines.push(`假设：${JSON.stringify(report.assumptions)}`);
+  if (report.buckets) {
+    const labels = { self: '自有 self', imported: '外部 imported' };
+    for (const name of ['self', 'imported']) {
+      const bucket = report.buckets[name];
+      const bucketReuse = bucket.reuse;
+      lines.push(`分桶 ${labels[name]}：能力单元 ${bucket.units_total} 条，复用事件 ${bucket.events_count} 条，`
+        + `复用率 ${bucketReuse.used_assets}/${bucket.units_total} = ${bucketReuse.coverage}（每单元事件 ${bucketReuse.events_per_unit}）`);
+    }
+  }
   lines.push(`复用率：${reuse.used_assets}/${report.units_total} = ${reuse.coverage}（每单元事件 ${reuse.events_per_unit}）`);
   lines.push(`  结果：success ${reuse.success} / fail ${reuse.fail} / abandoned ${reuse.abandoned}`
     + `，成功率 ${formatRate(reuse.success_rate)}，callers ${reuse.callers}`);

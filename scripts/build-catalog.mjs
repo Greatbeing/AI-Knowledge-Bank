@@ -5,9 +5,10 @@
  * 数据源（唯一事实来源）：
  *   data/db.json              —— 作者自有的方法节点（9 条，self-validated）
  *   data/compute-recycling.json —— compute-recycling 的可见层资产（A 层 26 条；B 候选层不进入目录）
+ *   data/external-skills.json —— 外部官方 Agent Skills（581 条，id 以 skill- 开头）
  *   data/selection-applied.json —— selection apply 账本（append-only，作为 lifecycle.state override 层；可为空数组）
  * 产物：
- *   data/catalog.local.json   —— 能力单元（Capability Unit）数组，五件套见 docs/SEDIMENTATION.md
+ *   data/catalog.local.json   —— 能力单元（Capability Unit）数组（616 条 = 自有 35 + 外部 581），五件套见 docs/SEDIMENTATION.md
  *
  * 用法：
  *   node scripts/build-catalog.mjs             # 生成 data/catalog.local.json

@@ -66,14 +66,14 @@ AI 的智能分成两个沉积层：
 
 | 阶段 | 状态 | 内容 |
 |---|---|---|
-| 骨架：能力单元 + 只读快照 | **已有 / 运行中** | 五件套写进 35 条能力单元；结构化检索（MRR 0.9583）；只读 API；首页的“一分钟体验” |
-| 信号通电 | **进行中（2026-12-28 起）** | `REUSE_EVENTS` KV 已绑定、端点 200、`scripts/reuse-event.mjs` 可写；**真实事件 1 条**（2026-12-28，`tool-failure-review-template`，caller `athena`） |
-| 选择 | **规则与 apply 回路已落地（2026-12-28）** | `lib/selection.mjs` + `lib/selection-apply.mjs` + `scripts/selection-apply.mjs` + `data/selection-applied.json`（默认 dry-run、幂等、可审计；build-catalog 读作 `lifecycle.state` override）；1 条事件 → 0 提案 → 0 applied；自动晋升 / 降级 / 淘汰仍需真实事件积累到阈值 |
-| 度量 | **已落地（2026-12-28）** | `lib/metrics.mjs` + `scripts/metrics.mjs` + `GET /api/metrics`：复用率 / 组合增益 / 资产半衰期（90 天证据衰减假设）；1 条事件 → 复用率 1/35≈2.86%，组合增益 `null`，实测半衰期 `null` |
+| 骨架：能力单元 + 只读快照 | **已有 / 运行中** | 五件套写进 616 条能力单元（自有 35 + 外部 581 条官方 skills）；结构化检索（MRR 0.9583）；只读 API；首页的“一分钟体验” |
+| 信号通电 | **进行中（2026-12-28 起）** | `REUSE_EVENTS` KV 已绑定、端点 200、`scripts/reuse-event.mjs` 可写；**真实事件 2 条**（2026-12-28 `tool-failure-review-template` 自有、2026-12-29 `skill-anthropic-pptx` 外部，caller 均为 `athena`） |
+| 选择 | **规则与 apply 回路已落地（2026-12-28）** | `lib/selection.mjs` + `lib/selection-apply.mjs` + `scripts/selection-apply.mjs` + `data/selection-applied.json`（默认 dry-run、幂等、可审计；build-catalog 读作 `lifecycle.state` override）；2 条事件 → 0 提案 → 0 applied；自动晋升 / 降级 / 淘汰仍需真实事件积累到阈值 |
+| 度量 | **已落地（2026-12-28）** | `lib/metrics.mjs` + `scripts/metrics.mjs` + `GET /api/metrics`：复用率 / 组合增益 / 资产半衰期（90 天证据衰减假设），输出含 `buckets: { self, imported }`；2 条事件 → 全量复用率 2/616≈0.32%（自有 1/35≈2.86%、外部 1/581≈0.17%），组合增益 `null`，实测半衰期 `null` |
 | 生态 | 长期 | 候选池靠信号晋升、外部贡献与自动发现；新的能力组合从使用中自己长出来 |
 
-**此刻还没做到的**（不要当作已有能力引用）：契约 requirements 35/35（26 条导入单元由上游 manifest 的 implementation.type / preconditions 推导，9 条自有单元已声明，2026-12-28）；inputs/outputs 13/35（4 条 ce.general.* 从上游照抄，22 条写作原子上游未声明）；
-复用事件 1 条（2026-12-28）；选择机制规则引擎与 apply 回路已落地，但 1 条事件 → 0 提案 → 0 applied（`data/selection-applied.json` 为 `[]`）；度量层已落地，但 1 条事件下复用率仅 1/35≈2.86%，组合增益与实测半衰期仍为 `null`（证据衰减假设 90 天，`decayed_events≈0.999` 以请求时刻计）；没有外部独立复跑；relationships 0/35。
+**此刻还没做到的**（不要当作已有能力引用）：契约 requirements 自有 35/35（26 条 compute-recycling 导入单元由上游 manifest 的 implementation.type / preconditions 推导，9 条自有单元已声明，2026-12-28；外部 581 条官方 skills 为 0/581；全量 35/616）；inputs/outputs 自有 13/35（4 条 ce.general.* 从上游照抄，22 条写作原子上游未声明；外部 0/581；全量 13/616）；
+复用事件 2 条（2026-12-28、2026-12-29）；选择机制规则引擎与 apply 回路已落地，但 2 条事件 → 0 提案 → 0 applied（`data/selection-applied.json` 为 `[]`）；度量层已落地，但 2 条事件下全量复用率仅 2/616≈0.32%（自有 1/35≈2.86%、外部 1/581≈0.17%），组合增益与实测半衰期仍为 `null`（证据衰减假设 90 天，`decayed_events≈1.9521` 以请求时刻计）；没有外部独立复跑；relationships 0/616。
 
 ## 5. 成功的样子
 

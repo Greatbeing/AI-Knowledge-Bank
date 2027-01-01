@@ -40,32 +40,35 @@ See [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md) for definitions and current s
 
 ## Current state (honestly labeled)
 
-- **35 capability units**, single data source `data/catalog.local.json`: 9 author self-validated
+- **616 capability units**, single data source `data/catalog.local.json`, split into two source buckets:
+  **35 self** (`self`, ids not starting with `skill-`: 9 author self-validated
   + 22 compute-recycling curated reviews (verified, review-only)
-  + 4 general atoms unverified; a candidate pool of 166 is not exposed; 4 retired units are excluded.
-- The API is **read-only** (no login, no database); the three vaults and the catalog share the same 35-unit snapshot.
+  + 4 general atoms unverified) and **581 imported** official Agent Skills (`imported`, ids prefixed `skill-`, all unverified);
+  a candidate pool of 166 is not exposed; 4 retired units are excluded.
+- The API is **read-only** (no login, no database); the three vaults and the catalog share the same 616-unit snapshot.
 - **Signal is live (2026-12-28)**: the `REUSE_EVENTS` KV binding is in place and `POST/GET /api/reuse-events` answers 200.
-  **1 reuse event has been recorded (2026-12-28)** — `tool-failure-review-template`, caller `athena`, used to review a real CI 503 failure.
+  **2 reuse events have been recorded** — `tool-failure-review-template` (self, 2026-12-28, caller `athena`, used to review a real CI 503 failure) and `skill-anthropic-pptx` (imported, 2026-12-29, caller `athena`).
 - **Selection rule engine is live (2026-12-28)**: `lib/selection.mjs` (pure rules) + `scripts/selection.mjs` + `GET /api/selection`.
-  Current fact: **1 reuse event → 0 proposals, 0 combination edges, 2 unresolved partner tags**
+  Current fact: **2 reuse events → 0 proposals, 0 combination edges, 2 unresolved partner tags**
   (`phase1-import`, `ci-raw-503` are free-form labels, not catalog unit ids). No evidence, no proposal —
   the engine proposes nothing yet and never writes back to `data/catalog.local.json`. Rules and thresholds: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
 - **Apply loop is live (2026-12-28)**: `lib/selection-apply.mjs` (pure, idempotent, no I/O) + `scripts/selection-apply.mjs` (dry-run by default; `--write` / `--json` / `--api` / `--events`) + `data/selection-applied.json` (append-only ledger). `scripts/build-catalog.mjs` reads the ledger as a `lifecycle.state` override layer, and `GET /api/selection` returns it as `applied`. Current fact: **0 proposals → 0 applied** — selection has not changed any catalog state yet.
-- **Metrics layer is live (2026-12-28)**: `lib/metrics.mjs` (pure functions) + `scripts/metrics.mjs` + `GET /api/metrics` compute reuse rate, combination gain, and asset half-life from the same reuse events.
-  Current fact with 1 event: reuse **1/35 ≈ 2.86%** (`reuse.used_assets=1`, `coverage=0.0286`, 1 event, 1 caller); combination gain **`null`** (no solo-vs-combined data, not fabricated); half-life is a **90-day evidence-decay assumption** (`0.5^(age_days/90)`), with `decayed_events=1` at the event time and **≈0.999** as of 2026-12-28T10:40Z; measured survival time `measured_days` stays **`null`** (events carry no state-transition records). Formulas and assumptions: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
-- **Requirements: 35/35** — the 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 imported units now carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none. **Inputs/outputs are 13/35** — the 4 `ce.general.*` units carry inputs/outputs copied verbatim from the upstream manifest; the 22 writing atoms declare neither upstream, so they stay null.
-- **Not yet established**: no external independent re-runs; one reuse event is not enough to support any metric conclusion (combination gain and measured half-life are still `null`).
+- **Metrics layer is live (2026-12-28)**: `lib/metrics.mjs` (pure functions) + `scripts/metrics.mjs` + `GET /api/metrics` compute reuse rate, combination gain, and asset half-life from the same reuse events; the report now carries `buckets: { self, imported }` (same shape as the top level) next to the overall report.
+  Current fact with 2 events (live `/api/metrics`, 2027-01-01): overall reuse **2/616 ≈ 0.32%** (`reuse.used_assets=2`, `coverage=0.0032`, 2 events, 1 caller), split by bucket **self 1/35 ≈ 2.86%** (`coverage=0.0286`) and **imported 1/581 ≈ 0.17%** (`coverage=0.0017`); combination gain **`null`** (no solo-vs-combined data, not fabricated); half-life is a **90-day evidence-decay assumption** (`0.5^(age_days/90)`), with `decayed_events=1.9913` at the latest event time (offline CLI default) and **≈1.9521** as of 2027-01-01T00:44Z on the live endpoint (request-time); measured survival time `measured_days` stays **`null`** (events carry no state-transition records). Formulas and assumptions: [docs/SEDIMENTATION.md](docs/SEDIMENTATION.md).
+- **Contract coverage by bucket** — `self` (35 units): requirements **35/35**, inputs/outputs **13/35**. The 9 self-validated units declare `inputs` + `outputs` + `requirements` (2026-12-28); the 26 compute-recycling units carry `requirements` derived from upstream manifest fields (`implementation.type=prompt`; the 4 general units append their `preconditions` to `runtime`), `dependencies`/`environment_variables` stay empty because upstream declares none; the 4 `ce.general.*` units carry inputs/outputs copied verbatim from the upstream manifest and the 22 writing atoms declare neither upstream, so they stay null. `imported` (581 official Agent Skills): requirements **0/581**, inputs/outputs **0/581** (they ship SKILL.md text and source only). Overall: requirements **35/616**, inputs/outputs **13/616**.
+- **Not yet established**: no external independent re-runs; two reuse events are not enough to support any metric conclusion (combination gain and measured half-life are still `null`).
 - See [docs/REVIEW-2026-12-17.md](docs/REVIEW-2026-12-17.md) for the detailed gaps.
 
 ## Data flow
 
 ```
 data/db.json (9 own methods)  +  data/compute-recycling.json (26 visible-layer units)
+                 +  data/external-skills.json (581 imported official Agent Skills)
                  +  data/selection-applied.json (apply ledger → lifecycle.state override; empty today)
-                 └─ scripts/build-catalog.mjs ─▶ data/catalog.local.json (35 capability units)
+                 └─ scripts/build-catalog.mjs ─▶ data/catalog.local.json (616 capability units: 35 self + 581 imported)
                        ├─ functions/api/[[path]].js (online read-only API)
                        ├─ scripts/retrieval-eval.mjs (retrieval benchmark)
-                       └─ scripts/audit-units.mjs (five-part completeness audit)
+                       └─ scripts/audit-units.mjs (five-part completeness audit, with self / imported buckets)
 ```
 
 ## Quick start
@@ -97,7 +100,7 @@ npm run metrics:report    # metrics report from live reuse events
 | `GET /api/catalog/:id` | A single capability unit (five parts) |
 | `POST/GET /api/reuse-events` | Reuse events (append-only; GET public, POST requires X-Reuse-Write-Key and a catalog asset_id) |
 | `GET /api/selection` | Selection report (promote/demote/retire proposals + combinations + `applied` ledger; rules in `lib/selection.mjs`, apply loop in `lib/selection-apply.mjs`) |
-| `GET /api/metrics` | Metrics report (reuse rate / combination gain / asset half-life; pure functions in `lib/metrics.mjs`) |
+| `GET /api/metrics` | Metrics report (reuse rate / combination gain / asset half-life, with `buckets: { self, imported }`; pure functions in `lib/metrics.mjs`) |
 
 Record a real use — only after a unit was actually used, never for reading or liking:
 
