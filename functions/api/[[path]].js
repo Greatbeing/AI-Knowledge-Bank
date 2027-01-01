@@ -1,9 +1,11 @@
 import catalogSnapshot from '../../data/catalog.local.json' with { type: 'json' };
+import connectionsSnapshot from '../../data/connections.json' with { type: 'json' };
 import selectionAppliedSnapshot from '../../data/selection-applied.json' with { type: 'json' };
 import { unitToNodeRow } from '../../lib/capability-unit.mjs';
 import { evaluateSelection } from '../../lib/selection.mjs';
 import { applyLifecycleOverrides, normalizeAppliedLog } from '../../lib/selection-apply.mjs';
 import { evaluateMetrics } from '../../lib/metrics.mjs';
+import { coUseEdges, CONNECTION_TYPES } from '../../lib/connections.mjs';
 
 const API_VERSION = '2026-12-17.capability-unit';
 const VAULT_TYPES = ['knowledge', 'tool', 'case'];
@@ -77,6 +79,10 @@ export async function onRequest(context) {
       return handleMetrics(context, request);
     }
 
+    if (route === 'connections' && request.method === 'GET') {
+      return handleConnections(context, request);
+    }
+
     if (route === 'catalog' && request.method === 'GET') {
       return jsonResponse(handleCatalog(request), 200, {}, request, context.env);
     }
@@ -136,7 +142,7 @@ function handleHealth(env) {
       unit_version: catalogSnapshot.unit_version || '1.0',
       records: CATALOG_UNITS.length
     },
-    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog', '/api/catalog/:id', '/api/reuse-events', '/api/selection', '/api/metrics'],
+    endpoints: ['/api/health', '/api/vaults', '/api/vaults/:id', '/api/search', '/api/catalog', '/api/catalog/:id', '/api/reuse-events', '/api/selection', '/api/metrics', '/api/connections'],
     generatedAt: new Date().toISOString()
   };
 }
@@ -791,6 +797,44 @@ async function handleMetrics(context, request) {
   for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
   const report = evaluateMetrics(CATALOG_UNITS, events, { now: new Date().toISOString() });
   return jsonResponse({ ok: true, ...report }, 200, {}, request, context.env);
+}
+
+// 连接层（只读）：能力单元之间的边 —— reference（文本点名）/ sibling（同族）来自静态快照
+// data/connections.json；co_use（实测组合）在有 KV 绑定时从复用事件实时推导（没有就 0，不编造）。
+// 支持 ?id=<unitId> 只看某条单元的边、?type=reference|sibling|co_use 过滤、?limit=N 截断。
+async function handleConnections(context, request) {
+  const url = new URL(request.url);
+  const id = (url.searchParams.get('id') || '').trim();
+  const type = (url.searchParams.get('type') || '').trim();
+  const limit = clampNumber(Number(url.searchParams.get('limit') || 200), 1, 1000);
+
+  let edges = Array.isArray(connectionsSnapshot.edges) ? connectionsSnapshot.edges : [];
+  const kv = context.env && context.env.REUSE_EVENTS;
+  if (kv) {
+    const list = await kv.list({ prefix: 'reuse:', limit: 100 });
+    const events = [];
+    for (const k of list.keys) events.push(JSON.parse(await kv.get(k.name)));
+    edges = edges.concat(coUseEdges(events, CATALOG_UNITS.map((unit) => unit.id)));
+  }
+
+  const byType = Object.fromEntries(CONNECTION_TYPES.map((type) => [type, 0]));
+  for (const edge of edges) {
+    byType[edge.type] = (byType[edge.type] || 0) + 1;
+  }
+
+  let matched = edges;
+  if (type) matched = matched.filter((edge) => edge.type === type);
+  if (id) matched = matched.filter((edge) => edge.a === id || edge.b === id);
+
+  return jsonResponse({
+    ok: true,
+    schema_version: connectionsSnapshot.schema_version || '1.0',
+    unit_count: connectionsSnapshot.unit_count || CATALOG_UNITS.length,
+    edge_count: edges.length,
+    by_type: byType,
+    matched: matched.length,
+    edges: matched.slice(0, limit)
+  }, 200, {}, request, context.env);
 }
 
 // 复用事件信号回流（最小写入端点）：只追加，记录 asset_id/组合伙伴/结果/成本。

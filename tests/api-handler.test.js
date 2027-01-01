@@ -62,7 +62,8 @@ describe('API request handler', () => {
       '/api/catalog/:id',
       '/api/reuse-events',
       '/api/selection',
-      '/api/metrics'
+      '/api/metrics',
+      '/api/connections'
     ]);
     expect(payload.catalog).toMatchObject({ unit_version: '1.0', records: 616 });
     expect(payload).not.toHaveProperty('supabase');
@@ -430,5 +431,25 @@ describe('reuse-events write auth', () => {
     expect(response.status).toBe(201);
     expect(payload).toMatchObject({ ok: true, event: { asset_id: 'kb-cite-or-drop', result: 'success' } });
     expect(kv._store.size).toBe(1);
+  });
+});
+
+describe('connections endpoint', () => {
+  it('returns the connection layer snapshot (no KV binding → no co_use)', async () => {
+    const { response, payload } = await invoke({ path: 'connections' });
+    expect(response.status).toBe(200);
+    expect(payload.ok).toBe(true);
+    expect(payload.unit_count).toBe(616);
+    expect(payload.edge_count).toBeGreaterThan(0);
+    expect(payload.by_type.reference).toBeGreaterThan(0);
+    expect(payload.by_type.niche).toBeGreaterThan(0);
+    expect(payload.by_type.co_use).toBe(0);
+    expect(Array.isArray(payload.edges)).toBe(true);
+  });
+
+  it('filters by type and limit', async () => {
+    const { payload } = await invoke({ path: 'connections', query: '?type=sibling&limit=5' });
+    expect(payload.edges.length).toBeLessThanOrEqual(5);
+    expect(payload.edges.every((edge) => edge.type === 'sibling')).toBe(true);
   });
 });
